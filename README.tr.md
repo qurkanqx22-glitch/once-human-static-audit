@@ -53,7 +53,7 @@ python verify/verify_all.py --game-dir "C:\Program Files (x86)\Steam\steamapps\c
 
 - **%100 salt-okunur ve çevrimdışı:** Çalışan bir sürece asla bağlanmaz, belleği asla okumaz, anti-cheat'e asla dokunmaz, oyun dosyalarını asla değiştirmez ve geçici çıkarım klasörünü çıkışta siler.
 - Ayrıntılar: [verify/README.md](verify/README.md) ve son soğuk çalıştırma çıktısı: [data/json/cold_verification_results.json](data/json/cold_verification_results.json) (**18 doğrulama kontrolü PASS**).
-- **Bağımsız çapraz doğrulama eki (2026-12-18):** [VERIFICATION_ADDENDUM_2026-12-18.md](VERIFICATION_ADDENDUM_2026-12-18.md) — özgün araştırma hattı (`npk_tool.js` + `oh_lib.py`) ile ikinci ve bağımsız bir çözümleme hattı kullanılarak güncel canlı sürümde 17/17 tekrar doğrulanmıştır; makine-okunur kayıt: [data/json/cross_verification_2026-12-18.json](data/json/cross_verification_2026-12-18.json).
+- **Bağımsız çapraz doğrulama eki (2026-12-18):** [VERIFICATION_ADDENDUM_2026-12-18.md](VERIFICATION_ADDENDUM_2026-12-18.md) — özgün araştırma hattı (`npk_tool.js` + `oh_lib.py`) ile ikinci ve bağımsız bir çözümleme hattı kullanılarak güncel canlı sürümde 18 kontrol PASS; makine-okunur kayıt: [data/json/cross_verification_2026-12-18.json](data/json/cross_verification_2026-12-18.json).
 
 ---
 
@@ -123,4 +123,5 @@ Tam kanıtlar ve türetmeler: [docs/tr/phase3_corrections/corrections_report.md]
 - **Yanıt hakkı:** Starry Studio / NetEase, bulgulara ilişkin düzeltme veya yanıt gönderebilir; geçerli düzeltmeler `C01–C10` günlüğüne aynı şekilde eklenecektir.
 - **Oyuncu hesabı veya cihaz verisi yoktur:** Bu arşivde araştırmacının oyun içi hesap adı, karakter adı, Steam ID'si, donanım kimliği, ekran görüntüsü veya oynanış kaydı bulunmaz. Arşiv bağımsız bir takma adla yayınlanır; yalnızca herkese dağıtılan istemci tabloları ve bunlardan türetilen istatistikler yer alır.
 - Ayrıntılı lisans ve kullanım koşulları: [LICENSE](LICENSE).
+
 
