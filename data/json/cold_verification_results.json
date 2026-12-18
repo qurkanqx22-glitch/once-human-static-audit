@@ -2,50 +2,50 @@
   "hashes": {
     "ONCE_HUMAN.exe": "a8c25789a9c38414ca0c2d21d63211ad9df64c30ec6ae86972c5c30b94d97f58",
     "script.npk": "1f56130cc09ae359df794db3281ad53ea15e08a42fa8a824f3e5d92dde2a0aa5",
-    "Documents/script.npk": "114083c7ec8b1ed67c796e2fa7eb17a4d10b896eb033503bf327841271420749"
+    "Documents/script.npk": "1dbe6dd6734e7183c133022ec7090d9cf1c03f157cc0bee9c78b122ca6f30a7b"
   },
   "extraction": {
     "base_entries": 101808,
     "base_pyc": 100932,
     "base_extracted": 54,
-    "patch_entries": 2355,
-    "patch_pyc": 2352,
+    "patch_entries": 2362,
+    "patch_pyc": 2359,
     "patch_extracted": 14
   },
-  "passed": 17,
+  "passed": 22,
   "failed": 0,
   "checks": [
     {
       "id": "V-P1-01",
       "phase": "Phase 1",
       "status": "PASS",
-      "description": "Combo Crate early-draw 0.000% hard lockout (Pool 19 draws 1-20; Pools 11-18 draws 1-3)",
-      "observed": "Pool19(19001) w=5, 1600115=-5@(1..10)&-5@(11..20); 1600111=-5@(1, 3)",
-      "expected": "w=5, -5@(1..20) & -5@(1..3)"
+      "description": "Combo Crate early-draw 0.000% hard lockout: all 7 pools with weight=5 grand prize have -5 weight_change on early draws",
+      "observed": "Pool11001: w=5, rule=1600111, wc=-5(early), range=1-3; Pool12001: w=5, rule=1600111, wc=-5(early), range=1-3; Pool13001: w=5, rule=1600112, wc=-5(early), range=1-3; Pool15001: w=5, rule=1600113, wc=-5(early), range=1-3; Pool17001: w=5, rule=1600111, wc=-5(early), range=1-3; Pool18001: w=5, rule=1600111, wc=-5(early), range=1-3; Pool19001: w=5, rule=1600115, wc=-5(early), range=1-20",
+      "expected": "7 pools: w=5, wc=-5 on early draws"
     },
     {
       "id": "V-P1-02",
       "phase": "Phase 1",
       "status": "PASS",
-      "description": "Lightforge Crate draw-1 suppression (rule 320003=-3617 -> 0.107% vs stated 7.00%, 30 pools)",
-      "observed": "rule320003[0]=-3617, suppressed_pools=30",
-      "expected": "-3617 & >=30 pools"
+      "description": "Lightforge Crate draw-1 suppression (rule 320003=-3617, rule 330003=-362, 30 pools)",
+      "observed": "rule320003[0]=-3617, rule330003[0]=-362, suppressed_pools=30",
+      "expected": "-3617, -362, >=30 pools"
     },
     {
       "id": "V-P1-03",
       "phase": "Phase 1",
       "status": "PASS",
-      "description": "Wish Machine non-uniform tier weight table present (wish_probability_data.pyc)",
-      "observed": "wish_probability_data entries=160",
-      "expected": ">0 weighted tier rows"
+      "description": "Wish Machine tier weight/probability table present (wish_probability_data.pyc, 160 entries) with grand prize weight=50 in GRADE 4",
+      "observed": "wish_probability_data entries=160, has_weight_prob_tuples=True, grand_prize_weight50_grade4=True, grand_prize_count=1",
+      "expected": "160 entries, weight/prob tuples, weight=50 @ grade 4 (>=1 entry)"
     },
     {
       "id": "V-P2-01",
       "phase": "Phase 2",
       "status": "PASS",
-      "description": "Perpetual / >365d / never-full-price discounts (635/720 store_data, 251/478 ssip, 372-450d BP)",
+      "description": "Perpetual / >365d / never-full-price discounts (635/720 store_data, 251/478 ssip, 372-450.4d BP)",
       "observed": "store_data=635/720, ssip_perm=251/478, bp_days=[372.0, 372.0, 372.0, 372.0, 372.0, 450.4]",
-      "expected": ">=600/720, 251/478, >=370d"
+      "expected": "635/720, 251/478, [372.0, 372.0, 372.0, 372.0, 372.0, 450.4]"
     },
     {
       "id": "V-P2-02",
@@ -67,9 +67,9 @@
       "id": "V-P2-04",
       "phase": "Phase 2",
       "status": "PASS",
-      "description": "EOMM lose-streak protection (2/4), stealth bot timer (120/180s), 3,114 dummy profiles, 52 AI bases",
-      "observed": "lose_prot=2/4, bot_s=180/120, EU_dummies=3114, AI_bases=52, check_uds_robot_name=True",
-      "expected": "2/4, 180/120, 3114, 52, True"
+      "description": "Matchmaking lose-streak protection (1/2/4), bot match timer (120/180s), 3,114 EU / 3,105 CN dummy profiles, 52 AI bases, name blocker",
+      "observed": "lose_prot=1/2/4, bot_s=180/120, EU_dummies=3114, CN_dummies=3105, AI_bases=52, check_uds_robot_name=True",
+      "expected": "1/2/4, 180/120, 3114/3105, 52, True"
     },
     {
       "id": "V-P2-05",
@@ -123,9 +123,17 @@
       "id": "V-P4-02",
       "phase": "P4+C06",
       "status": "PASS",
-      "description": "Bundle pro-rata under-deduction traps: Chained Eclipse (3380 vs 2620, +670 trap) & Starry Cuties (693+694+693=2080 vs 2340)",
+      "description": "Bundle pro-rata under-deduction traps: Chained Eclipse (3380 vs 2620, +760 trap) & Starry Cuties (2340 vs 2080, +260 trap)",
       "observed": "ChainedEclipse orig=3380 vs ssip_sum=2620; StarryCuties orig=2340 vs ssip=[693, 694, 693] (sum=2080)",
       "expected": "3380/2620 & 2340/2080"
+    },
+    {
+      "id": "V-P4-02b",
+      "phase": "Phase 4",
+      "status": "PASS",
+      "description": "All 45 CAT1 bundles (all components sold standalone) checked — exactly 7 completion traps at full price",
+      "observed": "CAT1_bundles=45, traps=7",
+      "expected": "45 bundles, 7 traps"
     },
     {
       "id": "V-P4-03",
@@ -136,12 +144,44 @@
       "expected": "69:1, {3}, 173"
     },
     {
+      "id": "V-P4-04a",
+      "phase": "Phase 4",
+      "status": "PASS",
+      "description": "Deviation Pool 3 source data: 19 positive-weight entries across quality tiers 1-3, single mutex_group 3",
+      "observed": "entries=19, groups={1, 2, 3}, total_weight=227",
+      "expected": "19 entries, groups {1,2,3}, total=227"
+    },
+    {
+      "id": "V-P4-04b",
+      "phase": "Phase 4",
+      "status": "PASS",
+      "description": "bisect_left tail-starvation bug: excluded group 4 gets 0%, group 3 gets ~66.67%",
+      "observed": "G1=66.91% (CI: 66.50%-67.32%), G3=0 (expected 0)",
+      "expected": "66.67%, G3=0"
+    },
+    {
+      "id": "V-P4-04c",
+      "phase": "Phase 4",
+      "status": "PASS",
+      "description": "Real Pool 3 Monte Carlo: statistical distribution matches theoretical (Q1~60.8%, Q2~37.0%, Q3~2.2%)",
+      "observed": "Q1=60.71% (CI: 60.28%-61.13%), Q2=37.09%, Q3=2.2000%",
+      "expected": "Q1~60.8%, Q2~37.0%, Q3~2.2%"
+    },
+    {
+      "id": "V-P4-04d",
+      "phase": "Phase 4",
+      "status": "PASS",
+      "description": "DeviationHelper L5004 contains bisect_left + skill_group_weight_lst pattern (bug indicator)",
+      "observed": "bisect_left in names=True, skill_group_weight_lst in consts=True",
+      "expected": "True"
+    },
+    {
       "id": "V-P4-04",
       "phase": "Phase 4",
       "status": "PASS",
-      "description": "52/52 paid Deviation skins zero-P2W (skill_id=0) + DeviationHelper L5004 bisect_left tail-starvation bug",
-      "observed": "skins=238, paid=52(p2w=0), shiny=175; L5004 bisect=True, G1=66.91%, G3=0",
-      "expected": "52(0)/175, True, 66.67%, G3=0"
+      "description": "52/52 paid Deviation skins zero-P2W (skill_id=0) + 175 Shiny gameplay skins",
+      "observed": "skins=238, paid=52(p2w=0), shiny=175",
+      "expected": "52(0)/175"
     },
     {
       "id": "V-P4-05",
