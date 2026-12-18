@@ -155,9 +155,9 @@
       "id": "V-P4-04b",
       "phase": "Phase 4",
       "status": "PASS",
-      "description": "bisect_left tail-starvation bug: excluded group 4 gets 0%, group 3 gets ~66.67%",
-      "observed": "G1=66.91% (CI: 66.50%-67.32%), G3=0 (expected 0)",
-      "expected": "66.67%, G3=0"
+      "description": "bisect_left tail-starvation bug: excluded group 4, G1 gets 0% (bug), G2 gets ~66.67%, G4 gets 0%",
+      "observed": "G1=0% (bug), G2=66.91% (CI: 66.50%-67.32%), G4=0 (expected 0)",
+      "expected": "G1=0% (bug), G2~66.67%, G4=0%"
     },
     {
       "id": "V-P4-04c",

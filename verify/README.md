@@ -58,7 +58,7 @@ python verify/verify_all.py --game-dir "C:\Program Files (x86)\Steam\steamapps\c
 | `V-P4-03` | 4 | Pool 3 max:min=69:1, single mutex_group={3}, 173/173 quality_dict={1:0,2:1,3:2} | Pools 1,2,4 ratios (reported 42:1, 38:1, 34:1) |
 | `V-P4-04` | 4 | 238 skins: 52 paid (0 P2W), 175 shiny | — |
 | `V-P4-04a` | 4 | Pool 3 source data: 19 entries, groups {1,2,3}, total weight 227 | — |
-| `V-P4-04b` | 4 | bisect_left tail-starvation bug (synthetic): excluded group 4 gets 0%, group 3 gets ~66.67% | — |
+| `V-P4-04b` | 4 | bisect_left tail-starvation bug (synthetic): excluded group 4, G1 gets 0% (bug), G2 gets ~66.67%, G4 gets 0% | — |
 | `V-P4-04c` | 4 | Real Pool 3 Monte Carlo: Q1~60.8%, Q2~37.0%, Q3~2.2% | — |
 | `V-P4-04d` | 4 | DeviationHelper L5004 contains `bisect_left` + `skill_group_weight_lst` pattern | — |
 | `V-P4-05` | 4 | 34,865 items, 87000540 absent, soc500104.effect_type=103, `forbiden_pcdn=True` in launcher | Live patch date, patch notes (see `unverified_claims.md` Vector P) |

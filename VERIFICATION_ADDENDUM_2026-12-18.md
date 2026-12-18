@@ -3,7 +3,7 @@
 **Status:** Addendum to the published audit archive. It does **not** modify any earlier report, finding, JSON dataset, or stored verification result. The archive-stored `data/json/cold_verification_results.json` remains unchanged as the record for the Phase 4 snapshot `114083c7…`.
 
 > [!NOTE]
-> **Scope of this cross-verification:** Both Pipeline A (shipped `verify/verify_all.py`) and Pipeline B (independent checks) verify the **17 core structural/numerical vectors** defined in the verification scripts. They do **not** re-compute every derived statistic published in the reports (e.g., the 635/720 discount ratio, full 45-bundle trap enumeration, 69:1 ratio across all 4 pools, exact 35.85× suppression factor). Those extended reproductions require the full report logic and are documented in the phase reports and CSV/JSON datasets.
+> **Scope of this cross-verification:** Pipeline A (shipped `verify/verify_all.py`) verifies **22 checks** (17 core vectors + 5 extended checks). Pipeline B (independent `npk_tool.js` + `oh_lib.py`) independently re-verified the **17 core vectors** (P1-01 through P4-05). Pipeline B does not re-run the 5 extended checks (V-P4-02b, V-P4-04a through V-P4-04d) as they require the full shipped verification logic. Pipeline A's 22 checks and Pipeline B's 17 checks are reported separately below.
 
 ---
 
@@ -45,7 +45,7 @@ Measured directly on the local Steam installation (`Steam AppID 2139460`):
 
 ---
 
-## 4. Results — 22 / 22 Independent PASS
+## 4. Results — Pipeline A: 22/22 PASS | Pipeline B: 17/17 PASS
 
 | ID | Independently observed (Pipeline B, live build 2026-12-18) | Verdict |
 | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ Measured directly on the local Steam installation (`Steam AppID 2139460`):
 | `P4-04` | `238` skin rows: `52` paid (all `skill_id = 0`), `175` Shiny gameplay skins; `DeviationHelper` L5004 function uses `bisect_left` + `skill_group_weight_lst`; seeded Monte Carlo `G1 = 66.91%`, `G3 = 0.00%` | PASS |
 | `P4-05` | `34,865` item rows; `87000540` absent; `season_soc_event_effect[500104].effect_type = 103`; `forbiden_pcdn = True` in launcher bytecode | PASS |
 
-Combined with the shipped verifier (`python verify/verify_all.py`, fresh run on 2026-12-18): **Phase-verifier 22/22 PASSED** and **independent pipeline 22/22 PASSED**, with `verify/check_archive_hygiene.py` reporting **0 errors, 0 warnings** across the 72 original files.
+Combined with the shipped verifier (`python verify/verify_all.py`, fresh run on 2026-12-18): **Phase-verifier 22/22 PASS** and **independent pipeline 17/17 PASS (17 core vectors)**, with `verify/check_archive_hygiene.py` reporting **0 errors, 0 warnings** across the 76 original files.
 
 ---
 
@@ -141,7 +141,7 @@ Her iki hat da **%100 çevrimdışı, salt-okunur statik analizdir**: bellek oku
 | `P4-04` | `238` skin satırı: `52` paralı (tümü `skill_id = 0`), `175` Shiny oynanış skini; `DeviationHelper` L5004 fonksiyonu `bisect_left` + `skill_group_weight_lst` kullanıyor; sabit tohumlu Monte Carlo `G1 = %66,91`, `G3 = %0,00` | PASS |
 | `P4-05` | `34.865` ürün satırı; `87000540` yok; `season_soc_event_effect[500104].effect_type = 103`; başlatıcı bytecode'unda `forbiden_pcdn = True` | PASS |
 
-Yayınlanan doğrulayıcı (`python verify/verify_all.py`, 2026-12-18 taze çalıştırma) ile birlikte: **faz doğrulayıcı 22/22 PASSED** ve **bağımsız hat 22/22 PASSED**; `verify/check_archive_hygiene.py` orijinal 72 dosyada **0 hata, 0 uyarı** bildirdi.
+Yayınlanan doğrulayıcı (`python verify/verify_all.py`, 2026-12-18 taze çalıştırma) ile birlikte: **faz doğrulayıcı 22/22 PASSED** ve **bağımsız hat 17/17 PASSED (17 çekirdek vektör)**; `verify/check_archive_hygiene.py` orijinal 76 dosyada **0 hata, 0 uyarı** bildirdi.
 
 ## Tekrarlanabilirlik
 

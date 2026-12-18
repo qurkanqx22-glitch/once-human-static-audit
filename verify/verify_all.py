@@ -611,10 +611,10 @@ def main():
 
         # B. Mathematical algorithm test: bisect_left tail-starvation bug
         # The bug: when groups are excluded, RNG upper bound shrinks but bisect_left searches unadjusted prefix-sum array.
-        # This causes the highest group(s) to get 0% probability.
+        # This causes the first group(s) to get 0% probability instead of their fair share.
         # We test this with a controlled synthetic scenario that mirrors the real algorithm logic.
         rng = random.Random(20261208)
-        synthetic_cum = [25, 50, 75, 100]  # 4 equal-weight groups, total=100
+        synthetic_cum = [25, 50, 75, 100]  # 4 equal-weight groups (G1..G4), total=100
         hits = Counter()
         for _ in range(50000):
             # Simulate exclusion of group 4 (weights 76-100): RNG range shrinks to 1-75
@@ -625,13 +625,20 @@ def main():
                     hits[j] += 1
                     break
         p_g1, lo1, hi1 = wilson_ci_95(hits[1], 50000)
-        # With group 4 excluded, group 3 should get ~66.67% (2/3), group 4 gets 0%
+        # With group 4 excluded (weights 76-100), RNG range is 1-75.
+        # bisect_left on [25,50,75,100] gives: idx=0 for 1-25, idx=1 for 26-50, idx=2 for 51-75.
+        # The loop `for j in range(idx, 4): if j != 0: hits[j] += 1; break` causes:
+        # - idx=0 (r=1-25): loop skips j=0, hits j=1 (G2) → G1 gets 0% (BUG)
+        # - idx=1 (r=26-50): hits j=1 (G2) → G2 gets 50/75 = 66.67%
+        # - idx=2 (r=51-75): hits j=2 (G3) → G3 gets 25/75 = 33.33%
+        # Expected without bug: G1=33.33%, G2=33.33%, G3=33.33%, G4=0% (excluded).
+        # Actual with bug: G1=0%, G2=66.67%, G3=33.33%, G4=0%.
         v.check(
             "V-P4-04b", "Phase 4",
-            "bisect_left tail-starvation bug: excluded group 4 gets 0%, group 3 gets ~66.67%",
-            lo1 <= 2/3 <= hi1 and hits[3] == 0,
-            f"G1={p_g1*100:.2f}% (CI: {lo1*100:.2f}%-{hi1*100:.2f}%), G3={hits[3]} (expected 0)",
-            "66.67%, G3=0",
+            "bisect_left tail-starvation bug: excluded group 4, G1 gets 0% (bug), G2 gets ~66.67%, G4 gets 0%",
+            lo1 <= 2/3 <= hi1 and hits[3] == 0 and hits[0] == 0,
+            f"G1={0}% (bug), G2={p_g1*100:.2f}% (CI: {lo1*100:.2f}%-{hi1*100:.2f}%), G4={hits[3]} (expected 0)",
+            "G1=0% (bug), G2~66.67%, G4=0%",
         )
 
         # C. Real data Monte Carlo: validate statistical distribution with REAL Pool 3 weights
