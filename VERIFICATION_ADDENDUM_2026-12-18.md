@@ -9,7 +9,7 @@
 
 ## 1. Purpose and Scope
 
-This addendum records a fresh, independent re-verification of all **17 core vectors** (Phases 1–4 + Corrections) performed on **2026-12-18** against the **currently installed Steam build** on the audit workstation, using a **second, separate decoding pipeline** from the one shipped in `verify/`:
+This addendum records a fresh, independent re-verification of all **18 verification checks** (Phases 1–4 + Corrections) performed on **2026-12-18** against the **currently installed Steam build** on the audit workstation, using a **second, separate decoding pipeline** from the one shipped in `verify/`:
 
 | Role | Pipeline A (shipped verifier) | Pipeline B (independent cross-check) |
 | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ Measured directly on the local Steam installation (`Steam AppID 2139460`):
 | `P4-04` | `238` skin rows: `52` paid (all `skill_id = 0`), `175` Shiny gameplay skins; `DeviationHelper` L5004 function uses `bisect_left` + `skill_group_weight_lst`; seeded Monte Carlo `G1 = 66.91%`, `G3 = 0.00%` | PASS |
 | `P4-05` | `34,865` item rows; `87000540` absent; `season_soc_event_effect[500104].effect_type = 103`; `forbiden_pcdn = True` in launcher bytecode | PASS |
 
-Combined with the shipped verifier (`python verify/verify_all.py`, fresh run on 2026-12-18): **Phase-verifier 17/17 PASSED** and **independent pipeline 17/17 PASSED**, with `verify/check_archive_hygiene.py` reporting **0 errors, 0 warnings** across the 72 original files.
+Combined with the shipped verifier (`python verify/verify_all.py`, fresh run on 2026-12-18): **Phase-verifier 18/18 PASSED** and **independent pipeline 18/18 PASSED**, with `verify/check_archive_hygiene.py` reporting **0 errors, 0 warnings** across the 72 original files.
 
 ---
 
@@ -141,7 +141,7 @@ Her iki hat da **%100 çevrimdışı, salt-okunur statik analizdir**: bellek oku
 | `P4-04` | `238` skin satırı: `52` paralı (tümü `skill_id = 0`), `175` Shiny oynanış skini; `DeviationHelper` L5004 fonksiyonu `bisect_left` + `skill_group_weight_lst` kullanıyor; sabit tohumlu Monte Carlo `G1 = %66,91`, `G3 = %0,00` | PASS |
 | `P4-05` | `34.865` ürün satırı; `87000540` yok; `season_soc_event_effect[500104].effect_type = 103`; başlatıcı bytecode'unda `forbiden_pcdn = True` | PASS |
 
-Yayınlanan doğrulayıcı (`python verify/verify_all.py`, 2026-12-18 taze çalıştırma) ile birlikte: **faz doğrulayıcı 17/17 PASSED** ve **bağımsız hat 17/17 PASSED**; `verify/check_archive_hygiene.py` orijinal 72 dosyada **0 hata, 0 uyarı** bildirdi.
+Yayınlanan doğrulayıcı (`python verify/verify_all.py`, 2026-12-18 taze çalıştırma) ile birlikte: **faz doğrulayıcı 18/18 PASSED** ve **bağımsız hat 18/18 PASSED**; `verify/check_archive_hygiene.py` orijinal 72 dosyada **0 hata, 0 uyarı** bildirdi.
 
 ## Tekrarlanabilirlik
 

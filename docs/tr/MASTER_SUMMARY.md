@@ -69,4 +69,4 @@ Tam kanıtlar ve türetmeler: [Faz 3 Düzeltme Raporu](phase3_corrections/correc
 - `E2_MODEL_CONDITIONED`: İstemci verisine dayanan ancak model/varsayım gerektiren türetmeler.
 - `E3_HYPOTHESIS_SERVER`: Sunucu taraflı davranış, canlı etkinleştirme, süresi dolmuş havuzlar ve hukuki/rıza sonuçları; [Doğrulanamayan İddialar](phase3/unverified_claims.md) ve [METHODOLOGY.md](../../METHODOLOGY.md) belgelerinde sınırlarıyla belgelenmiştir.
 
-Bu arşiv **çevrimdışı statik analizdir**; çalışan oyuna bağlanmaz, bellek okumaz, oyun dosyalarını değiştirmez. 2026-12-18 tarihli bağımsız çapraz doğrulama eki yalnızca ikinci bir statik çözümleme hattıyla 17/17 doğrulamayı kayda geçirir; yeni iddia eklemez ve hiçbir kanıt seviyesini değiştirmez.
+Bu arşiv **çevrimdışı statik analizdir**; çalışan oyuna bağlanmaz, bellek okumaz, oyun dosyalarını değiştirmez. 2026-12-18 tarihli bağımsız çapraz doğrulama eki yalnızca ikinci bir statik çözümleme hattıyla 18/18 doğrulamayı kayda geçirir; yeni iddia eklemez ve hiçbir kanıt seviyesini değiştirmez.

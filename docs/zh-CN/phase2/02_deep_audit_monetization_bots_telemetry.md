@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **方法论与范围：** 本报告通过 **100% 离线（offline）静态分析**生成，研究对象为本地 Steam 安装目录中的文件（`ONCE_HUMAN.exe`、`script.npk` 与 `Documents/script.npk`，均位于 `Steam/steamapps/common/Once Human/`）。未对运行中的游戏进程、内存或反作弊组件实施**任何干预**。
 >
-> 本次审计共索引 **101,851** 条合并归档条目（`script.npk`：101,807 条 + `Documents/script.npk`：2,345 条补丁记录），并以零错误完整解析了 **9,929** 个核心 `.pyc` 模块（1,806 张 `game_common\data` 表、812 张 `client_data` 表、全部 7 个区域配置以及 4,564 个逻辑模块）。本报告中的全部数值发现均可通过 [verify_all_findings_part2.py](../../../verify/verify_all.py) 单条命令独立复现验证（`12/12 PASS`）。
+> 本次审计共索引 **101,851** 条合并归档条目（`script.npk`：101,807 条 + `Documents/script.npk`：2,345 条补丁记录），并以零错误完整解析了 **9,929** 个核心 `.pyc` 模块（1,806 张 `game_common\data` 表、812 张 `client_data` 表、全部 7 个区域配置以及 4,564 个逻辑模块）。本报告中的全部数值发现均可通过 [verify_all_findings_part2.py](../../../verify/verify_all.py) 单条命令独立复现验证（`18/18 PASS`）。
 
 > [!NOTE]
 > **语言与本地化说明：** 游戏 `translate\` 目录下共包含 49 个翻译文件（`en`、`de`、`fr`、`jp`、`kr`、`la_es`、`pt`、`ru`、`cn_zh`、`hk_zh`），**不包含土耳其语本地化（`tr`）**。所有交叉核验均直接援引游戏官方英文（`translate_data_en*.pyc`）及中文源文本的逐字内容。

@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **Metodoloji ve Kapsam:** Bu rapor **%100 çevrimdışı (offline) statik analiz** ile yerel Steam kurulumundaki dosyalardan (`ONCE_HUMAN.exe`/Steam/steamapps/common/Once%20Human/ONCE_HUMAN.exe), `script.npk`/Steam/steamapps/common/Once%20Human/script.npk) ve `Documents/script.npk`/Steam/steamapps/common/Once%20Human/Documents/script.npk)) üretilmiştir. Çalışan oyun sürecine, belleğe veya anti-cheat bileşenlerine **hiçbir müdahale yapılmamıştır**.
 >
-> Toplam **101.851** birleştirilmiş arşiv girdisi (`script.npk`: 101.807 + `Documents/script.npk`: 2.345 yama kaydı) indekslenmiş; **9.929** çekirdek `.pyc` modülü (1.806 `game_common\data` tablosu, 812 `client_data` tablosu, 7 bölgenin tamamı ve 4.564 mantık modülü) sıfır hatayla ayrıştırılmıştır. Bu rapordaki tüm sayısal bulgular [verify_all_findings_part2.py](../../../verify/verify_all.py) ile tek komutta (`12/12 PASS`) bağımsız olarak yeniden doğrulanabilir.
+> Toplam **101.851** birleştirilmiş arşiv girdisi (`script.npk`: 101.807 + `Documents/script.npk`: 2.345 yama kaydı) indekslenmiş; **9.929** çekirdek `.pyc` modülü (1.806 `game_common\data` tablosu, 812 `client_data` tablosu, 7 bölgenin tamamı ve 4.564 mantık modülü) sıfır hatayla ayrıştırılmıştır. Bu rapordaki tüm sayısal bulgular [verify_all_findings_part2.py](../../../verify/verify_all.py) ile tek komutta (`18/18 PASS`) bağımsız olarak yeniden doğrulanabilir.
 
 > [!NOTE]
 > **Dil / Lokalizasyon Notu:** Oyunun `translate\` dizininde toplam 49 çeviri dosyası (`en`, `de`, `fr`, `jp`, `kr`, `la_es`, `pt`, `ru`, `cn_zh`, `hk_zh`) bulunmaktadır; **Türkçe lokalizasyon (`tr`) mevcut değildir**. Tüm çapraz doğrulamalar oyunun resmi İngilizce (`translate_data_en*.pyc`) ve Çince kaynak metinleri üzerinden birebir alıntıyla yapılmıştır.

@@ -40,7 +40,7 @@ python verify/verify_all.py --game-dir "C:\Program Files (x86)\Steam\steamapps\c
 ```
 
 - **100% 只读且离线：** 不附加运行中的游戏进程、不读写内存、不触碰反作弊、不修改任何游戏文件，运行结束后自动清理临时解压目录。
-- 详细说明见 [verify/README.md](verify/README.md)，最新冷验证输出见 [data/json/cold_verification_results.json](data/json/cold_verification_results.json)（**17/17 PASS**）。
+- 详细说明见 [verify/README.md](verify/README.md)，最新冷验证输出见 [data/json/cold_verification_results.json](data/json/cold_verification_results.json)（**18 项检查 PASS**）。
 
 ---
 

@@ -4,7 +4,7 @@
 
 [![Audit Scope](https://img.shields.io/badge/Scope-Phases%201%E2%80%934%20%2B%2010%20Errata-blue)](docs/en/MASTER_SUMMARY.md)
 [![Method](https://img.shields.io/badge/Method-100%25%20Offline%20Static%20Analysis-brightgreen)](METHODOLOGY.md)
-[![Cold Verification](https://img.shields.io/badge/Cold%20Verifier-17%2F17%20PASS-success)](verify/README.md)
+[![Cold Verification](https://img.shields.io/badge/Cold%20Verifier-18%20Checks%20PASS-success)](verify/README.md)
 [![Zero Game Assets](https://img.shields.io/badge/DMCA%20Hygiene-Zero%20Proprietary%20Binaries-informational)](LICENSE)
 
 

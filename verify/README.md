@@ -31,8 +31,10 @@ python verify/verify_all.py --game-dir "C:\Program Files (x86)\Steam\steamapps\c
 1. Computes SHA-256 hashes of `ONCE_HUMAN.exe`, `script.npk`, and `Documents/script.npk`.
 2. Runs `npk_extract.js` in read-only mode to extract **only the 54 target `.pyc` modules** into an OS temporary directory (`tempfile.TemporaryDirectory`).
 3. Decodes NeoX `BinDict` tables and Python 3.11 shuffled-opcode `.pyc` code objects using `oh_decoder.py`.
-4. Executes **17 independent assertions** spanning Phase 1 (`V-P1-01..03`), Phase 2 (`V-P2-01..05`), Phase 3 + Corrections (`V-P3-01..04`), and Phase 4 (`V-P4-01..05`).
+4. Executes **18 independent checks** spanning Phase 1 (`V-P1-01..03`), Phase 2 (`V-P2-01..05`), Phase 3 + Corrections (`V-P3-01..04`), and Phase 4 (`V-P4-01..05` + `V-P4-02b`).
 5. Deletes the entire temporary extraction directory automatically before exiting (`0` = all pass).
+
+> **Note on check count:** The verifier runs **18 independent checks**. These correspond to **17 core verification vectors** (Phases 1–4 structural/numerical assertions) plus **1 extended check** (`V-P4-02b`) that enumerates all 45 CAT1 bundles for trap counting. The cold verification result JSON reports both individual check statuses and the aggregate.
 
 ### Per-Vector Scope Table / 逐向量验证范围
 

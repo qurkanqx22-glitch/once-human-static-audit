@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **Methodology and Scope:** This report was produced via **100% offline static analysis** of files from a local Steam installation (`ONCE_HUMAN.exe`, `script.npk`, and `Documents/script.npk` inside the `Steam/steamapps/common/Once Human/` directory). **No interference whatsoever** was performed on the running game process, memory, or anti-cheat components.
 >
-> A total of **101,851** merged archive entries (`script.npk`: 101,807 + `Documents/script.npk`: 2,345 patch entries) were indexed; **9,929** core `.pyc` modules (1,806 `game_common\data` tables, 812 `client_data` tables, all 7 regions, and 4,564 logic modules) were decoded with zero errors. Every quantitative finding in this report can be independently re-verified in a single command (`12/12 PASS`) using [verify_all_findings_part2.py](../../../verify/verify_all.py).
+> A total of **101,851** merged archive entries (`script.npk`: 101,807 + `Documents/script.npk`: 2,345 patch entries) were indexed; **9,929** core `.pyc` modules (1,806 `game_common\data` tables, 812 `client_data` tables, all 7 regions, and 4,564 logic modules) were decoded with zero errors. Every quantitative finding in this report can be independently re-verified in a single command (`18/18 PASS`) using [verify_all_findings_part2.py](../../../verify/verify_all.py).
 
 > [!NOTE]
 > **Language / Localization Note:** The game's `translate\` directory contains 49 translation files (`en`, `de`, `fr`, `jp`, `kr`, `la_es`, `pt`, `ru`, `cn_zh`, `hk_zh`); **no Turkish localization (`tr`) exists**. All cross-verifications were conducted using verbatim quotations from the game's official English (`translate_data_en*.pyc`) and Chinese source texts.
