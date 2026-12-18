@@ -1,0 +1,14 @@
+# Never commit proprietary game files, extracted bytecode, or temp artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.npk
+*.dll
+*.exe
+*_dis.txt
+*disasm*.txt
+extracted*/
+new_patch_pyc/
+tmp_verify*/
+.DS_Store
+Thumbs.db

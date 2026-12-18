@@ -1,0 +1,67 @@
+# ONCE HUMAN — OYUNCU VERİ AKIŞI, A/B TEST VE ÜÇÜNCÜ TARAF SDK ENVANTERİ (TEST 4, VEKTÖR M & N)
+
+> [!WARNING]
+> **ERRATA / DÜZELTME NOTU (ŞEFFAFLIK KAYDI):** Bu belge, Faz 3 araştırmasının orijinal tarihî anlık görüntüsüdür. Rapor yayımlanmadan önce yapılan bağımsız yeniden denetimde **10 maddede düzeltme / netleştirme** yapılmıştır (ör. `SkinTimeBox` beklenen maliyeti `21,23 → 17,47` kutu, gerçek CAT1 şişirilmiş paket `19 → 3` benzersiz paket + Faz 4'te `7` tamamlama tuzağı, Market Center `%13 → %12` satış + `%1` iadeli depozito, `794` kuralda MECE ayrışım, `impPrivacy` iOS kapsamı ve `11.832 / 100.972` kapsam oranı).
+> Güncel ve kesin düzeltilmiş metrikler için önce **[Faz 3 Düzeltme Raporu](../phase3_corrections/corrections_report.md)** ve **[Faz 4 (1. Aşama) Raporu](../phase4/04_phase4_stage1_report.md)** belgelerine bakın. Orijinal rapor, araştırma şeffaflığı gereği silinmeden arşivlenmiştir.
+
+
+> [!IMPORTANT]
+> **Statik Kanıt Sınırı:** Bir DLL veya fonksiyonun yerel kurulumda bulunması, her bölgede ve her oturumda aktif olarak veri gönderdiğini tek başına kanıtlamaz. Aşağıdaki analizde Python baytkodundan ağ çağrısına kadar kanıtlanan zincirler ile native C++ DLL (`NtUniSdkBase.dll`, `NtUniSdkAdsEventReporter.dll`) sınırında statik olarak izlenemeyen kısımlar açıkça işaretlenmiştir.
+
+## 1. Uçtan Uca Oyuncu Veri Akış Diyagramı
+
+```mermaid
+flowchart TD
+  OS["Windows OS / Win32 API (GetDiskFreeSpaceExW, GPU, CPU, MAC, IP)"] --> DrpfBase["impDrpf._get_base_drpf_common_info()"]
+  Steam["Steamworks / UniSDK (STEAM_ID, player_uid, hostid, ISP)"] --> DrpfPlayer["impDrpf._get_player_drpf_common_info()"]
+  DrpfBase --> DrpfCommon["impDrpf._drpf_common() (except_keys / include_keys)"]
+  DrpfPlayer --> DrpfCommon
+  DrpfCommon --> ChanDrpf["ChannelBase.channel_drpf() -> json.dumps() -> unisdk.DRPF()"]
+  ChanDrpf --> NativeNet["[NATIVE C++ SINIRI] NtUniSdkBase.dll -> https://drpf-{gameid}.proxima.nie.easebar.com"]
+  ShopUI["Magaza Olayi"] --> MallLog["ShoppingMallLog.send_recommend_log() (7 alan beyaz liste)"]
+  MallLog --> DrpfCommon
+  ShopUI --> BigData["MallBigDataHelper._create_request() -> POST https://h73na-udataresys-extranet.nie.easebar.com/recommender/play"]
+  PayEvent["Acilis / Oturum / Satin Alma"] --> AF["AppsFlyerReporter._send_request() (limit_ad_tracking=False, PC riza kapisi yok)"]
+  AF --> AFEnd["HTTPS POST https://events.appsflyer.com/v1.0/s2s/..."]
+  TwitchEv["Yayinci / Kampanya Etkinligi"] --> TwitchRep["TwitchReporter.do_report() -> curl.async_http_post"]
+  TwitchRep --> AFKEnd["https://api.thisisafk.com/partners/events"]
+```
+
+## 2. TEST 4 — Kişisel Veri Kategorilerine Göre 6 Aşamalı İletim Zinciri (§17)
+
+| Veri Kategorisi | 1. Data Source | 2. Collector | 3. Serializer | 4. Payload Alanları | 5. Network Request | 6. Endpoint / Sınır |
+|---|---|---|---|---|---|---|
+| MAC Adresi & Cihaz Kimlikleri (UDID/IMEI/OAID/CAID) | UniSDK cihaz prop + sistem adaptörü | `impDrpf._get_base_drpf_common_info()` | `ChannelBase.channel_drpf()` -> `json.dumps(ensure_ascii=False)` | `mac_addr, udid, first_device_id, imei, oaid, caid` (*FPS loglarında `FPS_EXCEPT_KEYS` ile hariç*) | `unisdk.DRPF(json_str)` | `https://drpf-{gameid}.proxima.nie.{easebar|netease}.com` (**Native C++ sınırı**) |
+| Genel IP (IPv4/IPv6) & ISP | UniSDK `USER_IP` / ağ sorgusu | `impDrpf._get_base/player_drpf_common_info()` & `AppsFlyerReporter` | `json.dumps` | `ip, ipv6, isp` (DRPF) ve `ip` (AppsFlyer) | `unisdk.DRPF()` & `AppsFlyerReporter._send_request()` | DRPF (**Native sınır**) + **`https://events.appsflyer.com/v1.0/s2s/...` (Tam Python HTTP kanıtlı)** |
+| Donanım (GPU, CPU, C:\ Disk Alanı, Studio Tespiti) | Win32 `GetDiskFreeSpaceExW`, DX/GPU sürücü | `impDrpf._get_base_drpf_common_info()` & `AppsFlyerReporter._gpu_name` | `json.dumps` | `gpu, gpu_driver, cpu, disk_free, is_suspected_studio_device`; AF: `device_model=_gpu_name` | `unisdk.DRPF()` & `AppsFlyerReporter._send_request()` | DRPF + **`events.appsflyer.com`** |
+| SteamID & Hesap/Karakter Kimliği | `steam_api64.dll` / UniSDK `STEAM_ID` | `impDrpf._get_player_drpf_common_info()` | `json.dumps` | `steam_id, player_uid, hostid, role_level, vip, role_name, create_time` | `unisdk.DRPF(json_str)` | DRPF (**Native sınır**) |
+| Satın Alma & Harcama Geliri (`af_revenue`) | Oyun içi IAP / mağaza olayı | `AppsFlyerReporter.report_event()` | `json.dumps` + `_mx_hmac_sha256` | `device_ids, request_id, device_os_version, device_model, limit_ad_tracking=False, ip, ua, af_currency, af_revenue, event_name` | Asenkron HTTPS POST (Python) | **`https://events.appsflyer.com/v1.0/s2s/inapp/app/...` (Tam kanıtlı)** |
+| Mağaza Tıklama & Öneri Telemetrisi | Mağaza UI (`ShoppingMallLog`) | `impDrpf.mall_buy_recommend_info()` | `json.dumps` (**yalnızca 7+3 beyaz liste**) | `sence_id, item_id, state, us_index, org_buy_item_id, server, role_id, type, project, source` | `unisdk.DRPF()` + `SimpleAsyncHTTPClient2` | DRPF + **`https://h73na-udataresys-extranet.nie.easebar.com/recommender/play`** |
+| Twitch / Yayıncı Kampanya Atıfı | Kampanya / hesap olayı | `TwitchReporter.do_report()` | `json.dumps` | `request_id, streamer (uid), event, campaign, game="Once Human", username, currency="USD", value=1000` | `curl.async_http_post()` | **`https://api.thisisafk.com/partners/events` (Tam kanıtlı)** |
+
+## 3. Vektör M — A/B Testleri, Uzaktan Yapılandırma, Hotfix ve Oyuncu Grupları (§24)
+
+Tüm `11,832` `.pyc` modülü tarandı ve **`356`** modülde deney, gray-release, hotfix, öneri veya kohort referansı tespit edildi. Bunlar altyapı ile ekonomik kişiselleştirme arasında net olarak ayrıştırıldı:
+
+- **Altyapı / Teknik Gray-Release / Hotfix (`159` modül):** `BINDICT_MMAP_GRAY_STATE`, `pyl_gray_state`, `mbs/common/entity_decl_hotfix.pyc` ve özellikle **`helper/HotfixHelper.pyc`**.
+  - **Canlı Güncellemesiz Kod & Veri Değişikliği Kanıtı (`helper/HotfixHelper.pyc`):** Fonksiyonlar: `replace_func`, `replace_func_code`, `update_data`, `update_data_batch`, `del_data`, `update_data_attr`, `update_data_multi_attr`, `del_data_attr`, `reload_data` (`__hotfix_data__`). İstemci, yeni `.exe` veya `.npk` yaması indirmeden çalışma zamanında hem Python fonksiyonlarını hem salt-okunur veri tablolarını değiştirebilir.
+- **Öneri & UDS / A/B Altyapısı (`5` modül):** `helper/MallBigDataHelper.pyc` (`https://h73na-udataresys-extranet.nie.easebar.com/recommender/play`), `helper/CharmUdsDataHelper.pyc` (MD5 imza + nonce ile UDS koleksiyon/sıralama sorguları).
+- **Monetizasyon Teklif / Geri Dönen & Yeni Oyuncu Kohortları (`42` modül):** Yeni oyuncu (`new_player_replace_dict`), geri dönen oyuncu (`reflux`/`return_lottery`), açılır paket (`pop_gift`) hedefleri.
+- **Kritik Sınır (§24):** Özellik bayrağı veya `HotfixHelper` altyapısının varlığı, bunların her oyuncuya farklı fiyat veya gizli gacha oranı uygulamak için kullanıldığını **kanıtlamaz**. Canlı sunucu hotfix yükleri ve `udataresys` sıralama ağırlıkları statik analizle görülemez.
+
+## 4. Vektör N — Tam Üçüncü Taraf SDK ve Yerel DLL Envanteri (§25, 10 Zorunlu Alan)
+
+Yerel kurulumda **`208`** ikili/yapılandırma dosyası ve `ReadMe_UniSDK.txt` içinde **`19`** NetEase UniSDK bileşeni envanterlendi. Özellikle **`impPrivacy.pyc`** modülünün Windows PC de `get_privacy_status is only useful for ios` dönerek iOS dışındaki platformlarda gizlilik durum sorgusunu devre dışı bıraktığı ve **`AppsFlyerReporter._send_request`** fonksiyonunun **`limit_ad_tracking = False`** sabitini kodladığı kanıtlandı.
+
+| 1. SDK / Kategori | 2. Sürüm | 3. Yerel Modül Yolu | 4. Okuduğu Veri Türleri | 5. Çağıran Fonksiyonlar | 6. İletişim Domaini | 7. Veri Aktarım Zinciri | 8. İzin / Rıza Mekanizması | 9. Üçüncü Taraf İlişkisi | 10. Statik Analiz Sınırı |
+|---|---|---|---|---|---|---|---|---|---|
+| **NetEase UniSDK Base & DRPF** (Analytics / Login / Billing) | `v3.8.0.0` | `NtUniSdkBase.dll`, `unisdk_helper/gamereleated_members/impDrpf.pyc`, `ChannelBase.pyc` | MAC, UDID, IMEI/OAID/CAID, IPv4/6, GPU/CPU, C:\ disk, SteamID, ISP, VIP, rol seviyesi | `impDrpf._drpf_common`, `SocialPlatform.channel_drpf`, `ChannelBase.channel_drpf` | `drpf-*.proxima.nie.easebar.com`, `*.netease.com` | Python `json.dumps` -> `unisdk.DRPF()` -> `NtUniSdkBase.dll` | `impPrivacy` PC de yalnızca iOS; EULA/WebView (`NtUniSdkProtocol.dll v1.2.6`) | Birinci taraf yayıncı (NetEase / Starry Studio / Exptional Global) | `unisdk.DRPF()` sonrası native HTTP gövdesi ve alan kırpma görülmez |
+| **AppsFlyer S2S** (Advertising / Attribution) | `S2S v1.0` + `NtUniSdkAdsEventReporter.dll v1.0.4.0` | `unisdk_helper/platform_manager/AppsflyerReporter.pyc`, `NtUniSdkAdsEventReporter.dll` | `device_ids` (yerel dosya), `_gpu_name`, `_ip`, `af_revenue`, `af_currency`, `event_name`, sahte Steam/PC UA | `AppsFlyerReporter.af_first_open_request`, `af_session_request`, `report_event`, `_send_request` | `events.appsflyer.com` | Python dict (`limit_ad_tracking=False`) -> HMAC-SHA256 -> HTTPS POST | **`_need_report()` yalnızca `_white_channels` kontrolü yapar; PC kullanıcı rıza kapısı yok** | Üçüncü taraf reklam atıf şirketi (AppsFlyer Ltd.) | Canlı `_white_channels` değerinin Steam Global da aktif olup olmadığı dinamik test gerektirir |
+| **Twitch / AFK Partner** (Attribution / Social) | Özel Python istemci | `unisdk_helper/platform_manager/TwitchReporter.pyc`, `impTwitchRivals.pyc` | `uid` (streamer), `username`, `event_name`, `currency="USD"`, `value=1000` | `TwitchReporter.do_report` | `api.thisisafk.com` | Python `json.dumps` -> `curl.async_http_post` | Doğrudan rıza kontrolü yok (kampanya/olay tetikli) | Üçüncü taraf yayıncı/influencer atıf ortağı (AFK) | Hangi etkinliklerin canlıda `do_report` tetiklediği sunucu kampanyasına bağlıdır |
+| **TikTok / ByteDance USDK** (Attribution / Social) | Özel yardımcı | `game_common/helper/TiktokHelper.pyc` | İmzalı payload (`hmac_sha256`, `base64_encode`, `nonce`) | `TiktokHelper.build_sign_header`, `get_payload` | `usdk.dailygn.com` | Python imza oluşturucu -> HTTP (çağırıcıya göre) | İstemcide ayrı izin kapısı yok | Üçüncü taraf (ByteDance / TikTok) | Global Steam istemcisinde aktif çağrı frekansı statik olarak belirsizdir |
+| **Pharos** (Performance / Network Routing) | `v3.18.2.0` | `pharos.dll`, `NtUniSdkPharos.dll`, `net/PharosManager.pyc`, `unisdk_helper/gamereleated_members/impPharos.pyc` | Gecikme (RTT), IP/ISP ağ rotası, bağlantı kalitesi | `PharosManager`, `impPharos` | NetEase Pharos/HttpDNS uç noktaları (`NtUniSdkHttpDNS.dll v1.0.0.0`) | Python `impPharos` -> `NtUniSdkPharos.dll` -> `pharos.dll` | Ağ altyapısı (ayrı kullanıcı opt-out yok) | NetEase ağ optimizasyon SDK sı | Native DLL içi telemetri detayları |
+| **CrashHunter & UniWER** (Crash Reporting / APM) | Özel + `UniWER.dll` | `CrashHunterMisc.dll`, `UniCrashReporterUtil.dll`, `UniWER.dll`, `cc_bin/ReportOnlineLog.dll`, `cc_bin/sysinfo.dll` | Çökme yığın izi, bellek minidump, işletim sistemi/donanım bilgisi | Native istisna yakalayıcı & Python crash modülleri (`13` modül) | NetEase CrashHunter / APM uç noktaları | SEH/WER -> minidump -> native yükleyici | Otomatik çökme raporlama | NetEase birinci taraf çökme analiz altyapısı | Minidump içinde hangi bellek sayfalarının yüklendiği |
+| **SecureEngineSDK64** (Anti-Cheat / Güvenlik) | PE sürüm yok | `SecureEngineSDK64.dll` (anti-cheat modülleri: `4` Python referansı) | Süreç/bellek/donanım bütünlük sinyalleri, `is_suspected_studio_device` | Native `ONCE_HUMAN.exe` yüklemesi + istemci güvenlik köprüsü | NetEase güvenlik sunucuları | Native PE koruması / anti-cheat sürücü/modül | Oyun EULA zorunlu koşulu | NetEase / anti-cheat koruma bileşeni | Kapalı kaynak/paketli ikili; çalışma zamanı taraması incelenmemiştir |
+| **Steamworks** (Login / Payment / Platform) | `06.75.97.18` + `NtUniSdkSteam.dll v1.9.1.0` | `steam_api64.dll`, `NtUniSdkSteam.dll`, `unisdk_helper/` | `STEAM_ID`, Steam oturum bileti, Steam IAP makbuzu, dil/ülke | `impPay`, `impLoginData`, `CommonSDKManager` | Valve Steam istemci IPC / Steam Web API | `NtUniSdkSteam.dll` -> `steam_api64.dll` | Steam platform oturumu ve ödeme onayı | Üçüncü taraf platform (Valve Corp.) | Steam ödeme sunucu doğrulaması sunucudadır |
+| **Discord Game & Slayer SDK** (Social / Login) | `v1.0.3.0` & `v1.13.0.0` | `discord_game_sdk.dll`, `discord_partner_sdk.dll`, `NtUniSdkDiscordGame.dll`, `NtUniSdkDiscordSlayer.dll`, `impDiscordSocial.pyc` (`10` modül) | Discord hesap bağlama, zengin durum (Rich Presence), sosyal etkinlik | `impDiscordSocial`, `impDiscordActivity`, `ActivityDiscordBind` | Discord IPC / API | Python -> `NtUniSdkDiscord*.dll` -> `discord_*_sdk.dll` | Kullanıcı Discord hesap bağlama onayı | Üçüncü taraf (Discord Inc.) | Discord RPC aktifliği kullanıcı bağlamasına bağlıdır |
+| **NetEase FaceDetect, CC Live & Embedded CEF WebView** (Biometric / Video / Push-Web) | `FaceDetect v1.0.2.3`, `CEF Chromium 109.0.5414.120`, `OpenSSL 1.0.0d` | `NtUniSdkFaceDetect.dll`, `CCGameCaptureHook64.dll`, `CCLiveDataSdk.dll`, `webviewsupport.cef904430/libcef.dll`, `cc_bin/libeay32.dll` | Yüz tespiti (muhtemelen CN gerçek kimlik), ekran/ses yakalama, gömülü web oturum çerezleri | `CCMiniManager.pyc`, `NtUniSdkNgWebview.dll v1.2.15.0` | NetEase CC / WebView ödeme & duyuru sayfaları | Native DLL yüklemesi | Kullanıcı webview / sesli sohbet izni | NetEase CC / Chromium / OpenSSL üçüncü taraf bileşenleri | **Diskte bulunması global Steam de yüklendiğini kanıtlamaz**; Chromium 109 (2023 EOL) ve OpenSSL 1.0.0d (2011 EOL) eski bileşen hijyeni riskidir |

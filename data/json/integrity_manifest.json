@@ -1,0 +1,162 @@
+{
+  "audit_phase": "Phase 3 Extension",
+  "analysis_date_utc": "2026-12-08T04:36:04.766860+00:00",
+  "game_version": {
+    "release_tag": "\"tag version[1.68.5]\"",
+    "package_version": "2464723",
+    "client_tag": "client-win",
+    "steam_appid": "2139460\n\u0000"
+  },
+  "environment": {
+    "python_version": "3.12.8",
+    "os": "Windows-10-10.0.19045-SP0",
+    "parser_version": "BinDictDecoder-v3.0 + MarshalReader-Py311-v3.0",
+    "script_version": "3.0.0"
+  },
+  "source_archives_sha256": {
+    "ONCE_HUMAN.exe": {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Once Human\\ONCE_HUMAN.exe",
+      "size_bytes": 122424840,
+      "sha256": "a8c25789a9c38414ca0c2d21d63211ad9df64c30ec6ae86972c5c30b94d97f58",
+      "mtime_utc": "2026-12-03T01:48:11.452291+00:00"
+    },
+    "script.npk": {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Once Human\\script.npk",
+      "size_bytes": 375099404,
+      "sha256": "1f56130cc09ae359df794db3281ad53ea15e08a42fa8a824f3e5d92dde2a0aa5",
+      "mtime_utc": "2026-12-03T01:48:11.527387+00:00"
+    },
+    "Documents\\script.npk": {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Once Human\\Documents\\script.npk",
+      "size_bytes": 95946618,
+      "sha256": "3e14b370bdbe11edb6a479f94e5697bd35093c4ee354f637206fd3b183dd7b94",
+      "mtime_utc": "2026-12-06T01:08:45.316677+00:00"
+    },
+    "version": {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Once Human\\version",
+      "size_bytes": 10,
+      "sha256": "d0f85477b9abb890361e5b148310c619bccfb6ae14f7f69df80c0b97bad3d7ee",
+      "mtime_utc": "2026-11-13T00:16:41.288531+00:00"
+    },
+    "jobclub_release_tag": {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Once Human\\jobclub_release_tag",
+      "size_bytes": 24,
+      "sha256": "22204184afe52343b0b3b33f8410a8419c3d168eec196cd5355f1bdaa83b8aa4",
+      "mtime_utc": "2026-12-03T01:48:11.811356+00:00"
+    },
+    "Documents\\versionPackage": {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Once Human\\Documents\\versionPackage",
+      "size_bytes": 7,
+      "sha256": "2e1c0f1bec3f2a1bc342cd7c01961307e52b70ef06c9f38bbf5a1be902384d86",
+      "mtime_utc": "2026-12-06T01:06:59.547976+00:00"
+    },
+    "ReadMe_UniSDK.txt": {
+      "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Once Human\\ReadMe_UniSDK.txt",
+      "size_bytes": 440,
+      "sha256": "81fe799495fe9f9b105ed894a5c906b335358ad81afa1734064df38ec5b82ee8",
+      "mtime_utc": "2026-11-12T13:47:47.402099+00:00"
+    }
+  },
+  "key_extracted_pyc_sha256": {
+    "game_common\\data\\store_data.pyc": {
+      "size_bytes": 440288,
+      "sha256": "d7dc9a7e754b90cd63cefec9eb1125934640738ed2ab08826f39dfbcf83e2291"
+    },
+    "game_common\\data\\store_single_item_price_data.pyc": {
+      "size_bytes": 8338,
+      "sha256": "169bf203b1c7a42b6ed08e82af67419b762c8806df33a516c86941d1573c543d"
+    },
+    "game_common\\data\\battle_pass_discount_data.pyc": {
+      "size_bytes": 1329,
+      "sha256": "5e903f9e53cffeea435feef6d4f78265d9ee6b445a56ed8397a63daba3054d5b"
+    },
+    "game_common\\data\\battle_pass_reward_data.pyc": {
+      "size_bytes": 40657,
+      "sha256": "d273dd6a7beae96b74bdb8949c252362292ebdb1b73a3e2b9d10ee03212b5cc8"
+    },
+    "game_common\\data\\battle_pass_task_data.pyc": {
+      "size_bytes": 7836,
+      "sha256": "e82034dd977e85505906105d8c620ac560c0cbcd8bfb0fd11ee165710eda5d8b"
+    },
+    "game_common\\data\\gift_player_drop_rule_data.pyc": {
+      "size_bytes": 25138,
+      "sha256": "a2233d553f9b8c05c9d8a16cbfd16b645b7c234450eba5436ae14a861174ce6d"
+    },
+    "game_common\\data\\matching_room_parameters_data.pyc": {
+      "size_bytes": 1718,
+      "sha256": "690aaefb2000d235dd35438e73f2026db0facf3dcc7a7b2817ff75f7fde3cc69"
+    },
+    "game_common\\data\\eu_pc\\dummy_player_info_data.pyc": {
+      "size_bytes": 99778,
+      "sha256": "56b94d98612c5dd5fcb59c09bc1170bb614398ce180112b0fc7b6bde7df95665"
+    },
+    "game_common\\data\\eu_pc\\pvp_robot_name_lib.pyc": {
+      "size_bytes": 39342,
+      "sha256": "51011e5996e37afd829f4bccce690d59cccf7c08f9bdbf3a3f1f7b07aa4aa350"
+    },
+    "game_common\\data\\robot_territory_refresh_data.pyc": {
+      "size_bytes": 790,
+      "sha256": "eb74b7af01ab3235e6b310e90f382694290bf3fd96c75c6a24778f3121f18773"
+    },
+    "game_common\\data\\recharge_data.pyc": {
+      "size_bytes": 57051,
+      "sha256": "ef509691eb1fb89e3dd2a732d2fe34a95a1b912b6db36477de804e16385f96ff"
+    },
+    "game_common\\data\\charge_vip_param_data.pyc": {
+      "size_bytes": 694,
+      "sha256": "399adb02c67e9d2cf59115aa314c664deb66b60b13293847975b8aeacc62bce8"
+    },
+    "game_common\\data\\military_supply_crate_data.pyc": {
+      "size_bytes": 5512,
+      "sha256": "d8c56caaccd8136009dfc2c1f5114d16d6dd555f5de4254c092a5eb8c6b831df"
+    },
+    "game_common\\data\\military_supply_crate_drop_data.pyc": {
+      "size_bytes": 9874,
+      "sha256": "48a7deba6e1c70f3169acd071541df3808f96c04078ec7ab7edab2b6d5f89278"
+    },
+    "game_common\\data\\turntable_lottery_sub_pool_data.pyc": {
+      "size_bytes": 528,
+      "sha256": "9b33700a51b99149e157d469f441ac56574b1c6e6aeab25df93ddeba1846a28e"
+    },
+    "game_common\\data\\cn_pc\\lucky_draw_logic_data.pyc": {
+      "size_bytes": 598,
+      "sha256": "133e49fbfc6325e5e8da18c4c4fce9a6b09423c0c469a679cbeb19ac5e2c2996"
+    },
+    "game_common\\data\\eu_pc\\lucky_draw_logic_data.pyc": {
+      "size_bytes": 598,
+      "sha256": "7972c053ce4fc4364c18188f1a1070ca731d64804420dc6e2fa1d809bca7d5cf"
+    },
+    "game_common\\drop\\DropHelper.pyc": {
+      "size_bytes": 27867,
+      "sha256": "6f6f090036a562ab5b32a41494a06e8bdc14a848064bdbd886c0dccd1a4aeb5b"
+    },
+    "game_common\\utility.pyc": {
+      "size_bytes": 47718,
+      "sha256": "0bdf49146954fda6a65930103199b72cfae9ea2e25c871e245e001c308e478ce"
+    },
+    "helper\\MallBigDataHelper.pyc": {
+      "size_bytes": 21474,
+      "sha256": "3b676381fec8825fd1dd5acc2212e8c0d698e239daf91decc0dc01ba50162699"
+    },
+    "helper\\ShoppingMallLog.pyc": {
+      "size_bytes": 7838,
+      "sha256": "a3d9d84484f6b0615eb54cfd435702d53150bfbeac5567ea2f385674be3b6d9b"
+    },
+    "unisdk_helper\\gamereleated_members\\impDrpf.pyc": {
+      "size_bytes": 126969,
+      "sha256": "3a33e127feb0ae98a79ae76aada2d6d56f0468b1b759888aef99d8a832a1b4db"
+    },
+    "unisdk_helper\\CommonSDKManager.pyc": {
+      "size_bytes": 85531,
+      "sha256": "2f923fe9ff037915bb33b325a9287ec4bc89a87009892e097122d0b932566b08"
+    },
+    "patch\\patch_utils\\patch_drpf.pyc": {
+      "size_bytes": 35580,
+      "sha256": "c17f6348e778151bbafd403c991a59c07fc768504dfef99c1da5272a6d2368b6"
+    },
+    "client_url_const.pyc": {
+      "size_bytes": 12105,
+      "sha256": "2d0f1379535bf7ea9a7d94a86956e61abed9915b186d9a146e09e8f0c082e12b"
+    }
+  }
+}

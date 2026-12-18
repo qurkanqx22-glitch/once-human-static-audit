@@ -1,0 +1,160 @@
+{
+  "generated_utc": "2026-12-18 18:50:48 UTC",
+  "tooling": "independent: npk_tool.js + oh_lib.py (Phase 2 research pipeline) on fresh live extraction; cross-checked with archive verify/npk_extract.js",
+  "game_hashes": {
+    "ONCE_HUMAN.exe": {
+      "size": 122424840,
+      "sha256": "a8c25789a9c38414ca0c2d21d63211ad9df64c30ec6ae86972c5c30b94d97f58",
+      "mtime": "2026-12-03 01:48:11 UTC"
+    },
+    "script.npk": {
+      "size": 375099404,
+      "sha256": "1f56130cc09ae359df794db3281ad53ea15e08a42fa8a824f3e5d92dde2a0aa5",
+      "mtime": "2026-12-03 01:48:11 UTC"
+    },
+    "Documents/script.npk": {
+      "size": 96121738,
+      "sha256": "1dbe6dd6734e7183c133022ec7090d9cf1c03f157cc0bee9c78b122ca6f30a7b",
+      "mtime": "2026-12-09 19:09:30 UTC"
+    }
+  },
+  "archive_recorded_hashes": {
+    "ONCE_HUMAN.exe": "a8c25789a9c38414ca0c2d21d63211ad9df64c30ec6ae86972c5c30b94d97f58",
+    "script.npk": "1f56130cc09ae359df794db3281ad53ea15e08a42fa8a824f3e5d92dde2a0aa5",
+    "Documents/script.npk": "114083c7ec8b1ed67c796e2fa7eb17a4d10b896eb033503bf327841271420749"
+  },
+  "extraction_crosscheck": {
+    "live_identical": 63,
+    "base_identical": 63,
+    "differing": 0,
+    "missing": 0
+  },
+  "manifest_module_hash_check": {
+    "unchanged": 25,
+    "changed": 0,
+    "absent": 0
+  },
+  "independent_passed": 17,
+  "independent_failed": 0,
+  "checks": [
+    {
+      "id": "P1-01",
+      "desc": "Combo Crate early-draw 0.000% hard lockout",
+      "status": "PASS",
+      "observed": "Pool19 row19001: w=5, rule=1600115, -5@[1,10]=(1, 10), -5@[11,20]=(11, 20); rule1600111 -5@(1, 3); weight-5 zero-locked grand-prize rows identified: 7 -> ['pool11/row11001(rule1600111,w5,-5@draw1..3)', 'pool12/row12001(rule1600111,w5,-5@draw1..3)', 'pool13/row13001(rule1600112,w5,-5@draw1..3)', 'pool15/row15001(rule1600113,w5,-5@draw1..3)', 'pool17/row17001(rule1600111,w5,-5@draw1..3)', 'pool18/row18001(rule1600111,w5,-5@draw1..3)', 'pool19/row19001(rule1600115,w5,-5@draw1..10)']",
+      "expected": "w=5, rule=1600115, -5@(1..10)+(11..20), -5@(1..3)"
+    },
+    {
+      "id": "P1-02",
+      "desc": "Lightforge draw-1 suppression rules present (320003=-3617, 330003=-362, >=30 pools)",
+      "status": "PASS",
+      "observed": "rule320003.weight_list[0]=-3617, rule330003.weight_list[0]=-362, suppressed_pools=30, pool_ids=[16, 17, 29, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 57, 58, 59, 60, 98]",
+      "expected": "-3617, -362, >=30"
+    },
+    {
+      "id": "P1-03",
+      "desc": "Wish Machine weighted tier table exists",
+      "status": "PASS",
+      "observed": "wish_probability_data entries=160",
+      "expected": ">0"
+    },
+    {
+      "id": "P2-01",
+      "desc": "Perpetual / never-full-price discounts & long Battle Pass flash sales",
+      "status": "PASS",
+      "observed": "store_data discounted=720, perm=263, never_full=372, total=635/720; ssip_perm=251/478; bp_days=[372.0, 372.0, 372.0, 372.0, 372.0, 450.4]",
+      "expected": "720, 635/720, 251/478, >=370d"
+    },
+    {
+      "id": "P2-02",
+      "desc": "CN vs Global draw_count 2x, +10 CN exchange items, CNY-only discount",
+      "status": "PASS",
+      "observed": "draw_count CN=10/EU=5; CN-only exchange items=10; yj198 CNY 198.0->168.0 USD 29.99->29.99",
+      "expected": "10/5, 10, CNY 198->168 / USD flat"
+    },
+    {
+      "id": "P2-03",
+      "desc": "Drop decay rules (1e-6 floor) & cycle caps",
+      "status": "PASS",
+      "observed": "half_decay=246, caps=794, 1e-6 in cal_avatar_limit_drop_prob.co_consts=True",
+      "expected": "246 / 794 / True"
+    },
+    {
+      "id": "P2-04",
+      "desc": "EOMM parameters, dummy name pools, AI bases, bot-name blocker",
+      "status": "PASS",
+      "observed": "lose_prot=2/4, bot_s=180/120, EU_dummy=3114, CN_dummy=3105, AI_bases=52, check_uds_robot_name=True, pvp_robot_name_lib_keys=2",
+      "expected": "2/4, 180/120, 3114, 3105, 52, True"
+    },
+    {
+      "id": "P2-05",
+      "desc": "23-tier VIP ladder (CNY 1.5M) & Big Data shop recommender",
+      "status": "PASS",
+      "observed": "VIP_tiers=23, max_money=1500000.0, Lv40_popups=1000, easebar_host=True",
+      "expected": "23 / 1,500,000 / 1000 / host"
+    },
+    {
+      "id": "P3-01",
+      "desc": "Base vs live Pool 29 weight_rule change (0/none -> 330003, weight_list[0]=-362)",
+      "status": "PASS",
+      "observed": "base weight_rule=0, live weight_rule=330003, base weight=372, live weight=372",
+      "expected": "0/None -> 330003"
+    },
+    {
+      "id": "P3-02",
+      "desc": "SkinTimeBox 37520001 expected boxes (absorbing Markov DP)",
+      "status": "PASS",
+      "observed": "max_days=45, E[N]=17.4749, cost=349.50 Crystgin",
+      "expected": "45d, 17.4749"
+    },
+    {
+      "id": "P3-03",
+      "desc": "AppsFlyer limit_ad_tracking, impPrivacy iOS note, thisisafk.com, HotfixHelper",
+      "status": "PASS",
+      "observed": "AF limit_ad_tracking=True, priv_ios=True, thisisafk=True, hotfix=['replace_func', 'update_data']",
+      "expected": "all True"
+    },
+    {
+      "id": "P3-04",
+      "desc": "Battle Pass XP control multipliers",
+      "status": "PASS",
+      "observed": "(30,2)=0.5, (45,3)=0.4",
+      "expected": "0.5 & 0.4"
+    },
+    {
+      "id": "P4-01",
+      "desc": "Market Center counts, 2 EL floor, UI L985 stack fee preview bug",
+      "status": "PASS",
+      "observed": "vendor_keys=2241, active=1890, stackable=1321, floors={2}, L985_skips_calculate_profit=True, refresh_total_price.co_names has calculate_profit=False, has_const_10000=True",
+      "expected": "2241/1890/1321/{2}/True"
+    },
+    {
+      "id": "P4-02",
+      "desc": "Bundle under-deduction traps (Chained Eclipse, Starry Cuties)",
+      "status": "PASS",
+      "observed": "ChainedEclipse coin_num=3380 vs ssip_sum=2620 (gap +760); StarryCuties coin_num=2340 vs ssip=[693, 694, 693] sum=2080 (gap +260)",
+      "expected": "3380/2620 & 2340/2080"
+    },
+    {
+      "id": "P4-03",
+      "desc": "Deviation Pool 3 69:1 weight ratio, mutex group, quality_dict",
+      "status": "PASS",
+      "observed": "Pool3 max:min=69:1, mutex_groups={3}, quality_dict_ok=173/173",
+      "expected": "69:1 / {3} / 173"
+    },
+    {
+      "id": "P4-04",
+      "desc": "Paid Deviation skins zero-P2W + L5004 bisect_left tail starvation",
+      "status": "PASS",
+      "observed": "rows=238, paid=52, paid_with_skill=0, shiny=175, stale_skill_in_paid=0; L5004 bisect=True, MC G1=66.91%, G3=0",
+      "expected": "52(0)/175, True, ~66.67%, G3=0"
+    },
+    {
+      "id": "P4-05",
+      "desc": "Live hotfix state (items, 87000540 removed, soc 500104=103, forbiden_pcdn)",
+      "status": "PASS",
+      "observed": "items=34865, 87000540_present=False, soc500104=103, forbiden_pcdn=True",
+      "expected": "34865 / False / 103 / True"
+    }
+  ]
+}

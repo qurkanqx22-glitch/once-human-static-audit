@@ -1,0 +1,4031 @@
+{
+  "TEST_1_BOT_MATCHMAKING": {
+    "caller_graph": {
+      "check_uds_robot_name": [
+        "game_common\\utility.pyc::<module>"
+      ],
+      "pvp_robot_name_lib": [
+        "game_common\\utility.pyc::check_uds_robot_name"
+      ],
+      "dummy_player_info_data": [],
+      "DummyUidHelper": [],
+      "batch_get_dummy_config_id": [
+        "game_common\\helper\\DummyUidHelper.pyc::<module>"
+      ],
+      "region_dummy_uid_data": [
+        "game_common\\helper\\DummyUidHelper.pyc::batch_get_dummy_config_id"
+      ],
+      "dummy_uid_server_region_data": [],
+      "matching_room_parameters_data": [
+        "entities\\clientavatar_members\\impRoomMatchAvatar.pyc::<module>",
+        "entities\\clientavatar_members\\impRoomMatchAvatar.pyc::impRoomMatchAvatar.client_req_match_room_response",
+        "entities\\clientavatar_members\\impRoomMatchAvatar.pyc::impRoomMatchAvatar.client_cancel_match_room_response",
+        "entities\\clientavatar_members\\impRoomMatchAvatar.pyc::impRoomMatchAvatar.match_room_info_sync",
+        "entities\\clientavatar_members\\impRoomMatchAvatar.pyc::impRoomMatchAvatar.get_room_match_dungeon_score",
+        "game_common\\division_competition\\DivisionHelper.pyc::calc_division_and_stars_by_score",
+        "ui\\data_model\\PanelDeviationSeasonMatchData.pyc::PanelDeviationSeasonMatchData.get_deviation_default_score",
+        "ui\\data_model\\PanelDeviationSeasonMatchData.pyc::PanelDeviationSeasonMatchData.get_deviation_competition_max_match_times"
+      ],
+      "time_trigger_for_robot_matching": [],
+      "rounds_consecutive_lose_triggered_protection": [],
+      "rounds_consecutive_win_triggered_protection": [],
+      "robot_territory_refresh_data": [],
+      "get_rust_server_robot_territory_conf_id": [
+        "game_common\\season\\SeasonHelper.pyc::<module>"
+      ],
+      "is_robot": [],
+      "is_dummy_player": [],
+      "PanelDeviationMatchToast": [
+        "ui\\PanelDeviationMatchToast.pyc::<module>"
+      ],
+      "PanelPanelMatchPop": [
+        "ui\\PanelPanelMatchPop.pyc::<module>"
+      ],
+      "CompRoomMatch": [
+        "dcs_extend\\component\\CompRoomMatch.pyc::<module>",
+        "dcs_extend\\component\\CompRoomMatch.pyc::CompRoomMatch"
+      ],
+      "impRoomMatchAvatar": [
+        "entities\\clientavatar_members\\impRoomMatchAvatar.pyc::<module>",
+        "entities\\clientavatar_members\\impRoomMatchAvatar.pyc::impRoomMatchAvatar"
+      ],
+      "area_battle_match_score_data": [
+        "game_common\\division_competition\\DivisionHelper.pyc::get_room_match_rank_with_score",
+        "ui\\data_model\\PanelDeviationRankData.pyc::PanelDeviationRankData.get_deviation_rank_small_icon_name_by_score",
+        "ui\\data_model\\PanelDeviationRankGuessData.pyc::PanelDeviationRankGuessData.get_deviation_rank_small_icon_name_by_score",
+        "ui\\data_model\\PanelDeviationSeasonMatchData.pyc::PanelDeviationSeasonMatchData.get_deviation_rank_name",
+        "ui\\data_model\\PanelDeviationSeasonMatchData.pyc::PanelDeviationSeasonMatchData.get_deviation_rank_icon_prefab_name"
+      ]
+    },
+    "function_inventory": {
+      "entities\\clientavatar_members\\impRoomMatchAvatar.pyc": [
+        {
+          "func": "impRoomMatchAvatar",
+          "args": [],
+          "calls_names": [
+            "__name__",
+            "__module__",
+            "__qualname__",
+            "__init__",
+            "action",
+            "Str",
+            "Int",
+            "Bool",
+            "send_match_toast_tips",
+            "req_match_room",
+            "client_req_match_room_response",
+            "cancel_match_room",
+            "is_match_state",
+            "client_cancel_match_room_response",
+            "req_confirm_enter_room",
+            "req_confirm_enter_room_response",
+            "Uuid",
+            "Dict",
+            "match_room_info_sync",
+            "set_match_room_info_cache_data"
+          ],
+          "strs": [
+            "impRoomMatchAvatar"
+          ]
+        },
+        {
+          "func": "impRoomMatchAvatar.__init__",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "dict",
+            "match_room_cache_data",
+            "match_room_info_cache_data"
+          ],
+          "strs": []
+        },
+        {
+          "func": "impRoomMatchAvatar.send_match_toast_tips",
+          "args": [
+            "self",
+            "tips",
+            "second",
+            "force"
+          ],
+          "calls_names": [
+            "UIUtils",
+            "add_match_tips"
+          ],
+          "strs": []
+        },
+        {
+          "func": "impRoomMatchAvatar.req_match_room",
+          "args": [
+            "self",
+            "id_dungeon",
+            "extra_data"
+          ],
+          "calls_names": [
+            "logger",
+            "info",
+            "matching_activity",
+            "dict",
+            "call_server_action"
+          ],
+          "strs": [
+            "[room match] req_match_room id_dungeon:",
+            "client_req_match_room"
+          ]
+        },
+        {
+          "func": "impRoomMatchAvatar.client_req_match_room_response",
+          "args": [
+            "self",
+            "id_dungeon",
+            "proc_result"
+          ],
+          "calls_names": [
+            "logger",
+            "info",
+            "ClientReqMatchRoomRetErrCode",
+            "CODE_SUC",
+            "CODE_NOT_BE_PERMITTED",
+            "UIUtils",
+            "add_match_tips",
+            "get_ui_text",
+            "CODE_DUPLICATE_MATCHING",
+            "matching_room_parameters_data",
+            "get",
+            "dict",
+            "switch_match_ui"
+          ],
+          "strs": [
+            "[room match] client_req_match_room_response id_dungeon:",
+            " proc_result: ",
+            "TEXT_MATCH_CODE_NOT_BE_PERMITTED_TIPS",
+            "TEXT_MATCH_CODE_DUPLICATE_MATCHING",
+            "matching_title",
+            "TEXT_MATCH_RACE_TOAST_MATCHING",
+            "match_ui"
+          ]
+        },
+        {
+          "func": "impRoomMatchAvatar.cancel_match_room",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "logger",
+            "info",
+            "matching_activity",
+            "call_server_action",
+            "tuple"
+          ],
+          "strs": [
+            "[room match] cancel_match_room",
+            "client_cancel_match_room"
+          ]
+        },
+        {
+          "func": "impRoomMatchAvatar.is_match_state",
+          "args": [
+            "self",
+            "match_id"
+          ],
+          "calls_names": [
+            "matching_activity"
+          ],
+          "strs": []
+        },
+        {
+          "func": "impRoomMatchAvatar.client_cancel_match_room_response",
+          "args": [
+            "self",
+            "id_dungeon",
+            "proc_result"
+          ],
+          "calls_names": [
+            "logger",
+            "info",
+            "ClientReqMatchRoomRetErrCode",
+            "CODE_SUC",
+            "matching_room_parameters_data",
+            "UIUtils",
+            "switch_match_ui"
+          ],
+          "strs": [
+            "[room match] client_cancel_match_room_response id_dungeon:",
+            " proc_result: ",
+            "match_ui"
+          ]
+        },
+        {
+          "func": "impRoomMatchAvatar.req_confirm_enter_room",
+          "args": [
+            "self",
+            "confirm"
+          ],
+          "calls_names": [
+            "logger",
+            "info",
+            "call_server_action"
+          ],
+          "strs": [
+            "[room match] req_confirm_enter_room confirm:",
+            "req_confirm_enter_room"
+          ]
+        },
+        {
+          "func": "impRoomMatchAvatar.req_confirm_enter_room_response",
+          "args": [
+            "self",
+            "id_dungeon",
+            "confirm",
+            "proc_result"
+          ],
+          "calls_names": [
+            "logger",
+            "info"
+          ],
+          "strs": [
+            "[room match] req_confirm_enter_room_response id_dungeon:",
+            " confirm:",
+            " proc_result:"
+          ]
+        },
+        {
+          "func": "impRoomMatchAvatar.match_room_info_sync",
+          "args": [
+            "self",
+            "room_id",
+            "teams",
+            "status",
+            "confirm_status",
+            "id_dungeon",
+            "confirm_timeout"
+          ],
+          "calls_names": [
+            "logger",
+            "info",
+            "matching_room_parameters_data",
+            "match_room_cache_data",
+            "UIUtils",
+            "switch_match_ui",
+            "set_match_room_info_cache_data",
+            "PerfBudgetMgr",
+            "is_in_standby_mode",
+            "set_standby_mode_enable",
+            "show_match_confirm_ui",
+            "items",
+            "update_match_member_state",
+            "values"
+          ],
+          "strs": [
+            "[room match] match_room_info_sync room_id:",
+            " teams:",
+            " status:",
+            " confirm_status:",
+            " id_dungeon:",
+            " confirm_timeout:",
+            "time_awaiting_confirmation",
+            "match_ui",
+            "match_confirm_ui",
+            "[room match] match_room_info_sync confirm_status_cache: "
+          ]
+        },
+        {
+          "func": "impRoomMatchAvatar.set_match_room_info_cache_data",
+          "args": [
+            "self",
+            "data"
+          ],
+          "calls_names": [
+            "match_room_info_cache_data",
+            "UIUtils",
+            "bubble_ui_event",
+            "UIEvent",
+            "UI_EVENT_MATCH_CONFIRM_ALL"
+          ],
+          "strs": []
+        },
+        {
+          "func": "impRoomMatchAvatar.cancel_ready_msg",
+          "args": [
+            "self",
+            "room_id",
+            "list_players",
+            "cancel_type"
+          ],
+          "calls_names": [
+            "logger",
+            "info",
+            "CacelReadyMsgCode",
+            "CODE_ACTIVE",
+            "UIUtils",
+            "update_match_member_state",
+            "CODE_ROOM_CLOSE",
+            "bubble_ui_event",
+            "UIEvent",
+            "UI_EVENT_MATCH_UI_CLOSE",
+            "uid",
+            "switch_match_ui"
+          ],
+          "strs": [
+            "[room match] cancel_ready_msg room_id:",
+            " list_players:",
+            " cancel_type:"
+          ]
+        },
+        {
+          "func": "impRoomMatchAvatar.get_room_match_dungeon_score",
+          "args": [
+            "self",
+            "dungeon_id"
+          ],
+          "calls_names": [
+            "DataMgr",
+            "common_data",
+            "get",
+            "dungeon_score_room_match"
+          ],
+          "strs": [
+            "matching_room_parameters_data",
+            "score_default"
+          ]
+        }
+      ],
+      "dcs_extend\\component\\CompRoomMatch.pyc": [
+        {
+          "func": "CompRoomMatch",
+          "args": [],
+          "calls_names": [
+            "__name__",
+            "__module__",
+            "__qualname__",
+            "CompRange",
+            "SERVER_ONLY",
+            "comp_range",
+            "CompType",
+            "ROOM_MATCH",
+            "comp_type",
+            "STATE",
+            "EVENT",
+            "depend_comp",
+            "readwrite_attr",
+            "AttrCamp",
+            "readonly_attr",
+            "RoomMatchSoulMethods",
+            "depend_soul_methods",
+            "classmethod",
+            "holder_convert",
+            "initialize"
+          ],
+          "strs": [
+            "CompRoomMatch"
+          ]
+        },
+        {
+          "func": "CompRoomMatch.initialize",
+          "args": [
+            "cls",
+            "holder"
+          ],
+          "calls_names": [
+            "CompType",
+            "EVENT",
+            "register_event_listener",
+            "EventType",
+            "on_pvp_state_changed",
+            "ROOM_MATCH",
+            "value"
+          ],
+          "strs": [
+            "_on_pvp_state_changed"
+          ]
+        },
+        {
+          "func": "CompRoomMatch.enter_room_match",
+          "args": [
+            "cls",
+            "holder",
+            "matching_activity"
+          ],
+          "calls_names": [
+            "CompType",
+            "STATE",
+            "process_action",
+            "StateAction",
+            "ROOM_MATCH"
+          ],
+          "strs": []
+        },
+        {
+          "func": "CompRoomMatch.exit_room_match",
+          "args": [
+            "cls",
+            "holder",
+            "extra_dict"
+          ],
+          "calls_names": [
+            "CompType",
+            "STATE",
+            "exit_state",
+            "StateAction",
+            "ROOM_MATCH"
+          ],
+          "strs": []
+        },
+        {
+          "func": "CompRoomMatch._enter_relate_state_swimming",
+          "args": [
+            "cls",
+            "holder",
+            "st_type"
+          ],
+          "calls_names": [
+            "_data_obj",
+            "soul_req_cancel_match_room"
+          ],
+          "strs": []
+        },
+        {
+          "func": "CompRoomMatch._enter_relate_state_shaping",
+          "args": [
+            "cls",
+            "holder",
+            "st_type"
+          ],
+          "calls_names": [
+            "_data_obj",
+            "soul_req_cancel_match_room"
+          ],
+          "strs": []
+        },
+        {
+          "func": "CompRoomMatch._enter_relate_state_cosplay",
+          "args": [
+            "cls",
+            "holder",
+            "st_type"
+          ],
+          "calls_names": [
+            "_data_obj",
+            "soul_req_cancel_match_room"
+          ],
+          "strs": []
+        },
+        {
+          "func": "CompRoomMatch._enter_relate_state_sleeping",
+          "args": [
+            "cls",
+            "holder",
+            "st_type"
+          ],
+          "calls_names": [
+            "_data_obj",
+            "soul_req_cancel_match_room"
+          ],
+          "strs": []
+        },
+        {
+          "func": "CompRoomMatch._enter_relate_state_driving",
+          "args": [
+            "cls",
+            "holder",
+            "st_type"
+          ],
+          "calls_names": [
+            "_data_obj",
+            "soul_req_cancel_match_room"
+          ],
+          "strs": []
+        },
+        {
+          "func": "CompRoomMatch._enter_relate_state_transporting",
+          "args": [
+            "cls",
+            "holder",
+            "st_type"
+          ],
+          "calls_names": [
+            "_data_obj",
+            "soul_req_cancel_match_room"
+          ],
+          "strs": []
+        },
+        {
+          "func": "CompRoomMatch._on_pvp_state_changed",
+          "args": [
+            "cls",
+            "holder",
+            "event_type"
+          ],
+          "calls_names": [
+            "is_in_pvp_state",
+            "_data_obj",
+            "soul_req_cancel_match_room"
+          ],
+          "strs": []
+        }
+      ],
+      "game_common\\helper\\DummyUidHelper.pyc": [
+        {
+          "func": "batch_get_dummy_config_id",
+          "args": [
+            "dummy_uids",
+            "server_region"
+          ],
+          "calls_names": [
+            "DataMgr",
+            "common_data",
+            "get"
+          ],
+          "strs": [
+            "region_dummy_uid_data"
+          ]
+        }
+      ],
+      "game_common\\season\\SeasonHelper.pyc": [
+        {
+          "func": "get_rust_server_robot_territory_conf_id",
+          "args": [
+            "server_num"
+          ],
+          "calls_names": [
+            "get_template_info_by_server_num"
+          ],
+          "strs": [
+            "robot_territory_conf_id"
+          ]
+        }
+      ],
+      "ui\\data_model\\PanelDeviationSeasonMatchData.pyc": [
+        {
+          "func": "PanelDeviationSeasonMatchData",
+          "args": [],
+          "calls_names": [
+            "__name__",
+            "__module__",
+            "__qualname__",
+            "DEFAULT_VALID_TIME",
+            "__init__",
+            "staticmethod",
+            "get_avt",
+            "property",
+            "current_server_time",
+            "get_division_competition_info_state",
+            "check_has_get_history_rank_reward",
+            "check_has_get_history_guess_reward",
+            "get_deviation_match_state",
+            "check_deviation_collector_level_state",
+            "get_deviation_collector_limit_level",
+            "get_deviation_rank_and_start_level",
+            "get_deviation_rank_name",
+            "get_deviation_rank_icon_prefab_name",
+            "get_deviation_rank_reward_by_score",
+            "get_deviation_rank_reward_list"
+          ],
+          "strs": [
+            "PanelDeviationSeasonMatchData"
+          ]
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.__init__",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "super",
+            "PanelDeviationSeasonMatchData",
+            "__init__",
+            "cur_player_id",
+            "SeasonHelper",
+            "DEVIATION_SEASON_MATCHING_STATE__NONE",
+            "cur_season_match_state",
+            "season_match_state_last_time",
+            "is_match_state",
+            "lst_deviation_rank",
+            "get_division_competition_state",
+            "division_competition_info"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_avt",
+          "args": [],
+          "calls_names": [
+            "ClientAvatar",
+            "get_instance"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.current_server_time",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DivisionUIHelper",
+            "current_server_time"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_division_competition_info_state",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DivisionUIHelper",
+            "get_division_competition_info"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.check_has_get_history_rank_reward",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DivisionUIHelper",
+            "check_has_get_history_rank_reward"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.check_has_get_history_guess_reward",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DivisionUIHelper",
+            "check_has_get_history_guess_reward"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_match_state",
+          "args": [
+            "self",
+            "deviation_match_id"
+          ],
+          "calls_names": [
+            "get_avt",
+            "is_match_state"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.check_deviation_collector_level_state",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "getattr",
+            "DivisionHelper",
+            "get_deviation_collector_limit_level"
+          ],
+          "strs": [
+            "deviation_collector_level"
+          ]
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_collector_limit_level",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DivisionHelper",
+            "get_deviation_collector_limit_level"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_rank_and_start_level",
+          "args": [
+            "self",
+            "score"
+          ],
+          "calls_names": [
+            "DivisionHelper",
+            "calc_division_and_stars_by_score",
+            "DEVIATION_ARENA_TYPE",
+            "ACTIVITY_COMPETITION"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_rank_name",
+          "args": [
+            "self",
+            "division"
+          ],
+          "calls_names": [
+            "DataMgr",
+            "common_data",
+            "get",
+            "DEVIATION_ARENA_TYPE",
+            "ACTIVITY_COMPETITION"
+          ],
+          "strs": [
+            "area_battle_match_score_data",
+            "rank",
+            "",
+            "rank_desc"
+          ]
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_rank_icon_prefab_name",
+          "args": [
+            "self",
+            "division"
+          ],
+          "calls_names": [
+            "DataMgr",
+            "common_data",
+            "get",
+            "DEVIATION_ARENA_TYPE",
+            "ACTIVITY_COMPETITION"
+          ],
+          "strs": [
+            "area_battle_match_score_data",
+            "rank",
+            "",
+            "rank_prefab_name"
+          ]
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_rank_reward_by_score",
+          "args": [
+            "self",
+            "score"
+          ],
+          "calls_names": [
+            "DivisionHelper",
+            "get_reward_id_by_total_score"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_rank_reward_list",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DivisionHelper",
+            "get_division_matching_reward_show_info"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.check_division_all_rank_reward_version",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DivisionHelper",
+            "check_division_all_rank_reward_version"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_index",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "DivisionUIHelper",
+            "get_division_season_index"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_division_all_task_rank_reward_info",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DivisionHelper",
+            "get_division_all_task_rank_reward_info"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_division_weekly_reward_max_time",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DivisionHelper",
+            "get_division_match_weekly_get_reward_max_time"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.split_to_intervals",
+          "args": [
+            "self",
+            "points"
+          ],
+          "calls_names": [
+            "range",
+            "len",
+            "append"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_division_dc_weekly_rewards_data",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "get_division_dc_weekly_rewards"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.req_dc_weekly_reward_all",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "req_get_weekly_reward_all"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.req_get_weekly_reward",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "get_deviation_like_record"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.client_req_division_rank_reward",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "check_division_has_rank_reward",
+            "req_division_rank_reward",
+            "get_deviation_index"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.client_req_pull_division_battle_records",
+          "args": [
+            "self",
+            "match_type"
+          ],
+          "calls_names": [
+            "get_avt",
+            "req_pull_deviation_arena_battle_records",
+            "req_pull_division_battle_records",
+            "get_deviation_index"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.client_req_division_predict_reward",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "client_req_division_predict_reward",
+            "get_deviation_index"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.client_req_division_next_season",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "req_update_division_history_tag"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.check_division_has_rank_reward",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "DivisionHelper",
+            "check_req_division_rank_reward",
+            "get_deviation_index"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_default_score",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DataMgr",
+            "common_data",
+            "get",
+            "DivisionHelper",
+            "dungeon_id"
+          ],
+          "strs": [
+            "matching_room_parameters_data",
+            "score_default"
+          ]
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_competition_max_match_times",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "DataMgr",
+            "common_data",
+            "get",
+            "DivisionHelper",
+            "dungeon_id"
+          ],
+          "strs": [
+            "matching_room_parameters_data",
+            "times_participation_daily"
+          ]
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_competition_cur_match_times",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "times_participation_daily",
+            "get",
+            "DivisionHelper",
+            "dungeon_id",
+            "get_deviation_competition_max_match_times"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_match_win_count",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "get_avt",
+            "deviation_win_count"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_season_match_state_and_last_time",
+          "args": [
+            "self"
+          ],
+          "calls_names": [
+            "SeasonHelper",
+            "get_deviation_matching_state_and_time"
+          ],
+          "strs": []
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_match_record",
+          "args": [
+            "self",
+            "is_match_state"
+          ],
+          "calls_names": [
+            "ClientAvatar",
+            "get_instance",
+            "deviation_match_battle_records",
+            "deviation_battle_records",
+            "sorted",
+            "values",
+            "get",
+            "copy",
+            "append"
+          ],
+          "strs": [
+            "uid_2_summon_infos",
+            "result",
+            "robot_char_name",
+            "",
+            "data"
+          ]
+        },
+        {
+          "func": "PanelDeviationSeasonMatchData.get_deviation_match_record.<locals>.<lambda>",
+          "args": [
+            "x"
+          ],
+          "calls_names": [],
+          "strs": [
+            "timestamp"
+          ]
+        }
+      ]
+    }
+  },
+  "TEST_2_794_DROP_LIMITS": {
+    "stats": {
+      "total_rules": 1102,
+      "raw_794_capped_rules": 794,
+      "active_now": 747,
+      "expired_before_2026_12_08": 47,
+      "future_after_2026_12_08": 0,
+      "linked_to_client_item": 670,
+      "unlinked_orphan_or_server_only": 124,
+      "active_and_linked": 630,
+      "one_time_only_rules": 448,
+      "recurring_active_linked": 198,
+      "practically_reachable_active_linked": 189,
+      "practically_unreachable_high_cap_low_prob": 9,
+      "account_shared_true": 360,
+      "character_only_false": 434,
+      "has_bless": 214,
+      "has_half_decay": 25,
+      "cycle_type_breakdown": {
+        "1": 632,
+        "0": 162
+      },
+      "cycle_len_num_buckets": {
+        "type=1_len=30_cap=15": 2,
+        "type=1_len=1_cap=6": 1,
+        "type=1_len=1_cap=12": 1,
+        "type=1_len=1_cap=10": 10,
+        "type=1_len=1_cap=15": 5,
+        "type=1_len=999_cap=1": 14,
+        "type=0_len=30_cap=2": 3,
+        "type=0_len=240_cap=2": 2,
+        "type=1_len=1_cap=20": 9,
+        "type=0_len=30_cap=1": 2,
+        "type=1_len=1_cap=2": 3,
+        "type=0_len=60_cap=3": 2,
+        "type=0_len=1_cap=2": 118,
+        "type=0_len=1_cap=10": 4,
+        "type=0_len=1_cap=1": 9,
+        "type=0_len=1_cap=99": 3,
+        "type=1_len=999999_cap=2": 1,
+        "type=1_len=999999_cap=1": 203,
+        "type=1_len=7_cap=47": 5,
+        "type=0_len=15_cap=1": 1,
+        "type=0_len=60_cap=5": 4,
+        "type=1_len=7_cap=10": 3,
+        "type=1_len=1_cap=3": 3,
+        "type=1_len=1_cap=5": 7,
+        "type=1_len=1_cap=100": 3,
+        "type=1_len=30_cap=3": 1,
+        "type=1_len=7_cap=1": 91,
+        "type=0_len=60_cap=13": 1,
+        "type=0_len=60_cap=10": 3,
+        "type=0_len=30_cap=10": 2,
+        "type=1_len=7_cap=25": 1,
+        "type=1_len=1_cap=1000": 1,
+        "type=0_len=1_cap=9999": 4,
+        "type=1_len=7_cap=140": 2,
+        "type=1_len=7_cap=100": 2,
+        "type=1_len=7_cap=60": 3,
+        "type=1_len=7_cap=14": 2,
+        "type=1_len=7_cap=5": 4,
+        "type=1_len=7_cap=15": 5,
+        "type=1_len=7_cap=21": 1,
+        "type=1_len=999999_cap=5": 2,
+        "type=1_len=99999_cap=1": 221,
+        "type=1_len=7_cap=9999": 3,
+        "type=1_len=99999_cap=4": 1,
+        "type=1_len=99999_cap=2": 4,
+        "type=0_len=60_cap=1": 4,
+        "type=1_len=1_cap=50": 1,
+        "type=1_len=999999_cap=20": 1,
+        "type=1_len=7_cap=30": 3,
+        "type=1_len=7_cap=7": 1,
+        "type=1_len=1_cap=1": 4,
+        "type=1_len=99999_cap=5": 1,
+        "type=1_len=60_cap=6": 1,
+        "type=1_len=60_cap=4": 1,
+        "type=1_len=60_cap=1": 3,
+        "type=1_len=2_cap=2": 1,
+        "type=1_len=3_cap=3": 1
+      }
+    },
+    "top_patterns": [
+      [
+        "type=1_len=99999_cap=1",
+        221
+      ],
+      [
+        "type=1_len=999999_cap=1",
+        203
+      ],
+      [
+        "type=0_len=1_cap=2",
+        118
+      ],
+      [
+        "type=1_len=7_cap=1",
+        91
+      ],
+      [
+        "type=1_len=999_cap=1",
+        14
+      ],
+      [
+        "type=1_len=1_cap=10",
+        10
+      ],
+      [
+        "type=1_len=1_cap=20",
+        9
+      ],
+      [
+        "type=0_len=1_cap=1",
+        9
+      ],
+      [
+        "type=1_len=1_cap=5",
+        7
+      ],
+      [
+        "type=1_len=1_cap=15",
+        5
+      ],
+      [
+        "type=1_len=7_cap=47",
+        5
+      ],
+      [
+        "type=1_len=7_cap=15",
+        5
+      ]
+    ],
+    "bytecode_refs": [
+      "ui\\new_bag_part\\PCBagPart.pyc::UIBagIconBloodMoonPartBase.update_info",
+      "game_common\\drop\\DropHelper.pyc::cal_avatar_limit_drop_prob",
+      "game_common\\Mod\\ModDataHelper.pyc::get_mod_v2_shiny_chest_remain_time",
+      "game_common\\soc\\SOCEventHelper.pyc::get_event_cycle",
+      "game_common\\soc\\SOCEventHelper.pyc::get_event_stage_cycle",
+      "game_common\\soc\\SOCEventHelper.pyc::get_event_duration"
+    ],
+    "active_recurring_reachable_sample": [
+      {
+        "rule_id": 110001,
+        "active_2026_12_08": true,
+        "start": "2021-12-31",
+        "expired": "FAR_FUTURE(4070966399)",
+        "linked": true,
+        "sample_items": [
+          "DE.50",
+          "DE.50",
+          "DE.50",
+          "DE.50"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 6,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 5,
+        "half_rate": 0.3,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110003,
+        "active_2026_12_08": true,
+        "start": "2021-12-31",
+        "expired": "FAR_FUTURE(4070966399)",
+        "linked": true,
+        "sample_items": [
+          "Pistol Body Ⅲ",
+          "Shotgun Body Ⅲ",
+          "Medium-Caliber Weapon Body Ⅲ",
+          "Sniper Rifle Frame Ⅲ"
+        ],
+        "prob_pct": 7.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.8,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110004,
+        "active_2026_12_08": true,
+        "start": "2021-12-31",
+        "expired": "FAR_FUTURE(4070966399)",
+        "linked": true,
+        "sample_items": [
+          "Pistol Body Ⅳ",
+          "Shotgun Body Ⅳ",
+          "Medium-Caliber Weapon Body Ⅳ",
+          "Sniper Rifle Body Ⅳ"
+        ],
+        "prob_pct": 6.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.6,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110005,
+        "active_2026_12_08": true,
+        "start": "2021-12-31",
+        "expired": "FAR_FUTURE(4070966399)",
+        "linked": true,
+        "sample_items": [
+          "Pistol Body Ⅴ",
+          "Shotgun Body-V",
+          "Medium-Caliber Weapon Body Ⅴ",
+          "Sniper Rifle Body Ⅴ"
+        ],
+        "prob_pct": 5.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.55,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110011,
+        "active_2026_12_08": true,
+        "start": "2021-12-31",
+        "expired": "FAR_FUTURE(4070966399)",
+        "linked": true,
+        "sample_items": [
+          "Rustic Hat",
+          "Rustic Hat",
+          "Rustic Hat",
+          "Rustic Hat"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 5,
+        "half_rate": 0.5,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110021,
+        "active_2026_12_08": true,
+        "start": "2021-12-31",
+        "expired": "FAR_FUTURE(4070966399)",
+        "linked": true,
+        "sample_items": [
+          "Fluorescent Light",
+          "Round Ceiling Light",
+          "Candelabra",
+          "Floor Lamp"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 5,
+        "half_rate": 0.2,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110031,
+        "active_2026_12_08": true,
+        "start": "2021-12-31",
+        "expired": "FAR_FUTURE(4070966399)",
+        "linked": true,
+        "sample_items": [
+          "Formula: Candle",
+          "Formula: Floor Lamp",
+          "Formula: Chandelier",
+          "Formula: Wall Lamp"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 15,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110052,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "The Digby Boy"
+        ],
+        "prob_pct": 10.0,
+        "cycle_type": 0,
+        "cycle_length": 30,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.15,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110053,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Zeno-Purifier",
+          "Shattered Maiden",
+          "Artisan's Touch"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 0,
+        "cycle_length": 240,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 1.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110054,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Hug-in-a-Bowl",
+          "Mini Wonder"
+        ],
+        "prob_pct": 10.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 20,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.12,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110055,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Gentleman Rabbit"
+        ],
+        "prob_pct": 1.0,
+        "cycle_type": 0,
+        "cycle_length": 30,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.1,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110056,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Growshroom"
+        ],
+        "prob_pct": 1.0,
+        "cycle_type": 0,
+        "cycle_length": 30,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.1,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110057,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Party Monkey",
+          "Shattered Maiden"
+        ],
+        "prob_pct": 10.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 20,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.12,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110058,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Polar Jelly"
+        ],
+        "prob_pct": 1.0,
+        "cycle_type": 0,
+        "cycle_length": 240,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 1.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110059,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Polar Jelly"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110060,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Rain Man"
+        ],
+        "prob_pct": 50.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 20,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 1.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110061,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Fetch-A-Lot Bunny"
+        ],
+        "prob_pct": 10.0,
+        "cycle_type": 0,
+        "cycle_length": 60,
+        "cycle_num": 3,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.1,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110062,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Snowsprite",
+          "Zapamander"
+        ],
+        "prob_pct": 25.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.1,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110063,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Snowsprite",
+          "Zapamander"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 2,
+        "bless_rate": 0.07,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110064,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Snowsprite",
+          "Zapamander"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 2,
+        "bless_rate": 0.07,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110065,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Invincible Sun",
+          "Whalepup"
+        ],
+        "prob_pct": 25.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.1,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110066,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Invincible Sun",
+          "Whalepup"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 2,
+        "bless_rate": 0.07,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110067,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Invincible Sun",
+          "Whalepup"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 2,
+        "bless_rate": 0.07,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110068,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Ice Pot",
+          "Invincible Sun",
+          "ZapCam",
+          "Gazocchio"
+        ],
+        "prob_pct": 25.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.1,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110071,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "ZapCam"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 2,
+        "bless_rate": 0.07,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110072,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "ZapCam"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 2,
+        "bless_rate": 0.07,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110073,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "ZapCam"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 2,
+        "bless_rate": 0.07,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110075,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Fetch-A-Lot Bunny",
+          "Extradimensional Cat",
+          "Butterfly's Emissary"
+        ],
+        "prob_pct": 0.01,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.65,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110076,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Fetch-A-Lot Bunny",
+          "Extradimensional Cat",
+          "Butterfly's Emissary"
+        ],
+        "prob_pct": 0.01,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.65,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110077,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Extradimensional Cat",
+          "Butterfly's Emissary"
+        ],
+        "prob_pct": 0.01,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.65,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110078,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Festering Gel",
+          "Fetch-A-Lot Bunny",
+          "The Digby Boy",
+          "Growshroom"
+        ],
+        "prob_pct": 0.01,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.048,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110080,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Buzzy Bee",
+          "Butterfly's Emissary"
+        ],
+        "prob_pct": 1.0,
+        "cycle_type": 0,
+        "cycle_length": 30,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 50,
+        "bless_rate": 0.1,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110081,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Buzzy Bee",
+          "Butterfly's Emissary"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 30,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 10,
+        "bless_rate": 0.125,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110082,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Frog the Leaper"
+        ],
+        "prob_pct": 10.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 20,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.3,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110083,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Gazocchio"
+        ],
+        "prob_pct": 10.0,
+        "cycle_type": 1,
+        "cycle_length": 1,
+        "cycle_num": 20,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.3,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110084,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Hydronaut Fish",
+          "Soul Summoner"
+        ],
+        "prob_pct": 25.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.1,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110085,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Hydronaut Fish",
+          "Soul Summoner"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 2,
+        "bless_rate": 0.07,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110086,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Hydronaut Fish",
+          "Soul Summoner"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 2,
+        "bless_rate": 0.07,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110087,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Ice Pot",
+          "Director Fox"
+        ],
+        "prob_pct": 25.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.1,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110088,
+        "active_2026_12_08": true,
+        "start": "2023-12-31",
+        "expired": "FAR_FUTURE(32472201599)",
+        "linked": true,
+        "sample_items": [
+          "Ice Pot",
+          "Director Fox"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 2,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 2,
+        "bless_rate": 0.07,
+        "is_one_time": false
+      }
+    ],
+    "expired_sample": [
+      {
+        "rule_id": 101011,
+        "active_2026_12_08": false,
+        "start": "2023-07-25",
+        "expired": "2024-08-04",
+        "linked": false,
+        "sample_items": [],
+        "prob_pct": 100.0,
+        "cycle_type": 1,
+        "cycle_length": 30,
+        "cycle_num": 15,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 100,
+        "bless_rate": 99.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 101012,
+        "active_2026_12_08": false,
+        "start": "2023-07-25",
+        "expired": "2024-08-04",
+        "linked": false,
+        "sample_items": [],
+        "prob_pct": 100.0,
+        "cycle_type": 1,
+        "cycle_length": 30,
+        "cycle_num": 15,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 100,
+        "bless_rate": 99.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110664,
+        "active_2026_12_08": false,
+        "start": "2024-07-25",
+        "expired": "2025-01-12",
+        "linked": true,
+        "sample_items": [
+          "Utter Delight: Vivid",
+          "Utter Delight: Surging",
+          "Utter Delight: Serene"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 0,
+        "cycle_length": 15,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110669,
+        "active_2026_12_08": false,
+        "start": "2025-04-23",
+        "expired": "2025-06-01",
+        "linked": true,
+        "sample_items": [
+          "Spark: Starfire"
+        ],
+        "prob_pct": 5.0,
+        "cycle_type": 0,
+        "cycle_length": 60,
+        "cycle_num": 5,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110670,
+        "active_2026_12_08": false,
+        "start": "2025-04-23",
+        "expired": "2025-06-01",
+        "linked": true,
+        "sample_items": [
+          "Spark: Starfire"
+        ],
+        "prob_pct": 5.0,
+        "cycle_type": 0,
+        "cycle_length": 60,
+        "cycle_num": 5,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 110671,
+        "active_2026_12_08": false,
+        "start": "2025-04-23",
+        "expired": "2025-06-01",
+        "linked": true,
+        "sample_items": [
+          "Spark: Starfire"
+        ],
+        "prob_pct": 20.0,
+        "cycle_type": 0,
+        "cycle_length": 60,
+        "cycle_num": 5,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 119131,
+        "active_2026_12_08": false,
+        "start": "2026-09-27",
+        "expired": "2026-11-08",
+        "linked": true,
+        "sample_items": [
+          "Penguin Hope's Gift 1",
+          "Penguin Hope's Gift 2",
+          "Penguin Hope's Gift 3",
+          "Penguin Hope's Gift 4"
+        ],
+        "prob_pct": 30.0,
+        "cycle_type": 1,
+        "cycle_length": 7,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": true,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 119133,
+        "active_2026_12_08": false,
+        "start": "2026-09-27",
+        "expired": "2026-11-21",
+        "linked": false,
+        "sample_items": [],
+        "prob_pct": 100.0,
+        "cycle_type": 1,
+        "cycle_length": 999999,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": true,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": true
+      },
+      {
+        "rule_id": 119134,
+        "active_2026_12_08": false,
+        "start": "2026-09-27",
+        "expired": "2026-11-21",
+        "linked": false,
+        "sample_items": [],
+        "prob_pct": 100.0,
+        "cycle_type": 1,
+        "cycle_length": 999999,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": true,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": true
+      },
+      {
+        "rule_id": 120090,
+        "active_2026_12_08": false,
+        "start": "2024-07-25",
+        "expired": "2025-01-12",
+        "linked": true,
+        "sample_items": [
+          "Utter Delight: Radiance"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 0,
+        "cycle_length": 60,
+        "cycle_num": 13,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 120091,
+        "active_2026_12_08": false,
+        "start": "2024-07-25",
+        "expired": "2025-01-12",
+        "linked": true,
+        "sample_items": [
+          "Utter Delight: Vivid"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 0,
+        "cycle_length": 60,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 120092,
+        "active_2026_12_08": false,
+        "start": "2024-07-25",
+        "expired": "2025-01-12",
+        "linked": true,
+        "sample_items": [
+          "Utter Delight: Surging"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 0,
+        "cycle_length": 60,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 120093,
+        "active_2026_12_08": false,
+        "start": "2024-07-25",
+        "expired": "2025-01-12",
+        "linked": true,
+        "sample_items": [
+          "Utter Delight: Serene"
+        ],
+        "prob_pct": 100.0,
+        "cycle_type": 0,
+        "cycle_length": 60,
+        "cycle_num": 10,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 0,
+        "bless_rate": 0.0,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 120097,
+        "active_2026_12_08": false,
+        "start": "2024-04-23",
+        "expired": "2025-06-01",
+        "linked": true,
+        "sample_items": [
+          "Spark: Starfire"
+        ],
+        "prob_pct": 3.0,
+        "cycle_type": 0,
+        "cycle_length": 60,
+        "cycle_num": 5,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.2,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 120101,
+        "active_2026_12_08": false,
+        "start": "2024-04-23",
+        "expired": "2025-06-01",
+        "linked": true,
+        "sample_items": [
+          "Spark: Prairie Fire"
+        ],
+        "prob_pct": 15.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.2,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 120102,
+        "active_2026_12_08": false,
+        "start": "2024-04-23",
+        "expired": "2025-06-01",
+        "linked": true,
+        "sample_items": [
+          "Spark: Prairie Fire"
+        ],
+        "prob_pct": 15.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.2,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 120103,
+        "active_2026_12_08": false,
+        "start": "2024-04-23",
+        "expired": "2025-06-01",
+        "linked": true,
+        "sample_items": [
+          "Spark: Prairie Fire"
+        ],
+        "prob_pct": 15.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.2,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 120104,
+        "active_2026_12_08": false,
+        "start": "2024-04-23",
+        "expired": "2025-06-01",
+        "linked": true,
+        "sample_items": [
+          "Spark: Prairie Fire"
+        ],
+        "prob_pct": 15.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.2,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 120105,
+        "active_2026_12_08": false,
+        "start": "2024-04-23",
+        "expired": "2025-06-01",
+        "linked": true,
+        "sample_items": [
+          "Spark: Prairie Fire"
+        ],
+        "prob_pct": 15.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.2,
+        "is_one_time": false
+      },
+      {
+        "rule_id": 120106,
+        "active_2026_12_08": false,
+        "start": "2024-04-23",
+        "expired": "2025-06-01",
+        "linked": true,
+        "sample_items": [
+          "Spark: Prairie Fire"
+        ],
+        "prob_pct": 15.0,
+        "cycle_type": 0,
+        "cycle_length": 1,
+        "cycle_num": 1,
+        "max_cycle_num": 0,
+        "account_shared": false,
+        "half_num": 0,
+        "half_rate": 0.0,
+        "bless_times": 1,
+        "bless_rate": 0.2,
+        "is_one_time": false
+      }
+    ]
+  },
+  "TEST_3_FAKE_DISCOUNTS": {
+    "store_data_breakdown": {
+      "total_store_goods": 1931,
+      "total_with_sale_rate_lt_1": 720,
+      "cat_A_finite_sale_100pct_discounted": 372,
+      "cat_B_no_enable_end_long_discount_gt365d": 124,
+      "cat_C_no_enable_end_launched_discounted": 21,
+      "cat_D_had_full_price_before_discount": 137,
+      "cat_E_no_rate_timestamps_always_disc": 2,
+      "cat_F_other_finite_partial_discount": 64,
+      "by_currency_all_disc": {
+        "1004": 719,
+        "2014": 1
+      },
+      "cat_A_crystgin_1004": 372,
+      "cat_A_samples": [
+        {
+          "good_id": 100100016,
+          "name": "Afternoon Latte Set",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.75862,
+          "disc_price": 440.0,
+          "e_start": "2025-11-25",
+          "e_end": "2026-12-02",
+          "e_dur_d": 372.0,
+          "r_start": "2025-11-25",
+          "r_end": "2026-12-02",
+          "r_dur_d": 372.0
+        },
+        {
+          "good_id": 100100026,
+          "name": "Aerial Set",
+          "coin_type": 1004,
+          "base_price": 2280,
+          "sale_rate": 0.5614,
+          "disc_price": 1280.0,
+          "e_start": "2025-11-18",
+          "e_end": "2026-11-25",
+          "e_dur_d": 372.0,
+          "r_start": "2025-11-18",
+          "r_end": "2026-11-25",
+          "r_dur_d": 372.0
+        },
+        {
+          "good_id": 100100053,
+          "name": "Twilight Glory Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.84375,
+          "disc_price": 1080.0,
+          "e_start": "2025-11-25",
+          "e_end": "2026-12-02",
+          "e_dur_d": 372.0,
+          "r_start": "2025-11-25",
+          "r_end": "2026-12-02",
+          "r_dur_d": 372.0
+        },
+        {
+          "good_id": 100100057,
+          "name": "Whimsical Night Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.6875,
+          "disc_price": 880.0,
+          "e_start": "2025-10-28",
+          "e_end": "2026-11-11",
+          "e_dur_d": 379.0,
+          "r_start": "2025-10-28",
+          "r_end": "2026-11-11",
+          "r_dur_d": 379.0
+        },
+        {
+          "good_id": 100100058,
+          "name": "Spectral Mirage Set",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.65517,
+          "disc_price": 380.0,
+          "e_start": "2025-10-28",
+          "e_end": "2026-11-11",
+          "e_dur_d": 379.0,
+          "r_start": "2025-10-28",
+          "r_end": "2026-11-11",
+          "r_dur_d": 379.0
+        },
+        {
+          "good_id": 100100061,
+          "name": "Skyline Set",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.75862,
+          "disc_price": 440.0,
+          "e_start": "2025-11-18",
+          "e_end": "2026-11-25",
+          "e_dur_d": 372.0,
+          "r_start": "2025-11-18",
+          "r_end": "2026-11-25",
+          "r_dur_d": 372.0
+        },
+        {
+          "good_id": 100100083,
+          "name": "Golden Years Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.60937,
+          "disc_price": 780.0,
+          "e_start": "2025-09-23",
+          "e_end": "2026-10-07",
+          "e_dur_d": 379.0,
+          "r_start": "2025-09-23",
+          "r_end": "2026-10-07",
+          "r_dur_d": 379.0
+        },
+        {
+          "good_id": 100100088,
+          "name": "Neon Skeleton Set",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.8275862068965517,
+          "disc_price": 480.0,
+          "e_start": "2025-10-28",
+          "e_end": "2026-11-11",
+          "e_dur_d": 379.0,
+          "r_start": "2025-10-28",
+          "r_end": "2026-11-11",
+          "r_dur_d": 379.0
+        },
+        {
+          "good_id": 100100089,
+          "name": "Plushie Party Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.84375,
+          "disc_price": 1080.0,
+          "e_start": "2025-11-04",
+          "e_end": "2026-12-02",
+          "e_dur_d": 393.0,
+          "r_start": "2025-11-04",
+          "r_end": "2026-12-02",
+          "r_dur_d": 393.0
+        },
+        {
+          "good_id": 100200048,
+          "name": "Hop Hoopla",
+          "coin_type": 1004,
+          "base_price": 1980,
+          "sale_rate": 0.54545,
+          "disc_price": 1080.0,
+          "e_start": "2025-11-18",
+          "e_end": "2025-11-18",
+          "e_dur_d": -1,
+          "r_start": "2025-11-18",
+          "r_end": "2026-11-25",
+          "r_dur_d": 372.0
+        },
+        {
+          "good_id": 100200088,
+          "name": "Decal: Tremor",
+          "coin_type": 1004,
+          "base_price": 240,
+          "sale_rate": 0.75,
+          "disc_price": 180.0,
+          "e_start": "2025-11-25",
+          "e_end": "2026-12-02",
+          "e_dur_d": 372.0,
+          "r_start": "2025-11-25",
+          "r_end": "2026-12-02",
+          "r_dur_d": 372.0
+        },
+        {
+          "good_id": 100200089,
+          "name": "Beating Heart",
+          "coin_type": 1004,
+          "base_price": 780,
+          "sale_rate": 0.74358,
+          "disc_price": 580.0,
+          "e_start": "2025-11-25",
+          "e_end": "2026-12-02",
+          "e_dur_d": 372.0,
+          "r_start": "2025-11-25",
+          "r_end": "2026-12-02",
+          "r_dur_d": 372.0
+        }
+      ],
+      "cat_B_samples": [
+        {
+          "good_id": 100100001,
+          "name": "Shadow Panther Set",
+          "coin_type": 1004,
+          "base_price": 2280,
+          "sale_rate": 0.7807,
+          "disc_price": 1780.0,
+          "e_start": "NONE",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-08-24",
+          "r_end": "2026-09-09",
+          "r_dur_d": 381.0
+        },
+        {
+          "good_id": 100100002,
+          "name": "Punk Puppy Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.85078125,
+          "disc_price": 1089.0,
+          "e_start": "NONE",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2024-10-16",
+          "r_end": "2025-11-12",
+          "r_dur_d": 392.0
+        },
+        {
+          "good_id": 100100004,
+          "name": "Furutaka Demeanor Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.8437,
+          "disc_price": 1079.9,
+          "e_start": "NONE",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-04-21",
+          "r_end": "2026-09-02",
+          "r_dur_d": 499.0
+        },
+        {
+          "good_id": 100100005,
+          "name": "Combat Medic Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.76562,
+          "disc_price": 980.0,
+          "e_start": "NONE",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-08-24",
+          "r_end": "2026-09-09",
+          "r_dur_d": 381.0
+        },
+        {
+          "good_id": 100100022,
+          "name": "Steel Claw Raid Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.85078125,
+          "disc_price": 1089.0,
+          "e_start": "NONE",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2024-10-16",
+          "r_end": "2025-11-12",
+          "r_dur_d": 392.0
+        },
+        {
+          "good_id": 100100025,
+          "name": "Polar Ghost Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.85078125,
+          "disc_price": 1089.0,
+          "e_start": "2024-10-21",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2024-10-21",
+          "r_end": "2025-11-12",
+          "r_dur_d": 387.0
+        },
+        {
+          "good_id": 100100029,
+          "name": "Sleepy Panda Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.76562,
+          "disc_price": 980.0,
+          "e_start": "NONE",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-08-24",
+          "r_end": "2026-09-09",
+          "r_dur_d": 381.0
+        },
+        {
+          "good_id": 100100031,
+          "name": "Urban Fashion Set",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.77586,
+          "disc_price": 450.0,
+          "e_start": "NONE",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-08-24",
+          "r_end": "2026-09-09",
+          "r_dur_d": 381.0
+        },
+        {
+          "good_id": 100100042,
+          "name": "Whitebound Set",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.31,
+          "disc_price": 179.8,
+          "e_start": "2024-04-30",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2024-04-30",
+          "r_end": "2025-05-14",
+          "r_dur_d": 379.0
+        },
+        {
+          "good_id": 100100054,
+          "name": "Rising Nova Outfit",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.65516,
+          "disc_price": 380.0,
+          "e_start": "2024-09-16",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2024-09-16",
+          "r_end": "2025-09-23",
+          "r_dur_d": 372.0
+        },
+        {
+          "good_id": 100100070,
+          "name": "Golden Drifter Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.84375,
+          "disc_price": 1080.0,
+          "e_start": "2025-03-18",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-03-18",
+          "r_end": "2026-03-25",
+          "r_dur_d": 372.0
+        },
+        {
+          "good_id": 100100072,
+          "name": "Lightchaser Set",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.82758,
+          "disc_price": 480.0,
+          "e_start": "2025-04-15",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-04-15",
+          "r_end": "2026-04-22",
+          "r_dur_d": 372.0
+        }
+      ],
+      "cat_D_samples": [
+        {
+          "good_id": 100100024,
+          "name": "Boundary Breaker Set",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.7758,
+          "disc_price": 450.0,
+          "e_start": "2024-10-21",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-09-28",
+          "r_end": "2025-10-21",
+          "r_dur_d": 23.0
+        },
+        {
+          "good_id": 100100034,
+          "name": "Party Icon Set",
+          "coin_type": 1004,
+          "base_price": 2280,
+          "sale_rate": 0.7806017543859649,
+          "disc_price": 1779.8,
+          "e_start": "2024-01-22",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-04-21",
+          "r_end": "2025-05-07",
+          "r_dur_d": 16.0
+        },
+        {
+          "good_id": 100100041,
+          "name": "Radiant Abyss Set",
+          "coin_type": 1004,
+          "base_price": 2280,
+          "sale_rate": 0.8683210530000001,
+          "disc_price": 1979.8,
+          "e_start": "2024-04-09",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2024-04-22",
+          "r_end": "2025-05-07",
+          "r_dur_d": 380.0
+        },
+        {
+          "good_id": 100100046,
+          "name": "Gravitas Set",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.77586,
+          "disc_price": 450.0,
+          "e_start": "2024-05-07",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-08-24",
+          "r_end": "2026-09-09",
+          "r_dur_d": 381.0
+        },
+        {
+          "good_id": 100100048,
+          "name": "Love Struck Peach Set",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.7568,
+          "disc_price": 438.9,
+          "e_start": "2024-07-02",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-04-22",
+          "r_end": "2026-05-13",
+          "r_dur_d": 386.0
+        },
+        {
+          "good_id": 100100051,
+          "name": "Crimson Night Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.7492,
+          "disc_price": 959.0,
+          "e_start": "2024-08-06",
+          "e_end": "2025-08-24",
+          "e_dur_d": 383.0,
+          "r_start": "2025-04-22",
+          "r_end": "2026-05-13",
+          "r_dur_d": 386.0
+        },
+        {
+          "good_id": 100100055,
+          "name": "Meowfire Suit",
+          "coin_type": 1004,
+          "base_price": 580,
+          "sale_rate": 0.8603,
+          "disc_price": 499.0,
+          "e_start": "2024-10-01",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-04-22",
+          "r_end": "2026-05-13",
+          "r_dur_d": 386.0
+        },
+        {
+          "good_id": 100100071,
+          "name": "Holiday Battle Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.765625,
+          "disc_price": 980.0,
+          "e_start": "2025-03-31",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-09-28",
+          "r_end": "2026-10-21",
+          "r_dur_d": 388.0
+        },
+        {
+          "good_id": 100100086,
+          "name": "Bonebound  Set",
+          "coin_type": 1004,
+          "base_price": 1280,
+          "sale_rate": 0.84375,
+          "disc_price": 1080.0,
+          "e_start": "2025-10-14",
+          "e_end": "2025-11-11",
+          "e_dur_d": 28.0,
+          "r_start": "2026-10-14",
+          "r_end": "2026-11-11",
+          "r_dur_d": 28.0
+        },
+        {
+          "good_id": 100200037,
+          "name": "School Tale Pants",
+          "coin_type": 1004,
+          "base_price": 180,
+          "sale_rate": 0.55555,
+          "disc_price": 100.0,
+          "e_start": "2024-10-23",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "2025-08-24",
+          "r_end": "2025-09-09",
+          "r_dur_d": 16.0
+        }
+      ],
+      "cat_E_samples": [
+        {
+          "good_id": 400100017,
+          "name": "Gilded Bronze Dye",
+          "coin_type": 1004,
+          "base_price": 60,
+          "sale_rate": 0.8,
+          "disc_price": 48.0,
+          "e_start": "NONE",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "NONE",
+          "r_end": "NONE",
+          "r_dur_d": -1
+        },
+        {
+          "good_id": 999900151,
+          "name": "Gilded Bronze Dye",
+          "coin_type": 1004,
+          "base_price": 60,
+          "sale_rate": 0.8,
+          "disc_price": 48.0,
+          "e_start": "NONE",
+          "e_end": "NONE",
+          "e_dur_d": -1,
+          "r_start": "NONE",
+          "r_end": "NONE",
+          "r_dur_d": -1
+        }
+      ]
+    },
+    "ssip_total": 478,
+    "ssip_disc_lt_price": 251,
+    "ssip_callers": [
+      [
+        "entities\\clientavatar_members\\impSysStore.pyc::impSysStore.get_gift_minus_price",
+        [
+          "ui.data_tools",
+          "NoReturnGiftDataTools",
+          "DataMgr",
+          "common_data",
+          "get",
+          "time_utility",
+          "get_server_time",
+          "client_data",
+          "get_lot_id_by_item_no",
+          "SysStoreHelper",
+          "get_single_goods_id_by_item_no",
+          "history_store_buy_info",
+          "is_commodity_bag_owned",
+          "get_reward_key_by_lot_reward",
+          "get_no_return_pool_reward_info"
+        ],
+        [
+          "store_data",
+          "is_combine",
+          "item_no",
+          "is_sale",
+          "rate_start_time",
+          "rate_end_time",
+          "gift_input_data_client",
+          "common_items",
+          "minus_price",
+          "store_single_item_price_data",
+          "discount_price",
+          "price"
+        ]
+      ]
+    ]
+  },
+  "TEST_4_TELEMETRY_CHAINS": {
+    "chains": {
+      "impDrpf": {
+        "impDrpf.flash_base_drpf_common_info": {
+          "args": [
+            "self"
+          ],
+          "names": [
+            "patch.pre_patch.pre_patch_launcher",
+            "PrePatchLauncher",
+            "patch.launcher",
+            "Launcher",
+            "render",
+            "hasattr",
+            "get_shader_cache_version",
+            "game3d",
+            "get_platform",
+            "PLATFORM_WIN32",
+            "CommonSDKManager",
+            "get_udid",
+            "get_drpf_gameid",
+            "_client_public_ip",
+            "_client_public_ipv6",
+            "_get_tzname",
+            "getRegionInfo",
+            "get_device_state",
+            "_get_device_model",
+            "_get_adapter_id",
+            "_get_driver_version",
+            "_is_laptop",
+            "_get_os_name",
+            "unisdk",
+            "getPropStr",
+            "SDC_LOG_OS_VER",
+            "get_mac_address",
+            "get_first_device_id",
+            "APP_CHANNEL",
+            "SDC_LOG_APP_VER",
+            "get_engine_git_version",
+            "get_engine_git_branch",
+            "utils",
+            "getMobileIMEI",
+            "get_trans_id",
+            "getUnisdkDeviceId",
+            "isEmulator",
+            "isDeviceRooted",
+            "getDeviceCAID",
+            "_get_country_code",
+            "getPropInt",
+            "SDC_LOG_DEVICE_HEIGHT",
+            "SDC_LOG_DEVICE_WIDTH",
+            "SDC_LOG_APP_NETWORK",
+            "dev_infos",
+            "CLIENT_SCRIPT_SVN_NO",
+            "CLIENT_RES_SVN_NO",
+            "_base_drpf_common_info",
+            "get",
+            "int",
+            "_check_studio_device_blacklist",
+            "_cpu_model",
+            "_gpu_model",
+            "_manufacturer",
+            "_device_model_name",
+            "get_os_name_clound_client",
+            "setPropStr",
+            "update"
+          ],
+          "strs": [
+            "1.9",
+            "get_shader_cache_version",
+            ".",
+            "2.0",
+            "project",
+            "source",
+            "netease_p1",
+            "ip",
+            "ipv6",
+            "tzname",
+            "prepatch_region_info",
+            "device_state",
+            "device_model",
+            "adapter_id",
+            "driver_version",
+            "is_laptop",
+            "os_name",
+            "os_ver",
+            "",
+            "mac_addr",
+            "udid",
+            "first_device_id",
+            "app_channel",
+            "app_ver",
+            "engine_ver",
+            "engine_branch",
+            "imei",
+            "getMobileIMEI",
+            "transid",
+            "unisdk_deviceid",
+            "getUnisdkDeviceId",
+            "is_emulator",
+            "isEmulator",
+            "is_root",
+            "isDeviceRooted",
+            "caid",
+            "getDeviceCAID",
+            "country_code",
+            "oaid",
+            "OAID",
+            "device_height",
+            "device_width",
+            "network",
+            "script_rev_no",
+            "res_rev_no",
+            "shader_cache_version",
+            "is_suspected_studio_device",
+            "wired_network",
+            "PLATFORM"
+          ]
+        },
+        "impDrpf.flash_player_drpf_common_info": {
+          "args": [
+            "self"
+          ],
+          "names": [
+            "_cached_drpf_common_info",
+            "get_hostid",
+            "get_player_uid",
+            "get_player_id",
+            "get_username",
+            "CommonSDKManager",
+            "get_prop_str",
+            "_get_old_accountid",
+            "get_create_time",
+            "unisdk",
+            "getPropStr",
+            "SDC_LOG_APP_ISP",
+            "APP_CHANNEL",
+            "_player_drpf_common_info",
+            "entities.ClientAvatar",
+            "ClientAvatar",
+            "get_instance",
+            "bool",
+            "getattr",
+            "get_host_account",
+            "update"
+          ],
+          "strs": [
+            "STEAM_ID",
+            "",
+            "LOCAL_APP_CHANNEL",
+            "office_cheat_flag",
+            "host_account"
+          ]
+        },
+        "impDrpf.get_drpf_url": {
+          "args": [
+            "self",
+            "is_test"
+          ],
+          "names": [
+            "get_drpf_gameid",
+            "client_url_const",
+            "URL_DRPF_TEST",
+            "format",
+            "URL_DRPF"
+          ],
+          "strs": [
+            "na",
+            "easebar",
+            "netease"
+          ]
+        },
+        "impDrpf._drpf_common": {
+          "args": [
+            "self",
+            "log_info_extra",
+            "is_test",
+            "exclude__loghub",
+            "except_keys",
+            "include_keys"
+          ],
+          "names": [
+            "client_const",
+            "IS_PUBLISH_VERSION",
+            "enable_drpf_log",
+            "get_drpf_url",
+            "unisdk",
+            "setPropStr",
+            "UNISDK_DRPF_URL",
+            "int",
+            "get_grade",
+            "get_vip",
+            "get_player_name",
+            "update",
+            "_get_base_drpf_common_info",
+            "_get_player_drpf_common_info",
+            "items",
+            "MUST_INCLUDE_KEY_LIST",
+            "CommonSDKManager",
+            "social_platform",
+            "channel_drpf_by_url",
+            "channel_drpf"
+          ],
+          "strs": [
+            "exclude__loghub"
+          ]
+        },
+        "impDrpf._get_pc_c_block_info": {
+          "args": [
+            "self"
+          ],
+          "names": [
+            "game3d",
+            "get_platform",
+            "PLATFORM_WIN32",
+            "_c_block_info",
+            "isinstance",
+            "tuple",
+            "len",
+            "ctypes",
+            "platform",
+            "system",
+            "c_ulonglong",
+            "windll",
+            "kernel32",
+            "GetDiskFreeSpaceExW",
+            "c_wchar_p",
+            "pointer",
+            "value",
+            "Exception"
+          ],
+          "strs": [
+            "B",
+            "C:\\",
+            "Windows"
+          ]
+        },
+        "impDrpf.mall_recommend_info": {
+          "args": [
+            "self",
+            "log_info_extra"
+          ],
+          "names": [
+            "mbs.common.entity_manager",
+            "EntityManager",
+            "game_common.season",
+            "SeasonHelper",
+            "Env",
+            "PLAYER_UID",
+            "getentity",
+            "cur_sub_line",
+            "is_valid_subline_no",
+            "get_hostid",
+            "get_player_uid",
+            "update",
+            "_drpf_common",
+            "FPS_EXCEPT_KEYS"
+          ],
+          "strs": [
+            "ItemRec"
+          ]
+        },
+        "impDrpf.mall_buy_recommend_info": {
+          "args": [
+            "self",
+            "log_info_extra"
+          ],
+          "names": [
+            "update",
+            "_drpf_common"
+          ],
+          "strs": [
+            "type",
+            "shoppingmall_rec"
+          ]
+        }
+      },
+      "patch_drpf": {
+        "Drpf.drpf": {
+          "args": [
+            "self",
+            "log_info"
+          ],
+          "names": [
+            "_drpf_enable",
+            "_logger",
+            "error",
+            "get",
+            "format",
+            "project",
+            "info",
+            "_drpf_unisdk_prepared",
+            "unisdk",
+            "setPropStr",
+            "UNISDK_DRPF_URL",
+            "DRPF",
+            "json",
+            "dumps",
+            "curl",
+            "async_http_post",
+            "partial",
+            "_request_finish_callback"
+          ],
+          "strs": [
+            "type",
+            "DRPF error : no type specific",
+            "",
+            "https://drpf-{}.proxima.nie.{}.com",
+            "na",
+            "easebar",
+            "netease",
+            "patch drpf use unisdk log_type=",
+            ", log_info=",
+            "patch drpf use curl log_type="
+          ]
+        },
+        "Drpf._drpf_common": {
+          "args": [
+            "self",
+            "log_info_extra"
+          ],
+          "names": [
+            "get_udid",
+            "project",
+            "_get_ip",
+            "device_model",
+            "_get_adapter_id",
+            "_get_driver_version",
+            "_is_laptop",
+            "os_name",
+            "os_ver",
+            "game3d",
+            "get_mac_address",
+            "get_first_device_id",
+            "app_channel",
+            "_get_network",
+            "engine_ver",
+            "imei",
+            "transid",
+            "unisdk_deviceid",
+            "is_emulator",
+            "is_root",
+            "get_engine_git_version",
+            "get_engine_git_branch",
+            "unisdk",
+            "getPropStr",
+            "update",
+            "drpf"
+          ],
+          "strs": [
+            "project",
+            "source",
+            "netease_p1",
+            "ip",
+            "device_model",
+            "adapter_id",
+            "driver_version",
+            "is_laptop",
+            "os_name",
+            "os_ver",
+            "mac_addr",
+            "udid",
+            "first_device_id",
+            "app_channel",
+            "network",
+            "eng_ver",
+            "imei",
+            "transid",
+            "LOCAL_APP_CHANNEL",
+            ""
+          ]
+        }
+      },
+      "MallBigDataHelper": {
+        "Request.get_request_info": {
+          "args": [
+            "self",
+            "body"
+          ],
+          "names": [
+            "IS_PUBLISH_VERSION",
+            "test",
+            "UIUtils",
+            "is_oversea",
+            "HttpRequest"
+          ],
+          "strs": [
+            "h73na-udataresys-extranet.nie.easebar.com",
+            "POST",
+            "/recommender/play",
+            "Content-Type",
+            "application/json",
+            "h73-udataresys-extranet.nie.netease.com",
+            "udataresys-dev.nie.netease.com"
+          ]
+        },
+        "MallBigDataHelper._create_request": {
+          "args": [
+            "cls",
+            "mall_data_type",
+            "callback"
+          ],
+          "names": [
+            "SimpleAsyncHTTPClient2",
+            "get_mall_type_func",
+            "get_sign_params",
+            "get_params",
+            "sign_token",
+            "get_sign",
+            "list",
+            "keys",
+            "update",
+            "json",
+            "dumps",
+            "get_request_info",
+            "http_request"
+          ],
+          "strs": [
+            "sign"
+          ]
+        },
+        "MallParamBase.get_params": {
+          "args": [
+            "self"
+          ],
+          "names": [],
+          "strs": []
+        },
+        "MallHotBannerRecommond.get_params": {
+          "args": [
+            "self"
+          ],
+          "names": [
+            "ClientAvatar",
+            "get_instance",
+            "UIUtils",
+            "is_oversea"
+          ],
+          "strs": [
+            "h73na",
+            "[REDACTED_BIGDATA_TOKEN_GLOBAL]",
+            "get_data",
+            "h73",
+            "[REDACTED_BIGDATA_TOKEN_CN]"
+          ]
+        },
+        "MallCommodity.get_params": {
+          "args": [
+            "self"
+          ],
+          "names": [
+            "ClientAvatar",
+            "get_instance",
+            "UIUtils",
+            "is_oversea"
+          ],
+          "strs": [
+            "h73na",
+            "[REDACTED_BIGDATA_TOKEN_GLOBAL]",
+            "get_data",
+            "h73",
+            "[REDACTED_BIGDATA_TOKEN_CN]"
+          ]
+        },
+        "MallNewItem.get_params": {
+          "args": [
+            "self"
+          ],
+          "names": [
+            "ClientAvatar",
+            "get_instance",
+            "UIUtils",
+            "is_oversea"
+          ],
+          "strs": [
+            "h73na",
+            "[REDACTED_BIGDATA_TOKEN_GLOBAL]",
+            "get_data",
+            "h73",
+            "[REDACTED_BIGDATA_TOKEN_CN]"
+          ]
+        },
+        "MallBuildRecemmond.get_params": {
+          "args": [
+            "self"
+          ],
+          "names": [
+            "ClientAvatar",
+            "get_instance",
+            "UIUtils",
+            "is_oversea"
+          ],
+          "strs": [
+            "h73na",
+            "[REDACTED_BIGDATA_TOKEN_GLOBAL]",
+            "get_data",
+            "h73",
+            "[REDACTED_BIGDATA_TOKEN_CN]"
+          ]
+        }
+      },
+      "ShoppingMallLog": {
+        "ShoppingMallRecommendLog.add_click_buy_goods": {
+          "args": [
+            "self",
+            "item_no_list"
+          ],
+          "names": [
+            "UIUtils",
+            "is_ui_show",
+            "is_show_buy_confirm",
+            "send_recommend_log"
+          ],
+          "strs": [
+            "PanelMallNew"
+          ]
+        },
+        "ShoppingMallRecommendLog.send_recommend_log": {
+          "args": [
+            "self",
+            "recommend_info"
+          ],
+          "names": [
+            "unisdk_helper.CommonSDKManager",
+            "CommonSDKManager",
+            "record_id",
+            "game_related",
+            "mall_buy_recommend_info"
+          ],
+          "strs": [
+            "sence_id"
+          ]
+        }
+      }
+    },
+    "drpf_filters": {
+      "module_names": [
+        "FPS_EXCEPT_KEYS",
+        "MUST_INCLUDE_KEY_LIST",
+        "BUILDING_LOAD_TIME_LOG_KEYS",
+        "OUTFIT_PRESET_LOG_KEYS",
+        "CHAT_SKIN_LOG_KEYS"
+      ],
+      "module_tuples": [
+        [
+          "QUALITY_LEVEL_VERY_LOW",
+          "QUALITY_LEVEL_LOW",
+          "QUALITY_LEVEL_MEDIUM",
+          "QUALITY_LEVEL_HIGH",
+          "QUALITY_LEVEL_VERY_HIGH"
+        ],
+        [
+          "isp",
+          "mac_addr",
+          "old_accountid",
+          "app_ver",
+          "caid",
+          "create_time",
+          "res_rev_no",
+          "imei",
+          "is_emulator",
+          "is_root",
+          "name_id",
+          "oaid",
+          "vip"
+        ],
+        [
+          "type",
+          "project",
+          "source"
+        ],
+        [
+          "fix_frame_rate",
+          "default_quality_lv",
+          "build_id",
+          "part_num",
+          "building_functional_type",
+          "structure_ready_time",
+          "ship_entity_load_wait_time",
+          "total_time",
+          "proxy_id",
+          "os_name",
+          "role_id",
+          "name_id",
+          "account_id",
+          "role_name"
+        ],
+        [
+          "op",
+          "server",
+          "region",
+          "account_id",
+          "role_id",
+          "script_category",
+          "terminal",
+          "gender",
+          "preset_count",
+          "preset_id",
+          "result",
+          "fail_reason",
+          "src",
+          "duration",
+          "retry_count",
+          "has_invalid_item",
+          "has_dye",
+          "invalid_items",
+          "hidden_count",
+          "hidden_count_before",
+          "hidden_count_after",
+          "changed_parts",
+          "gender_flag"
+        ],
+        [
+          "op",
+          "server",
+          "region",
+          "account_id",
+          "role_id",
+          "show_id",
+          "result",
+          "entrance",
+          "channel",
+          "msg_type",
+          "msg_id",
+          "error",
+          "skin",
+          "rating",
+          "visible_msg_num",
+          "dynamic_num",
+          "skin_kind_num",
+          "fps",
+          "first",
+          "src",
+          "own_num",
+          "method",
+          "session"
+        ]
+      ]
+    }
+  },
+  "TEST_5_MULTI_ASSET_EV": {
+    "paid_lucky_bags": {
+      "37570071": {
+        "crate_id": 37570071,
+        "name": "Black Friday Special Pack",
+        "cost": 100,
+        "cost_token": 1004,
+        "hard_pity": 20,
+        "assets": {
+          "crystgin_1004": {
+            "prob_pct": 70.0003,
+            "ev_units": 10.07
+          },
+          "t_crystgin_1005": {
+            "prob_pct": 0.0,
+            "ev_units": 0.0
+          },
+          "lightforge_ingot_20001_base": {
+            "prob_pct": 2.9997,
+            "ev_units": 0.03009
+          },
+          "lightforge_ingot_20001_with_pity": {
+            "eff_rare_prob_pct": 6.5752,
+            "ev_units_with_pity": 0.06585
+          },
+          "lightforge_relic_20002": {
+            "prob_pct": 0.0,
+            "ev_units": 0.0
+          },
+          "other_currency_2014": {
+            "prob_pct": 0.0,
+            "ev_units": 0.0
+          },
+          "spend_threshold_coupons": {
+            "prob_pct": 27.0,
+            "details": [
+              {
+                "item_id": 95151010,
+                "name": "[100 Off 500] Shop Coupon",
+                "prob_pct": 11.0,
+                "threshold": 500,
+                "discount_val": 100,
+                "expire_hour": 720
+              },
+              {
+                "item_id": 95151011,
+                "name": "[50 Off 300] Shop Coupon",
+                "prob_pct": 16.0,
+                "threshold": 300,
+                "discount_val": 50,
+                "expire_hour": 720
+              }
+            ]
+          },
+          "permanent_cosmetics": {
+            "prob_pct": 0.0,
+            "details": []
+          },
+          "other_crates_or_items": {
+            "prob_pct": 0.0,
+            "details": []
+          }
+        },
+        "verifiable_liquid_ev": {
+          "crystgin_only_ev_pity_adj": 9.7,
+          "ingot_units_ev_pity_adj": 0.06585,
+          "combined_crystgin_plus_ingot_at_160": 20.23,
+          "combined_crystgin_plus_ingot_at_80_halfprice": 14.97,
+          "note": "Coupons (require 100-500 additional Crystgin spend), T-Crystgin (time-limited), Relics, and Cosmetics are reported separately without fabricated cash prices."
+        }
+      },
+      "37570177": {
+        "crate_id": 37570177,
+        "name": "Lightforge Lucky Bag",
+        "cost": 100,
+        "cost_token": 1004,
+        "hard_pity": 20,
+        "assets": {
+          "crystgin_1004": {
+            "prob_pct": 37.0003,
+            "ev_units": 5.1
+          },
+          "t_crystgin_1005": {
+            "prob_pct": 0.0,
+            "ev_units": 0.0
+          },
+          "lightforge_ingot_20001_base": {
+            "prob_pct": 1.9997,
+            "ev_units": 0.02009
+          },
+          "lightforge_ingot_20001_with_pity": {
+            "eff_rare_prob_pct": 6.0163,
+            "ev_units_with_pity": 0.06026
+          },
+          "lightforge_relic_20002": {
+            "prob_pct": 21.0,
+            "ev_units": 0.42
+          },
+          "other_currency_2014": {
+            "prob_pct": 26.0,
+            "ev_units": 3.52
+          },
+          "spend_threshold_coupons": {
+            "prob_pct": 14.0,
+            "details": [
+              {
+                "item_id": 95151010,
+                "name": "[100 Off 500] Shop Coupon",
+                "prob_pct": 5.0,
+                "threshold": 500,
+                "discount_val": 100,
+                "expire_hour": 720
+              },
+              {
+                "item_id": 95151011,
+                "name": "[50 Off 300] Shop Coupon",
+                "prob_pct": 9.0,
+                "threshold": 300,
+                "discount_val": 50,
+                "expire_hour": 720
+              }
+            ]
+          },
+          "permanent_cosmetics": {
+            "prob_pct": 0.0,
+            "details": []
+          },
+          "other_crates_or_items": {
+            "prob_pct": 0.0,
+            "details": []
+          }
+        },
+        "verifiable_liquid_ev": {
+          "crystgin_only_ev_pity_adj": 4.89,
+          "ingot_units_ev_pity_adj": 0.06026,
+          "combined_crystgin_plus_ingot_at_160": 14.53,
+          "combined_crystgin_plus_ingot_at_80_halfprice": 9.71,
+          "note": "Coupons (require 100-500 additional Crystgin spend), T-Crystgin (time-limited), Relics, and Cosmetics are reported separately without fabricated cash prices."
+        }
+      },
+      "37570258": {
+        "crate_id": 37570258,
+        "name": "Limited-time Return Lucky Bag",
+        "cost": 100,
+        "cost_token": 1004,
+        "hard_pity": 20,
+        "assets": {
+          "crystgin_1004": {
+            "prob_pct": 0.0,
+            "ev_units": 0.0
+          },
+          "t_crystgin_1005": {
+            "prob_pct": 37.003,
+            "ev_units": 8.11998
+          },
+          "lightforge_ingot_20001_base": {
+            "prob_pct": 2.007,
+            "ev_units": 0.02097
+          },
+          "lightforge_ingot_20001_with_pity": {
+            "eff_rare_prob_pct": 5.0048,
+            "ev_units_with_pity": 0.06988
+          },
+          "lightforge_relic_20002": {
+            "prob_pct": 24.0,
+            "ev_units": 0.32
+          },
+          "other_currency_2014": {
+            "prob_pct": 9.99,
+            "ev_units": 3.894
+          },
+          "spend_threshold_coupons": {
+            "prob_pct": 27.0,
+            "details": [
+              {
+                "item_id": 95151010,
+                "name": "[100 Off 500] Shop Coupon",
+                "prob_pct": 9.0,
+                "threshold": 500,
+                "discount_val": 100,
+                "expire_hour": 720
+              },
+              {
+                "item_id": 95151011,
+                "name": "[50 Off 300] Shop Coupon",
+                "prob_pct": 18.0,
+                "threshold": 300,
+                "discount_val": 50,
+                "expire_hour": 720
+              }
+            ]
+          },
+          "permanent_cosmetics": {
+            "prob_pct": 0.0,
+            "details": []
+          },
+          "other_crates_or_items": {
+            "prob_pct": 0.0,
+            "details": []
+          }
+        },
+        "verifiable_liquid_ev": {
+          "crystgin_only_ev_pity_adj": 0.0,
+          "ingot_units_ev_pity_adj": 0.06988,
+          "combined_crystgin_plus_ingot_at_160": 11.18,
+          "combined_crystgin_plus_ingot_at_80_halfprice": 5.59,
+          "note": "Coupons (require 100-500 additional Crystgin spend), T-Crystgin (time-limited), Relics, and Cosmetics are reported separately without fabricated cash prices."
+        }
+      },
+      "37570343": {
+        "crate_id": 37570343,
+        "name": "Surprise Lucky Gift Box",
+        "cost": 100,
+        "cost_token": 1004,
+        "hard_pity": 0,
+        "assets": {
+          "crystgin_1004": {
+            "prob_pct": 0.0,
+            "ev_units": 0.0
+          },
+          "t_crystgin_1005": {
+            "prob_pct": 0.0,
+            "ev_units": 0.0
+          },
+          "lightforge_ingot_20001_base": {
+            "prob_pct": 0.4,
+            "ev_units": 0.004
+          },
+          "lightforge_ingot_20001_with_pity": {
+            "eff_rare_prob_pct": 2.0,
+            "ev_units_with_pity": 0.0
+          },
+          "lightforge_relic_20002": {
+            "prob_pct": 0.0,
+            "ev_units": 0.0
+          },
+          "other_currency_2014": {
+            "prob_pct": 0.0,
+            "ev_units": 0.0
+          },
+          "spend_threshold_coupons": {
+            "prob_pct": 88.0,
+            "details": [
+              {
+                "item_id": 95151065,
+                "name": "[200 Off 500] Shop Coupon",
+                "prob_pct": 27.0,
+                "threshold": 500,
+                "discount_val": 200,
+                "expire_hour": 168
+              },
+              {
+                "item_id": 95151064,
+                "name": "[150 Off 300] Shop Coupon",
+                "prob_pct": 17.0,
+                "threshold": 300,
+                "discount_val": 150,
+                "expire_hour": 168
+              },
+              {
+                "item_id": 95151063,
+                "name": "[100 Off 200] Shop Coupon",
+                "prob_pct": 17.0,
+                "threshold": 200,
+                "discount_val": 100,
+                "expire_hour": 168
+              },
+              {
+                "item_id": 95151062,
+                "name": "[60 Off 100] Shop Coupon",
+                "prob_pct": 27.0,
+                "threshold": 100,
+                "discount_val": 60,
+                "expire_hour": 168
+              }
+            ]
+          },
+          "permanent_cosmetics": {
+            "prob_pct": 0.6,
+            "details": [
+              {
+                "item_id": 37540024,
+                "name": "Royal Era Set",
+                "prob_pct": 0.2
+              },
+              {
+                "item_id": 37540025,
+                "name": "Cityscape Set",
+                "prob_pct": 0.2
+              },
+              {
+                "item_id": 37540023,
+                "name": "Mithril Traveler Set",
+                "prob_pct": 0.2
+              }
+            ]
+          },
+          "other_crates_or_items": {
+            "prob_pct": 11.0,
+            "details": [
+              {
+                "item_id": 37570325,
+                "name": "Stardust Secret Crate: S15 (Legendary)",
+                "num": 1,
+                "prob_pct": 1.0
+              },
+              {
+                "item_id": 37570324,
+                "name": "Stardust Secret Crate: S15 (Epic)",
+                "num": 1,
+                "prob_pct": 10.0
+              }
+            ]
+          }
+        },
+        "verifiable_liquid_ev": {
+          "crystgin_only_ev_pity_adj": 0.0,
+          "ingot_units_ev_pity_adj": 0.0,
+          "combined_crystgin_plus_ingot_at_160": 0.0,
+          "combined_crystgin_plus_ingot_at_80_halfprice": 0.0,
+          "note": "Coupons (require 100-500 additional Crystgin spend), T-Crystgin (time-limited), Relics, and Cosmetics are reported separately without fabricated cash prices."
+        }
+      }
+    },
+    "skin_time_box": {
+      "box_id": 37520001,
+      "perm_prob_pct": 2.0,
+      "rental_prob_pct": 98.0,
+      "expected_rental_days_per_open_excl_perm": 2.12,
+      "days_to_permanent_threshold": 45,
+      "expected_opens_for_45d_rental_accumulation": 21.2
+    }
+  }
+}

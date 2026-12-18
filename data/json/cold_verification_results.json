@@ -1,0 +1,155 @@
+{
+  "hashes": {
+    "ONCE_HUMAN.exe": "a8c25789a9c38414ca0c2d21d63211ad9df64c30ec6ae86972c5c30b94d97f58",
+    "script.npk": "1f56130cc09ae359df794db3281ad53ea15e08a42fa8a824f3e5d92dde2a0aa5",
+    "Documents/script.npk": "114083c7ec8b1ed67c796e2fa7eb17a4d10b896eb033503bf327841271420749"
+  },
+  "extraction": {
+    "base_entries": 101808,
+    "base_pyc": 100932,
+    "base_extracted": 54,
+    "patch_entries": 2355,
+    "patch_pyc": 2352,
+    "patch_extracted": 14
+  },
+  "passed": 17,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "V-P1-01",
+      "phase": "Phase 1",
+      "status": "PASS",
+      "description": "Combo Crate early-draw 0.000% hard lockout (Pool 19 draws 1-20; Pools 11-18 draws 1-3)",
+      "observed": "Pool19(19001) w=5, 1600115=-5@(1..10)&-5@(11..20); 1600111=-5@(1, 3)",
+      "expected": "w=5, -5@(1..20) & -5@(1..3)"
+    },
+    {
+      "id": "V-P1-02",
+      "phase": "Phase 1",
+      "status": "PASS",
+      "description": "Lightforge Crate draw-1 suppression (rule 320003=-3617 -> 0.107% vs stated 7.00%, 30 pools)",
+      "observed": "rule320003[0]=-3617, suppressed_pools=30",
+      "expected": "-3617 & >=30 pools"
+    },
+    {
+      "id": "V-P1-03",
+      "phase": "Phase 1",
+      "status": "PASS",
+      "description": "Wish Machine non-uniform tier weight table present (wish_probability_data.pyc)",
+      "observed": "wish_probability_data entries=160",
+      "expected": ">0 weighted tier rows"
+    },
+    {
+      "id": "V-P2-01",
+      "phase": "Phase 2",
+      "status": "PASS",
+      "description": "Perpetual / >365d / never-full-price discounts (635/720 store_data, 251/478 ssip, 372-450d BP)",
+      "observed": "store_data=635/720, ssip_perm=251/478, bp_days=[372.0, 372.0, 372.0, 372.0, 372.0, 450.4]",
+      "expected": ">=600/720, 251/478, >=370d"
+    },
+    {
+      "id": "V-P2-02",
+      "phase": "Phase 2",
+      "status": "PASS",
+      "description": "CN vs Global: 2x draw_count (10 vs 5), +10 CN exchange items, CN-only discount SKU",
+      "observed": "draw_count CN=10/EU=5, CN_only_shop=10, yj198.x85 CNY 198.0->168.0 vs USD 29.99->29.99",
+      "expected": "10/5, 10, CNY cut / USD flat"
+    },
+    {
+      "id": "V-P2-03",
+      "phase": "Phase 2",
+      "status": "PASS",
+      "description": "Silent exponential drop decay (246 rules -> 1e-6 floor) & 794 cycle caps",
+      "observed": "half_decay=246, capped_rules=794, has_1e-6=True",
+      "expected": "246 / 794 / True"
+    },
+    {
+      "id": "V-P2-04",
+      "phase": "Phase 2",
+      "status": "PASS",
+      "description": "EOMM lose-streak protection (2/4), stealth bot timer (120/180s), 3,114 dummy profiles, 52 AI bases",
+      "observed": "lose_prot=2/4, bot_s=180/120, EU_dummies=3114, AI_bases=52, check_uds_robot_name=True",
+      "expected": "2/4, 180/120, 3114, 52, True"
+    },
+    {
+      "id": "V-P2-05",
+      "phase": "Phase 2",
+      "status": "PASS",
+      "description": "Hidden 23-tier VIP ladder (up to CNY 1.5M) & Big Data shop recommender (1,000 popups/day at Lv40+)",
+      "observed": "VIP_tiers=23 (max=1500000.0), Lv40_popups=1000",
+      "expected": "23 (1500000.0), 1000/day"
+    },
+    {
+      "id": "V-P3-01",
+      "phase": "P3+C03",
+      "status": "PASS",
+      "description": "Base vs Patch Pool 29 Lightforge Gem suppression (weight_rule 0 -> 330003, delta -362, 35.85x drop)",
+      "observed": "base_rule=0, live_rule=330003, weight_list[0]=-362",
+      "expected": "0 -> 330003 (-362)"
+    },
+    {
+      "id": "V-P3-02",
+      "phase": "P3+C02",
+      "status": "PASS",
+      "description": "SkinTimeBox 37520001 exact absorbing Markov DP (E[N]=17.4749 boxes = 349.50 Crystgin)",
+      "observed": "max_days=45, exact E[N]=17.4749 (349.50 Crystgin)",
+      "expected": "45d, 17.4749 (349.50)"
+    },
+    {
+      "id": "V-P3-03",
+      "phase": "P3+C05",
+      "status": "PASS",
+      "description": "AppsFlyer S2S (limit_ad_tracking), impPrivacy iOS-only check, Twitch/AFK & HotfixHelper",
+      "observed": "AF_lat=True, priv_ios=True, twitch_afk=True, hotfix_fns=['replace_func', 'update_data']",
+      "expected": "All True"
+    },
+    {
+      "id": "V-P3-04",
+      "phase": "P3+C09",
+      "status": "PASS",
+      "description": "Battle Pass XP control table multipliers (Type 2=0.5x, Type 3 Lv41-50=0.4x)",
+      "observed": "(30,2).factor=0.5, (45,3).factor=0.4",
+      "expected": "0.5 & 0.4"
+    },
+    {
+      "id": "V-P4-01",
+      "phase": "Phase 4",
+      "status": "PASS",
+      "description": "Market Center 1,890 active (1,321 stackable), 2 EL floor & UI L985 stack fee preview bug",
+      "observed": "keys=2241, active=1890, stackable=1321, floor={2}, L985_skips_calc_profit=True",
+      "expected": "2241/1890/1321/{2}/True"
+    },
+    {
+      "id": "V-P4-02",
+      "phase": "P4+C06",
+      "status": "PASS",
+      "description": "Bundle pro-rata under-deduction traps: Chained Eclipse (3380 vs 2620, +670 trap) & Starry Cuties (693+694+693=2080 vs 2340)",
+      "observed": "ChainedEclipse orig=3380 vs ssip_sum=2620; StarryCuties orig=2340 vs ssip=[693, 694, 693] (sum=2080)",
+      "expected": "3380/2620 & 2340/2080"
+    },
+    {
+      "id": "V-P4-03",
+      "phase": "P4+C04",
+      "status": "PASS",
+      "description": "Deviation Pool 3 69:1 ratio locked by single mutex_group & 173/173 quality_dict={1:0,2:1,3:2}",
+      "observed": "Pool3 max:min=69:1, mutex_groups={3}, qdict_173=173",
+      "expected": "69:1, {3}, 173"
+    },
+    {
+      "id": "V-P4-04",
+      "phase": "Phase 4",
+      "status": "PASS",
+      "description": "52/52 paid Deviation skins zero-P2W (skill_id=0) + DeviationHelper L5004 bisect_left tail-starvation bug",
+      "observed": "skins=238, paid=52(p2w=0), shiny=175; L5004 bisect=True, G1=66.91%, G3=0",
+      "expected": "52(0)/175, True, 66.67%, G3=0"
+    },
+    {
+      "id": "V-P4-05",
+      "phase": "Phase 4",
+      "status": "PASS",
+      "description": "Live Documents/script.npk hotfix state (114083c7: 34,865 items, 87000540 removed, forbiden_pcdn=True)",
+      "observed": "items=34865, 87000540_present=False, soc500104=103, pcdn=True",
+      "expected": "34865, False, 103, True"
+    }
+  ]
+}

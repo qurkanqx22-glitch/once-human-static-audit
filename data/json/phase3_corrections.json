@@ -1,0 +1,1210 @@
+{
+  "metadata": {
+    "report_type": "Phase 3 Audit Re-Evaluation & Corrections (part3_corrections)",
+    "analysis_date": "2026-12-08 14:21:03",
+    "game_version": {
+      "release_tag": "\"tag version[1.68.5]\"",
+      "package_version": "2464723",
+      "client_tag": "client-win",
+      "steam_appid": "2139460\n\u0000"
+    },
+    "source_archives_sha256": {
+      "ONCE_HUMAN.exe": {
+        "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Once Human\\ONCE_HUMAN.exe",
+        "size_bytes": 122424840,
+        "sha256": "a8c25789a9c38414ca0c2d21d63211ad9df64c30ec6ae86972c5c30b94d97f58",
+        "mtime_utc": "2026-12-03T01:48:11.452291+00:00"
+      },
+      "script.npk": {
+        "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Once Human\\script.npk",
+        "size_bytes": 375099404,
+        "sha256": "1f56130cc09ae359df794db3281ad53ea15e08a42fa8a824f3e5d92dde2a0aa5",
+        "mtime_utc": "2026-12-03T01:48:11.527387+00:00"
+      },
+      "Documents\\script.npk": {
+        "path": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Once Human\\Documents\\script.npk",
+        "size_bytes": 95946618,
+        "sha256": "3e14b370bdbe11edb6a479f94e5697bd35093c4ee354f637206fd3b183dd7b94",
+        "mtime_utc": "2026-12-06T01:08:45.316677+00:00"
+      }
+    },
+    "original_part3_preserved_unmodified": true,
+    "secrets_masked": true
+  },
+  "corrections": [
+    {
+      "corr_id": "C01",
+      "item_num": 1,
+      "topic": "794 Drop Kuralında 448 + 47 + 124 + 198 = 817 Çakışma Hatası ve Birbirini Dışlayan (MECE) Sınıflandırma",
+      "severity_of_error": "Orta (Aritmetik / Küme Kesişimi Raporlama Hatası)",
+      "previous_claim": "ONCE_HUMAN_DEEP_AUDIT_PART3.md (F3-10 / Test 2): 794 kural için 448 tek seferlik, 47 süresi dolmuş, 124 bağlantısız ve 198 aktif-bağlı tekrarlayan sayıları birlikte verildi; ancak toplamları 817 olup birbirini dışlamayan marjinal sayımlar olduğu belirtilmedi.",
+      "source_tables_funcs": [
+        "game_common/data/gift_player_drop_rule_data.pyc (1,102 kayıt; 794 sınırlı)",
+        "client_data/gift_drop_normal_data_client.pyc (rule_lst)",
+        "client_data/gift_drop_rare_data_client.pyc (rule_lst)",
+        "p3_tests_1_to_5.py (satır 170–209)"
+      ],
+      "raw_record_summary": "8 hücreli Venn tablosu (expired, unlinked, one_time): (0,0,0)=198, (0,0,1)=432, (0,1,0)=103, (0,1,1)=14, (1,0,0)=40, (1,0,1)=0, (1,1,0)=5, (1,1,1)=2.",
+      "math_correction": "Dahil-Hariç (Inclusion-Exclusion): |E|=47, |U|=124, |O|=448; kesişimler |E∩U|=7, |E∩O|=2, |U∩O|=16, |E∩U∩O|=2 -> |E∪U∪O| = 47+124+448 - (7+2+16) + 2 = 596; 596 + 198 = 794. Faz 3 teki 817 - 794 = 23 fazlalık, 19 kuralın iki kez ve 2 kuralın üç kez sayılmasından (19*1 + 2*2 = 23) kaynaklanır. Yeni kesin MECE 5 li ayrışım: (1) Süresi dolmuş=47, (2) Aktif+Bağlantısız Tekrarlayan=103, (3) Aktif+Bağlantısız Tek Seferlik=14, (4) Aktif+Bağlı Tek Seferlik=432, (5) Aktif+Bağlı Tekrarlayan=198 [189 ulaşılabilir + 9 ulaşılamaz] -> Toplam = 794 (0 çakışma).",
+      "corrected_key_metric": "MECE toplam = 47 + 103 + 14 + 432 + 198 = 794 (kesişim fazlası 23 giderildi)",
+      "evidence_level": "Statik Olarak Kesin Kanıtlandı (Tam Küme Ayrışımı)",
+      "impact_on_part3": "198 aktif+bağlı tekrarlayan kural sayısı korunur; ancak 448/47/124 marjinallerinin yerine birbirini dışlayan 47/103/14/432/198 tablosu geçer."
+    },
+    {
+      "corr_id": "C02",
+      "item_num": 2,
+      "topic": "SkinTimeBox (37520001) Beklenen Değer (EV) Hesabının Markov Zinciri / DP ile Düzeltilmesi",
+      "severity_of_error": "Yüksek (Beklenen Maliyette +%21.5 Sapma)",
+      "previous_claim": "ONCE_HUMAN_DEEP_AUDIT_PART3.md & audit_probability_models.md: 2.12 gün/kutu kiralık EV üzerinden 45 günlük eşiğe ulaşmak için 45 / 2.12 ≈ 21.23 kutu gerektiği belirtildi; %2 doğrudan kalıcı düşme olasılığının süreci erken sonlandırması hesaba katılmadı.",
+      "source_tables_funcs": [
+        "game_common/data/skin_time_box_info_data.pyc[37520001]",
+        "game_common/data/store_data.pyc[110200001]"
+      ],
+      "raw_record_summary": "skin_time_box_info_data[37520001]: max_days=45, max_buy=10, probability_info=[[Permanent,2%],[7d,10%],[3d,27%],[1d,61%]]; store_data[110200001]: coin_num=20, coin_type=1004 (20 Crystgin/kutu).",
+      "math_correction": "(A) Yalnızca geçici (kiralık) ödül EV: koşulsuz 0.10*7 + 0.27*3 + 0.61*1 = 2.1200 gün/kutu; geçici düşüm koşullu 2.12/0.98 = 2.1633 gün/kutu. (B) 45 gün eşdeğeri cinsinden kalıcı dahil toplam EV: 0.02*45 + 2.12 = 3.0200 gün-eşdeğeri/kutu. (C) Kesin yutucu Markov Zinciri / Dinamik Programlama (d=0..44): Kalıcı kostüm için beklenen kutu sayısı E[N] = 17.4749 kutu (200k Monte Carlo = 17.4760; medyan 19, p90 25, maks 45). Oyuncuların %34.9499 u 45 güne ulaşmadan %2 doğrudan kalıcı düşürür, %65.0501 i 45 gün biriktirerek alır. Kutu başına etkin kalıcı kostüm kazanım oranı 1/17.4749 = %5.7225; beklenen maliyet 17.4749*20 = 349.50 Crystgin (eski naif tahmin 424.53 Crystgin). Yalnızca %2 hiç gelmezse koşullu DP = 21.4364 kutu (0.8922 gün ortalama taşma).",
+      "corrected_key_metric": "Geçici EV=2.12 gün (koşullu 2.1633); Kalıcı dahil EV=3.02 gün-eşdeğeri; Kesin E[N]=17.4749 kutu (349.50 Crystgin), %34.95 doğrudan kalıcı",
+      "evidence_level": "Statik Olarak Kesin Kanıtlandı (Analitik DP + PMF + 200k MC)",
+      "impact_on_part3": "Naif 21.23 kutu tahmini 17.4749 kutu olarak düzeltildi; geçici ve kalıcı EV bileşenleri birbirinden ayrıldı."
+    },
+    {
+      "corr_id": "C03",
+      "item_num": 3,
+      "topic": "Lightforge Havuz 29: 35.85x (Base-Patch) ile 67.47x (Resmi Beyan-Patch) Karşılaştırmalarının Ayrılması ve Canlı Tarihçe Şerhi",
+      "severity_of_error": "Orta-Yüksek (Tarihsel Canlılık İddiasında Aşırı Yorum Riski)",
+      "previous_claim": "ONCE_HUMAN_DEEP_AUDIT_PART3.md (F3-01) & audit_version_diff.md: Havuz 29 (29,15) değişikliği \"geriye dönük olarak bastırıldı / 35.85x düşüş\" ifadesiyle sunuldu; base kaydın canlı oyuncularda gerçekten aktif olup olmadığı belirsizliği yeterince vurgulanmadı ve 67.4x resmi beyan farkıyla sınır ayrımı yapılmadı.",
+      "source_tables_funcs": [
+        "script.npk :: game_common/data/lottery_new_pool_data.pyc[(29,15)]",
+        "Documents/script.npk (2464723) :: lottery_new_pool_data.pyc[(29,15)] & lucky_draw_weight.pyc[330003]",
+        "game_common/data/lottery_new_activity_data.pyc[29] & translate_data_en"
+      ],
+      "raw_record_summary": "Base (29,15): item_id=20004 (Lightforge Gem), weight=372/10000, weight_rule=0. Patch 2464723: weight_rule=330003 (delta1=-362 -> 10/9638). Resmi oyun içi duyuru: Lightforge Gem 7.00%, 20 çekimde garanti.",
+      "math_correction": "Karşılaştırma A (Base script.npk vs Patch 2464723, 1. Çekim): %3.7200 / %0.1038 = 35.85x. Karşılaştırma B1 (Patch 330003 Pity-20 Uzun Vadeli Etkin Oran vs Patch 1. Çekim): E[T]=14.3848 çekim -> p_eff=%6.9518; %6.9518 / %0.1038 = 67.00x. Karşılaştırma B2 (Resmi %7.00 Beyan vs Patch 1. Çekim %0.1038): %7.00 / %0.1038 = 67.47x. CANLI TARİHÇE ŞERHİ: Yerel dosyalardan Base script.npk daki weight_rule=0 halinin geçmişte canlı sunucularda oyunculara gerçekten uygulanıp uygulanmadığı KANITLANAMAZ (yama öncesi tamamlanmamış taslak/placeholder kayıt olması mümkündür).",
+      "corrected_key_metric": "Base-vs-Patch=35.85x (%3.7200->%0.1038); Resmi %7.00-vs-Patch=67.47x (Pity-20 etkin %6.9518 -> 67.00x); Base canlılığı kanıtlanamaz",
+      "evidence_level": "Statik Arşiv Farkı Kesin (35.85x & 67.47x); Base Canlı Aktivasyonu Doğrulanamaz",
+      "impact_on_part3": "F3-01 in \"geriye dönük canlı oyunculara nerf\" yorumu geri çekildi; arşivler arası fark (35.85x) ile resmi beyan vs 1. çekim farkı (67.47x) iki ayrı sütun haline getirildi."
+    },
+    {
+      "corr_id": "C04",
+      "item_num": 4,
+      "topic": "Deviation Trait 34–69:1 Ağırlık Sapmasının Çoklu Seçim (Tekrarsız), Koşullu Havuz ve Ayrı Shiny Havuzu Açısından Yeniden Değerlendirilmesi",
+      "severity_of_error": "Orta-Yüksek (0-Ağırlıklı Shiny Özelliklerin Yanlış Yorumlanması & Çoklu Seçim Etkisi)",
+      "previous_claim": "ONCE_HUMAN_DEEP_AUDIT_PART3.md (F3-04) & audit_probability_models.md: 34:1–69:1 ham ağırlık oranları doğrudan nihai elde etme olasılığı gibi sunuldu ve Havuz 4 teki 11 adet weight=0 özellik \"%0.000 ağırlık\" şeklinde bağlamsız verildi.",
+      "source_tables_funcs": [
+        "game_common/data/deviation_quality_drop_data.pyc",
+        "game_common/data/deviation_quality_data.pyc",
+        "game_common/data/deviation_skin_config_data.pyc",
+        "game_common/data/deviation_quality_with_skin_data.pyc",
+        "game_common/deviation/fusion/FusionResult.pyc::get_fusion_skill_group_weight"
+      ],
+      "raw_record_summary": "Havuz 4 teki 11 adet weight=0 özellikten 9 u (400071, 400092, 400098, 400099, 400100, 400101, 400103, 400106, 400112) deviation_skin_config_data.pyc (ayrı Shiny/Varyant skin tablosu) içinde tanımlıdır. Havuz 1–4 sırasıyla Toplama, Üretim, Savaş ve Genel kategorileridir.",
+      "math_correction": "Tekrarsız çoklu seçimde (k=2 analitik, k=3 100k MC) oran sıkışır: Pool 3 (69:1) -> k=1: 69.00x (%30.40 vs %0.44), k=2: 55.88x (%55.95 vs %1.00), k=3: 41.48x (%74.00 vs %1.78); Pool 1 (42:1) -> k=2: 38.71x, k=3: 35.73x; Pool 2 (38:1) -> k=2: 35.03x, k=3: 33.18x; Pool 4 (34:1) -> k=2: 32.35x, k=3: 30.66x. 9/11 weight=0 shiny özellik ulaşılamaz değil, ayrı skin tablosundan (deviation_skin_config_data) gelir. Kaç trait slotu (k) çekileceği ve grup dışlama kuralı sunucuda çalıştığından, 34–69:1 kesin olarak \"temel havuz tekil ağırlık oranı\" olarak tanımlanmalıdır.",
+      "corrected_key_metric": "Pool 3: k=1 69.00x -> k=2 55.88x -> k=3 41.48x; 9/11 Pool-4 weight=0 trait ayrı deviation_skin_config_data tablosunda",
+      "evidence_level": "Havuz Ağırlıkları & Shiny Tablosu Kesin; Sunucu Çoklu Slot / Dışlama Algoritması Doğrulanamaz",
+      "impact_on_part3": "F3-04 deki \"0% kilitli shiny\" izlenimi düzeltildi ve 34–69:1 oranı tek-çekim ağırlık oranı vs tekrarsız çoklu-çekim nihai olasılık olarak ayrıştırıldı."
+    },
+    {
+      "corr_id": "C05",
+      "item_num": 5,
+      "topic": "AppsFlyer limit_ad_tracking=False ve PC Gizlilik / EULA / CMP / Kanal İzin Zincirinin Yeniden Değerlendirilmesi",
+      "severity_of_error": "Yüksek (impPrivacy Yanlış Kategorizasyonu & Rıza İhlali Aşırı İddiası)",
+      "previous_claim": "ONCE_HUMAN_DEEP_AUDIT_PART3.md (F3-02) & audit_player_data_flow.md: impPrivacy.get_privacy_status() fonksiyonunun PC de erken çıkış yapması \"PC de reklam/telemetri rıza kapısı yok\" kanıtı gibi sunuldu ve limit_ad_tracking=False doğrudan rıza açığı olarak çerçevelendi.",
+      "source_tables_funcs": [
+        "unisdk_helper/unisdk_const.pyc::PrivacyName",
+        "unisdk_helper/gamereleated_members/impPrivacy.pyc::get_privacy_status",
+        "unisdk_helper/gamereleated_members/impCMP.pyc::_on_cmp_inited & open_cmp_consent_toolview",
+        "unisdk_helper/gamereleated_members/impUserProtocal.pyc::onProtocolFinish",
+        "patch/patch_utils/unisdk_helper.pyc::UnisdkHelper._init_protocol",
+        "unisdk_helper/platform_manager/AppsflyerReporter.pyc::__init__ & _need_report & _send_request",
+        "unisdk_helper/CommonSDKManager.pyc::_get_local_app_channel & check_support_silent_user_protocol"
+      ],
+      "raw_record_summary": "PrivacyName={notification, location, contact, calendar, reminder} (iOS OS izinleri, reklam rızası DEĞİL). impCMP._on_cmp_inited de non-iOS da erken döner (EU _CMP_LANGUAGE_CODE & ngconsentmanager mevcut). PC EULA/Protokol zinciri: UnisdkHelper._init_protocol (NT_COMPACT_URL bölge bazlı) -> NtUniSdkProtocol.dll (v1.2.6.0) -> impUserProtocal.onProtocolFinish. AppsFlyerReporter._white_channels={GLOBLA_STEAM, A50_TW, A50, STEAM_CHINA}, _appsflyer_id=\"oncehumanpc\".",
+      "math_correction": "KANITLANAN: (1) AppsFlyerReporter._send_request S2S gövdesine limit_ad_tracking=False sabitini yazar; (2) _need_report() yalnızca <doc_dir>/app_channel değerini _white_channels ile karşılaştırır; (3) impCMP._on_cmp_inited ve impPrivacy.get_privacy_status yalnızca iOS da devam eder; (4) PC de ayrı bir EULA/sözleşme zinciri (NtUniSdkProtocol.dll + NT_COMPACT_URL + impUserProtocal + impDoubleList) vardır. KANITLANAMAYAN: (a) limit_ad_tracking=False değerinin tek başına hukuki rıza ihlali oluşturduğu, (b) açılış EULA/Protokol kabulünün hukuki/teknik olarak AppsFlyer öncesinde rıza alıp almadığı, (c) canlı oturumda <doc_dir>/app_channel içeriği ve NtUniSdkAdsEventReporter.dll içindeki yerel kontroller.",
+      "corrected_key_metric": "impPrivacy=iOS OS izinleri (düzeltildi); impCMP iOS-gating; PC EULA=NtUniSdkProtocol; AF _white_channels=4 kanal + limit_ad_tracking=False (hukuki ihlal statik kanıtlanamaz)",
+      "evidence_level": "Python Çağrı Zinciri Kesin; Hukuki Rıza İhlali ve Canlı Kanal/Native Davranış Doğrulanamaz",
+      "impact_on_part3": "F3-02 deki impPrivacy yanlış atfı düzeltildi; bulgu \"rıza ihlali\" iddiasından çıkarılıp \"PC de Python-katmanında CMP/opt-out kontrolsüz sabit limit_ad_tracking=False iletimi + EULA zinciri\" biçiminde tarafsızlaştırıldı."
+    },
+    {
+      "corr_id": "C06",
+      "item_num": 6,
+      "topic": "Mağaza Paket Referans Fiyatlarında Tekil Satın Alınabilirlik Denetimi (19 -> Gerçek 4 SKU / 3 Benzersiz Paket)",
+      "severity_of_error": "Kritik (19 Paketin 15 i Yanlış Sınıflandırıldı / Yanlış Tablo Referansı)",
+      "previous_claim": "ONCE_HUMAN_DEEP_AUDIT_PART3.md (F3-05) & audit_probability_models.md: 19/130 pakette liste fiyatının bileşenlerin tekil toplamından +%12.5 ile +%34.2 daha yüksek olduğu iddia edildi (ör. Ebon Threnody 5,340 vs 3,980; Starry Cuties 2,340 vs 2,080).",
+      "source_tables_funcs": [
+        "game_common/data/store_data.pyc (is_combine=1 ve is_combine=0 standalone kayıtlar)",
+        "game_common/data/store_single_item_price_data.pyc (sahip olunan eşya paket düşüm tablosu)",
+        "client_data/gift_input_data_client.pyc (common_items, rare_items, tokens)"
+      ],
+      "raw_record_summary": "130 tam eşleşen paketin gerçek tekil satın alınabilirlik (store_data is_combine=0, is_not_can_buy=0, coin_type=1004) ayrışımı: CAT1 (tümü tekil satılıyor)=88, CAT2 (kısmi/pakete özel bileşenli)=33, CAT3 (hiçbiri tekil satılmıyor)=9. Eski 19 SKU (10 benzersiz item_no): 8 i CAT2 (ör. Ebon Threnody yalnızca 6/11 tekil satılıyor!), 11 i CAT1.",
+      "math_correction": "CAT1 (11 SKU) gerçek store_data.pyc tekil perakende fiyatlarıyla yeniden hesaplandığında: 7 SKU (Starry Cuties 3*780=2,340 == 2,340; Loamy Soil 960==960; Weapon Rack 960==960) YANLIŞ POZİTİF çıktı! Çünkü Faz 3, perakende fiyat yerine sahip-olunan-eşya düşüm tablosunu (store_single_item_price_data: 693 vs 780) kullandı! GERÇEK CAT1 ŞİŞİRİLMİŞ PAKETLER YALNIZCA 4 SKU (3 BENZERSİZ PAKET): (1) 180100013 Combo Crate: Chained Eclipse: 3,380 vs 3,020 (+%11.92); (2) 180100019 Combo Crate: Stellar Rush: 4,800 vs 4,560 (+%5.26); (3) 170100010 & 999900389 Cute Crew Securement Set: 1,580 vs 1,560 (+%1.28; 999900389 indirimsiz 1,580 > 1,560). EK YENİ BULGU: Sahip olunan eşya düşüm tablosu (store_single_item_price_data), perakende fiyattan %10–%15 daha düşük kredi düşmektedir (780 Crystgin eşya için 693 kredi = -%11.15 kesinti).",
+      "corrected_key_metric": "Gerçek CAT1 şişirilmiş=4 SKU / 3 paket (maks +%11.92); 7 SKU yanlış pozitif; 8 SKU CAT2 (tekil satılamayan bileşenli)",
+      "evidence_level": "Statik Olarak Kesin Kanıtlandı (130 Paket x Tüm Bileşenler Çapraz Kontrol)",
+      "impact_on_part3": "F3-05 kapsamı \"19/130 (+%34.2)\" yerine \"4/88 CAT1 SKU / 3 benzersiz paket (maks +%11.92)\" olarak ciddi biçimde daraltıldı; Ebon Threnody CAT2 ye, Starry Cuties doğru fiyatlıya taşındı."
+    },
+    {
+      "corr_id": "C07",
+      "item_num": 7,
+      "topic": "747 Eşyalık Salvage (Hurda) Oranlarının Malzeme Türü & Çoklu Tarif Çakışması Açısından Düzeltilmesi (%7.69 -> %32.00)",
+      "severity_of_error": "Kritik (Elma-Armut Karşılaştırması ve Çoklu Tarif Üzerine Yazma Hatası)",
+      "previous_claim": "ONCE_HUMAN_DEEP_AUDIT_PART3.md (F3-07) & audit_economy_map.md: 747 eşyada hurda geri dönüş oranının ortalama %12.18, medyan %7.69 olduğu ve 746/747 sinin %50 altında kaldığı raporlandı.",
+      "source_tables_funcs": [
+        "game_common/data/forge_data.pyc (17,951 tarif; 4,771 çoklu-tarifli eşya)",
+        "game_common/data/item_forge_dis_data.pyc (9,647 söküm kaydı)"
+      ],
+      "raw_record_summary": "Hem forge_data hem item_forge_dis_data da bulunan 2,223 eşyanın sınıflandırması: 1,633 (%73.5) tamamen farklı malzemelere dönüşüyor (DISJOINT), 494 (%22.2) kısmen ortak + YENİ söküm malzemeleri üretiyor (MIXED), 35 (%1.6) ortak alt küme + kayıp girdili (SUBSET), YALNIZCA 61 eşya (%2.7) birebir aynı malzeme kümesine sahip (EXACT_SAME_MATERIAL_SET).",
+      "math_correction": "Faz 3 ün iki hatası: (1) forge_data da 4,771 eşyanın birden fazla tarifi (farklı kademe/toplu üretim) olduğundan dict üzerine yazma son/yüksek kademe tarifi sökümle eşleştirdi; (2) 494 MIXED eşyada yalnızca ortak malzeme ID sinin oranı alınıp sökümün ürettiği DİĞER yeni malzemeler yok sayıldı. Yalnızca bilimsel olarak doğrudan kıyaslanabilir 61 EXACT_SAME_MATERIAL_SET eşyada gerçek fiziksel malzeme korunumu: Ortalama = %29.68, Medyan = %32.00 (min %4.00, maks %39.00) [23 tekil üretim: ort %22.88, medyan %25.00; 38 toplu üretim: ort %33.79, medyan %34.22]. Farklı malzeme türlerine dönüşen 1,633 + 494 eşya, ortak ekonomik para/değer birimi (Energy Link / Astral Sand) olmadan birim-adet yüzdesiyle kıyaslanamaz.",
+      "corrected_key_metric": "Aynı malzeme kümesi (n=61): Medyan %32.00, Ort %29.68 (tekil n=23: medyan %25.00); 1,633 ayrık + 494 karma eşya birim yüzdesiyle kıyaslanamaz",
+      "evidence_level": "Statik Olarak Kesin Kanıtlandı (2,223 Eşya Tam Ayrışım)",
+      "impact_on_part3": "F3-07 deki \"%7.69 medyan / %12.18 ortalama\" ifadesi metodolojik olarak geçersiz sayıldı ve birebir aynı malzeme korunumu (%32.00 medyan, n=61) ile ayrıştırıldı."
+    },
+    {
+      "corr_id": "C08",
+      "item_num": 8,
+      "topic": "Market Center & WTB Ücretlerinin Düzeltilmesi (%13/%9 Değil -> Başarılı Satışta %12/%8 + İade Edilen %1 Depozito + Birim Başı 1 EL Taban Tuzağı)",
+      "severity_of_error": "Kritik (İade Edilen Depozitonun Kalıcı Komisyonla Toplanması)",
+      "previous_claim": "ONCE_HUMAN_DEEP_AUDIT_PART3.md (F3-06) & audit_economy_map.md: Market Center ve WTB de satıcının %1 peşin listeleme + %12 satış = toplam %13 Energy Link (ve %1 + %8 = %9 Crystgin) kaybettiği yazıldı.",
+      "source_tables_funcs": [
+        "game_common/helper/MarketplaceHelper.pyc::calc_deposit & calculate_profit",
+        "game_common/helper/MarketplaceWTBHelper.pyc::calculate_profit & calc_token_off_deducted",
+        "game_common/data/marketplace_param_data.pyc & marketplace_wtb_param_data.pyc",
+        "game_common/data/mail_template_data.pyc[100209] & translate_data_en (Online Trading Kuralları 1–10)"
+      ],
+      "raw_record_summary": "Kural 5: %1 depozito başarılı satışta VEYA 48s süre dolumunda İADE EDİLİR; yalnızca satıcı ilanı manuel iptal ederse yanar. Kural 8: Yeniden listelemede (relist) ek depozito kesilmez. Kural 7 (WTB): Alım emrinde depozito yok; erken iptalde %1 ceza (calc_token_off_deducted) kesilir. Kural 9 & calculate_profit: for _ in range(num): v = clamp(int(unit_price * rate), min, max).",
+      "math_correction": "(1) Listeleme Tabanı (Market Center Satış): calc_deposit = clamp(int(item_num * unit_price * 100 / 10000), min, max) -> Energy Link (2004) cinsinden %1 depozito. (2) Başarılı Satış / 48s Süre Dolumu: %1 depozito İADE EDİLİR -> Gerçek satış kesintisi YALNIZCA %12.0 EL (net %88) veya %8.0 Crystgin (net %92) dir (%13/%9 HATALIYDI!). (3) Manuel İptal: Satış ilanında %1 depozito yanar; WTB alım emrinde %1 iptal ücreti kesilir. (4) Yeniden Listeleme: Ek %0 (önceki depozito devreder). (5) YENİ BULGU (Birim Başı min=1 EL Tabanı): calculate_profit döngüsü her adet için min=1 EL uyguladığından 1–8 EL birim fiyatlı yığın satışlarında etkin komisyon %12.5–%100.0 e çıkar (1 EL/adet -> %100 kesinti, 0 net; 5 EL/adet -> %20 kesinti!).",
+      "corrected_key_metric": "Başarılı satış net kesinti=%12 EL / %8 Crystgin (%1 depozito iade); iptal=%1 ceza; relist=%0 ek; 1–8 EL/adet yığınlarda etkin kesinti %12.5–%100",
+      "evidence_level": "Statik Olarak Kesin Kanıtlandı (Baytkod + Resmi Oyun İçi Kurallar + Posta Şablonu)",
+      "impact_on_part3": "F3-06 daki %13/%9 iddiası %12/%8 (+ koşullu %1 iptal depozitosu) olarak düzeltildi; buna karşılık birim başı 1 EL taban kesintisi yeni doğrulanmış bulgu olarak eklendi."
+    },
+    {
+      "corr_id": "C09",
+      "item_num": 9,
+      "topic": "Battle Pass XP Çarpanları (battle_pass_exp_control_data): Type 1/2/3 Tanımları, Senaryo 1001 Düzeltmesi ve Sunucu Sınırı",
+      "severity_of_error": "Orta-Yüksek (Senaryo 1001 Eksik Tanımı ve Sunucu-Taraflı Tablo Kesinliği)",
+      "previous_claim": "ONCE_HUMAN_DEEP_AUDIT_PART3.md (F3-03) & audit_season_progression.md: season_list=[1001] yalnızca \"acemi senaryo\" olarak anıldı; Type 1/2/3 tanımları açıklanmadı ve battle_pass_exp_control_data nın istemcide 0 çağrısı olduğu belirtilmedi.",
+      "source_tables_funcs": [
+        "game_common/data/battle_pass_exp_control_data.pyc (150 satır; 0 istemci çağrısı)",
+        "game_common/data/battle_pass_exp_data.pyc (100 satır; BattlePassHelper.get_bp_exp_factor)",
+        "game_common/data/battle_pass_rule_info_data.pyc (3 kategori)",
+        "game_common/battle_pass/BattlePassHelper.pyc::BattlePassConst & get_bp_pri_battle_exp_limit_map",
+        "game_common/data/season_script_data.pyc (script_mark 1001/1002/1003/1008)"
+      ],
+      "raw_record_summary": "season_script_data: script_mark 1001 = \"Evolution's Call\" (Novice dahil tüm Evolution's Call senaryoları!), 1002 = \"Prismverse's Clash\", 1003 = \"The Way of Winter\", 1008 = \"Isles of Abyss\". battle_pass_rule_info_data[1..3]: 1=Crafting Exp Conversion, 2=Combat Exp Conversion, 3=Other Exp Acquisition. BattlePassConst (özel sunucu limitleri): BP_PRI_BATTLE_EXP_LIMIT_TYPE_BATTLE=1 (\"kill_unit_drop\"), OTHER=2 (cap 3000/3000). battle_pass_exp_data: (1001, lv1..50: 0.1515->0.0335), (1002, lv1..50: 1.0->0.51).",
+      "math_correction": "İki ayrı BP XP ölçekleme tablosu vardır: (1) İstemcide okunan battle_pass_exp_data (get_bp_exp_factor(1001|1002, lv)); (2) İstemcide 0 referansı olan sunucu-taraflı battle_pass_exp_control_data[(lv 1..50, type 1..3)]: Type 1=1.0x (1001: 2.5x), Type 2=Lv21-50 0.5x (1001: 1.15x/2.3x), Type 3=Lv21-30 0.6x, Lv31-40 0.5x, Lv41-50 0.4x (1001: 3.0x/5.0x/6.0x/7.5x). battle_pass_rule_info_data da 1=Crafting, 2=Combat, 3=Other tanımlı olsa da battle_pass_exp_control_data ya 0 istemci referansı olduğundan (1,2,3) indekslerinin sunucuda kesinlikle bu 3 kaynakla mı yoksa başka bir enum ile mi eşlendiği ve günlük/haftalık görev XP sine uygulanıp uygulanmadığı statik istemci analiziyle KANITLANAMAZ.",
+      "corrected_key_metric": "1001=Evolution's Call (yalnızca Novice değil); rule_info 1=Crafting/2=Combat/3=Other; battle_pass_exp_control_data=0 istemci çağrısı (sunucu eşlemesi doğrulanamaz)",
+      "evidence_level": "Tablo Değerleri & Senaryo 1001 Kesin; Type 1/2/3 Sunucu Eşlemesi Doğrulanamaz",
+      "impact_on_part3": "F3-03 ün teknik kanıt düzeyi \"Kesin Kanıtlandı\" yerine \"Tablo Kesin / Sunucu Uygulama Kapsamı Doğrulanamaz\" biçiminde şerh düşülerek güncellendi; 1001 senaryo adı düzeltildi."
+    },
+    {
+      "corr_id": "C10",
+      "item_num": 10,
+      "topic": "11,832 (Faz 3) vs 9,929 (Faz 2) vs 100,972 (Ham Arşiv Toplamı) .pyc Kapsam Farkının Tam Muhasebesi",
+      "severity_of_error": "Orta (Kapsam Şeffaflığı Eksikliği)",
+      "previous_claim": "ONCE_HUMAN_DEEP_AUDIT_PART3.md: \"Tüm 11,832 .pyc modülü tarandı\" ifadesi, bunun ham script.npk arşivindeki toplam 100,972 .pyc dosyasının yalnızca %11.72 si olduğunu ve Faz 2 deki 9,929 modüle hangi 1,903 dosyanın eklendiğini açıklamıyordu.",
+      "source_tables_funcs": [
+        "script.npk (NXFN başlığı: 101,808 toplam kayıt, 100,932 .pyc)",
+        "Documents/script.npk (NXFN başlığı: 2,342 .pyc; 40 yeni)",
+        "once_human_audit_part2/extracted_pyc (9,929 .pyc)",
+        "once_human_audit_part3/extracted_extra (1,903 .pyc)"
+      ],
+      "raw_record_summary": "Arşiv birleşimi = 100,972 benzersiz .pyc. Faz 2 = 9,929 (%9.83). Faz 3 ek = 1,903 (çakışma=0; ui +1,102, patch +471, dcs_extend +209, mbs +67, dcs_core +54) -> Toplam çıkarılan = 11,832 (%11.72).",
+      "math_correction": "9,929 + 1,903 = 11,832 (0 çakışma). Kritik mantık dizinleri %100 çıkarılmıştır: entities (664/664), helper (486/486), patch (481/481). Çıkarılmayan 89,140 .pyc (%88.28) dosyasının dağılımı: game_common (46,108 — büyük çoğunluğu sahne/harita indicator_data ve prefab verisi), client_data (24,948 — görsel/ses/yerelleştirme), ui (5,281), ui_auto (4,770 — otomatik arayüz yerleşimleri), dcs_extend (4,116), editor_platform (719), debug (563), dcs_engine (489), sunshine2 (440), scapy (362), SunshineSDK2 (153). Bu nedenle \"istemcide 0 referans\" ifadeleri yalnızca taranan 11,832 modül kapsamı için kesindir; kalan 89,140 dosya (özellikle ui 5,281 ve dcs_extend 4,116) henüz taranmamıştır.",
+      "corrected_key_metric": "P2=9,929 (%9.83) + P3_ek=1,903 (0 çakışma) = 11,832 (%11.72) / 100,972 arşiv .pyc; çıkarılmayan=89,140",
+      "evidence_level": "Statik Olarak Kesin Kanıtlandı (Ham NXFN Sayımı)",
+      "impact_on_part3": "\"Tüm istemci baytkodunda 0 çağrı\" ifadeleri \"çıkarılan 11,832 modülde (%100 entities/helper/patch, ancak dcs_extend ve ui nin bir kısmı hariç) 0 çağrı\" şeklinde kesin kapsama indirildi."
+    }
+  ],
+  "detailed_calculations": {
+    "C01_drop_rules_venn": {
+      "total_rules": 1102,
+      "capped_794": 794,
+      "phase3_marginals": {
+        "expired": 47,
+        "unlinked": 124,
+        "one_time": 448,
+        "active_linked_recurring": 198,
+        "naive_sum": 817,
+        "overlap_excess": 23
+      },
+      "venn_8_cells": {
+        "exp0_unl0_1x0_active_linked_recurring": 198,
+        "exp0_unl0_1x1_active_linked_onetime": 432,
+        "exp0_unl1_1x0_active_unlinked_recurring": 103,
+        "exp0_unl1_1x1_active_unlinked_onetime": 14,
+        "exp1_unl0_1x0_expired_linked_recurring": 40,
+        "exp1_unl0_1x1_expired_linked_onetime": 0,
+        "exp1_unl1_1x0_expired_unlinked_recurring": 5,
+        "exp1_unl1_1x1_expired_unlinked_onetime": 2
+      },
+      "intersections": {
+        "E_and_U": 7,
+        "E_and_O": 2,
+        "U_and_O": 16,
+        "E_and_U_and_O": 2
+      },
+      "mece_5_buckets": {
+        "1_expired_all": 47,
+        "2_active_unlinked_recurring": 103,
+        "3_active_unlinked_onetime": 14,
+        "4_active_linked_onetime": 432,
+        "5_active_linked_recurring": 198,
+        "total_check": 794
+      }
+    },
+    "C02_skintimebox": {
+      "probabilities": {
+        "perm": 0.02,
+        "days_7": 0.1,
+        "days_3": 0.27,
+        "days_1": 0.61
+      },
+      "threshold_days_for_permanent": 45,
+      "rental_only_ev_days_unconditional": 2.12,
+      "rental_only_ev_days_conditional_on_temp": 2.163265,
+      "total_ev_day_equivalents_if_perm_eq_45d": 3.02,
+      "naive_phase3_estimate_45_div_2_12": 21.2264,
+      "exact_dp_expected_boxes_to_permanent": 17.474936,
+      "exact_pmf_expected_boxes_check": 17.474936,
+      "exact_prob_permanent_via_direct_2pct": 34.9499,
+      "exact_prob_permanent_via_45d_accumulation": 65.0501,
+      "effective_permanent_fraction_per_box": 0.057225,
+      "median_boxes_to_permanent": 19,
+      "p90_boxes_to_permanent": 25,
+      "min_boxes": 1,
+      "max_boxes_worst_case": 45,
+      "expected_boxes_given_no_direct_hit_dp": 21.43641,
+      "expected_overflow_days_at_45_threshold": 0.8922,
+      "monte_carlo_200k_mean_boxes": 17.476,
+      "monte_carlo_200k_direct_pct": 34.883
+    },
+    "C02_skintimebox_price_crystgin": 20,
+    "C02_skintimebox_expected_cost_crystgin": 349.5,
+    "C03_lightforge_pool29": {
+      "base_script_npk_draw1_pct": 3.72,
+      "patch_2464723_draw1_pct": 0.1038,
+      "ratio_A_base_vs_patch_draw1": 35.85,
+      "overall_pity20_effective_rate_pct": 6.9518,
+      "ratio_B1_effective_pity20_vs_patch_draw1": 67.0,
+      "ratio_B2_official_7pct_vs_patch_draw1": 67.47,
+      "expected_draws_to_gem_with_hard_pity_20": 14.3848,
+      "surv_after_draw19_pct": 26.9398,
+      "surv_after_draw20_without_hard_clamp_pct": 13.2146
+    },
+    "C04_deviation_multi_draw": {
+      "pool_1": {
+        "total_entries": 28,
+        "nonzero_entries": 28,
+        "zero_entries": 0,
+        "total_weight": 291,
+        "max_weight": 42,
+        "count_max_weight": 4,
+        "count_weight_1": 15,
+        "single_draw_ratio_max_to_1": 42,
+        "k1_prob_pct": {
+          "single_max_trait": 14.433,
+          "single_w1_trait": 0.3436,
+          "ratio": 42.0
+        },
+        "k2_norep_prob_pct": {
+          "single_max_trait": 28.0699,
+          "single_w1_trait": 0.7251,
+          "ratio": 38.71
+        },
+        "k3_norep_prob_pct": {
+          "single_max_trait": 40.874,
+          "single_w1_trait": 1.144,
+          "ratio": 35.73
+        },
+        "groups_in_pool": {
+          "group=1|type=1|qual=3": 15,
+          "group=1|type=1|qual=2": 9,
+          "group=1|type=1|qual=1": 4
+        }
+      },
+      "pool_2": {
+        "total_entries": 25,
+        "nonzero_entries": 25,
+        "zero_entries": 0,
+        "total_weight": 261,
+        "max_weight": 38,
+        "count_max_weight": 4,
+        "count_weight_1": 17,
+        "single_draw_ratio_max_to_1": 38,
+        "k1_prob_pct": {
+          "single_max_trait": 14.5594,
+          "single_w1_trait": 0.3831,
+          "ratio": 38.0
+        },
+        "k2_norep_prob_pct": {
+          "single_max_trait": 28.5823,
+          "single_w1_trait": 0.816,
+          "ratio": 35.03
+        },
+        "k3_norep_prob_pct": {
+          "single_max_trait": 41.912,
+          "single_w1_trait": 1.263,
+          "ratio": 33.18
+        },
+        "groups_in_pool": {
+          "group=2|type=2|qual=3": 17,
+          "group=2|type=2|qual=2": 4,
+          "group=2|type=2|qual=1": 4
+        }
+      },
+      "pool_3": {
+        "total_entries": 19,
+        "nonzero_entries": 19,
+        "zero_entries": 0,
+        "total_weight": 227,
+        "max_weight": 69,
+        "count_max_weight": 2,
+        "count_weight_1": 5,
+        "single_draw_ratio_max_to_1": 69,
+        "k1_prob_pct": {
+          "single_max_trait": 30.3965,
+          "single_w1_trait": 0.4405,
+          "ratio": 69.0
+        },
+        "k2_norep_prob_pct": {
+          "single_max_trait": 55.9493,
+          "single_w1_trait": 1.0013,
+          "ratio": 55.88
+        },
+        "k3_norep_prob_pct": {
+          "single_max_trait": 74.002,
+          "single_w1_trait": 1.784,
+          "ratio": 41.48
+        },
+        "groups_in_pool": {
+          "group=3|type=3|qual=2": 12,
+          "group=3|type=3|qual=3": 5,
+          "group=3|type=3|qual=1": 2
+        }
+      },
+      "pool_4": {
+        "total_entries": 41,
+        "nonzero_entries": 30,
+        "zero_entries": 11,
+        "total_weight": 360,
+        "max_weight": 34,
+        "count_max_weight": 10,
+        "count_weight_1": 20,
+        "single_draw_ratio_max_to_1": 34,
+        "k1_prob_pct": {
+          "single_max_trait": 9.4444,
+          "single_w1_trait": 0.2778,
+          "ratio": 34.0
+        },
+        "k2_norep_prob_pct": {
+          "single_max_trait": 18.8356,
+          "single_w1_trait": 0.5822,
+          "ratio": 32.35
+        },
+        "k3_norep_prob_pct": {
+          "single_max_trait": 27.96,
+          "single_w1_trait": 0.912,
+          "ratio": 30.66
+        },
+        "groups_in_pool": {
+          "group=4|type=4|qual=3": 20,
+          "group=6|type=4|qual=3": 11,
+          "group=4|type=4|qual=2": 6,
+          "group=4|type=4|qual=1": 4
+        }
+      }
+    },
+    "C04_pool4_zero_weight_in_skin_config": {
+      "matched": 9,
+      "total": 11,
+      "matched_ids": [
+        400071,
+        400092,
+        400098,
+        400099,
+        400100,
+        400101,
+        400103,
+        400106,
+        400112
+      ]
+    },
+    "C05_appsflyer_chain": {
+      "white_channels": [
+        "GLOBLA_STEAM",
+        "A50_TW",
+        "A50",
+        "STEAM_CHINA"
+      ],
+      "appsflyer_id": "oncehumanpc",
+      "impPrivacy_names": [
+        "notification",
+        "location",
+        "contact",
+        "calendar",
+        "reminder"
+      ],
+      "impCMP_platform_gate": "PLATFORM_IOS only in _on_cmp_inited",
+      "pc_protocol_chain": [
+        "patch/patch_utils/unisdk_helper.pyc::UnisdkHelper._init_protocol",
+        "NtUniSdkProtocol.dll (v1.2.6.0)",
+        "impUserProtocal.pyc::onProtocolFinish",
+        "impDoubleList.pyc::show_privacy_protocol"
+      ]
+    },
+    "C06_bundle_purchasability": {
+      "all_130_categories": {
+        "CAT1_ALL_COMPONENTS_STANDALONE_BUYABLE": 88,
+        "CAT2_PARTIAL_COMPONENTS_STANDALONE_BUYABLE": 33,
+        "CAT3_NO_COMPONENTS_STANDALONE_BUYABLE_BUNDLE_EXCLUSIVE": 9
+      },
+      "old_19_by_cat": {
+        "CAT2_PARTIAL_COMPONENTS_STANDALONE_BUYABLE": 8,
+        "CAT1_ALL_COMPONENTS_STANDALONE_BUYABLE": 11
+      },
+      "old_19_unique_items": 10,
+      "real_cat1_inflated_skus": 4,
+      "real_cat1_inflated_unique_packs": 3,
+      "false_positive_cat1_skus": 7,
+      "cat2_non_buyable_component_skus": 8,
+      "real_cat1_inflated_list": [
+        {
+          "goods_id": 180100013,
+          "item_no": 37570320,
+          "name": "Combo Crate: Chained Eclipse",
+          "orig": 3380,
+          "eff": 2400,
+          "real_sa_sum": 3020,
+          "single_tbl_sum": 2620,
+          "excess_pct": 11.92
+        },
+        {
+          "goods_id": 180100019,
+          "item_no": 37570363,
+          "name": "Combo Crate: Stellar Rush",
+          "orig": 4800,
+          "eff": 3560,
+          "real_sa_sum": 4560,
+          "single_tbl_sum": 4560,
+          "excess_pct": 5.26
+        },
+        {
+          "goods_id": 170100010,
+          "item_no": 37570143,
+          "name": "Cute Crew Securement Set",
+          "orig": 1580,
+          "eff": 1180,
+          "real_sa_sum": 1560,
+          "single_tbl_sum": 1560,
+          "excess_pct": 1.28
+        },
+        {
+          "goods_id": 999900389,
+          "item_no": 37570143,
+          "name": "Cute Crew Securement Set",
+          "orig": 1580,
+          "eff": 1580,
+          "real_sa_sum": 1560,
+          "single_tbl_sum": 1560,
+          "excess_pct": 1.28
+        }
+      ]
+    },
+    "C07_salvage": {
+      "total_both": 2223,
+      "multi_recipe_items_in_forge": 4771,
+      "classification": {
+        "DISJOINT_MATERIALS_TRANSFORMED": 1633,
+        "MIXED_SHARED_PLUS_NEW_OUTPUTS": 494,
+        "EXACT_SAME_MATERIAL_SET": 61,
+        "SUBSET_SOME_INPUTS_100PCT_LOST": 35
+      },
+      "exact_same_mat": {
+        "n": 61,
+        "mean_pct": 29.68,
+        "median_pct": 32.0,
+        "min_pct": 4.0,
+        "max_pct": 39.0
+      },
+      "exact_single_unit": {
+        "n": 23,
+        "mean_pct": 22.88,
+        "median_pct": 25.0,
+        "min_pct": 4.0,
+        "max_pct": 33.33
+      },
+      "exact_batch": {
+        "n": 38,
+        "mean_pct": 33.79,
+        "median_pct": 34.22,
+        "min_pct": 25.0,
+        "max_pct": 39.0
+      }
+    },
+    "C08_market_wtb_fees": {
+      "sale_listing_deposit_pct": 1.0,
+      "sale_deposit_currency": 2004,
+      "sale_deposit_refunded_on_sale_or_expiry": true,
+      "sale_deposit_forfeited_on_manual_cancel": true,
+      "sale_relist_extra_fee_pct": 0.0,
+      "wtb_upfront_deposit_pct": 0.0,
+      "wtb_early_cancel_fee_pct": 1.0,
+      "post_sale_fee_el_pct": 12.0,
+      "post_sale_fee_crystgin_pct": 8.0,
+      "per_unit_min_fee_el": 1,
+      "per_unit_min_fee_crystgin": 0,
+      "low_price_effective_fee_examples": {
+        "unit_1_EL": {
+          "fee_per_unit": 1,
+          "eff_pct": 100.0,
+          "net_per_unit": 0
+        },
+        "unit_2_EL": {
+          "fee_per_unit": 1,
+          "eff_pct": 50.0,
+          "net_per_unit": 1
+        },
+        "unit_5_EL": {
+          "fee_per_unit": 1,
+          "eff_pct": 20.0,
+          "net_per_unit": 4
+        },
+        "unit_8_EL": {
+          "fee_per_unit": 1,
+          "eff_pct": 12.5,
+          "net_per_unit": 7
+        },
+        "unit_9_EL": {
+          "fee_per_unit": 1,
+          "eff_pct": 11.11,
+          "net_per_unit": 8
+        },
+        "unit_100_EL": {
+          "fee_per_unit": 12,
+          "eff_pct": 12.0,
+          "net_per_unit": 88
+        }
+      }
+    },
+    "C09_bp_xp": {
+      "season_marks": {
+        "1001": "Evolution's Call (including Novice)",
+        "1002": "Prismverse's Clash",
+        "1003": "The Way of Winter",
+        "1008": "Isles of Abyss"
+      },
+      "rule_info_categories": {
+        "1": "Crafting Exp Conversion",
+        "2": "Combat Exp Conversion",
+        "3": "Other Exp Acquisition"
+      },
+      "pri_limited_types": {
+        "1": "BP_PRI_BATTLE_EXP_LIMIT_TYPE_BATTLE (kill_unit_drop)",
+        "2": "BP_PRI_BATTLE_EXP_LIMIT_TYPE_OTHER",
+        "caps": [
+          3000,
+          3000
+        ]
+      },
+      "battle_pass_exp_data_ranges": {
+        "1001": [
+          0.151515,
+          0.033539
+        ],
+        "1002": [
+          1.0,
+          0.51
+        ]
+      },
+      "battle_pass_exp_control_client_refs": 0
+    },
+    "C10_pyc_scope": {
+      "phase2_pyc": 9929,
+      "phase3_extra_pyc": 1903,
+      "overlap": 0,
+      "phase3_union_pyc": 11832,
+      "raw_base_npk_pyc": 100932,
+      "raw_base_npk_total_entries": 101808,
+      "raw_patch_npk_pyc": 2342,
+      "raw_archive_union_pyc": 100972,
+      "unextracted_pyc": 89140,
+      "phase2_coverage_pct": 9.83,
+      "phase3_coverage_pct": 11.72,
+      "added_by_top_dir": {
+        "ui": 1102,
+        "patch": 471,
+        "dcs_extend": 209,
+        "mbs": 67,
+        "dcs_core": 54
+      },
+      "top_dirs_comparison": {
+        "game_common": {
+          "in_base_npk": 52150,
+          "in_p2": 6042,
+          "in_p3_extra": 0,
+          "total_extracted": 6042,
+          "unextracted_est": 46108
+        },
+        "client_data": {
+          "in_base_npk": 26197,
+          "in_p2": 1249,
+          "in_p3_extra": 0,
+          "total_extracted": 1249,
+          "unextracted_est": 24948
+        },
+        "ui": {
+          "in_base_npk": 7238,
+          "in_p2": 855,
+          "in_p3_extra": 1102,
+          "total_extracted": 1957,
+          "unextracted_est": 5281
+        },
+        "ui_auto": {
+          "in_base_npk": 4770,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 4770
+        },
+        "dcs_extend": {
+          "in_base_npk": 4445,
+          "in_p2": 120,
+          "in_p3_extra": 209,
+          "total_extracted": 329,
+          "unextracted_est": 4116
+        },
+        "editor_platform": {
+          "in_base_npk": 719,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 719
+        },
+        "entities": {
+          "in_base_npk": 664,
+          "in_p2": 664,
+          "in_p3_extra": 0,
+          "total_extracted": 664,
+          "unextracted_est": 0
+        },
+        "debug": {
+          "in_base_npk": 563,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 563
+        },
+        "dcs_engine": {
+          "in_base_npk": 489,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 489
+        },
+        "helper": {
+          "in_base_npk": 486,
+          "in_p2": 486,
+          "in_p3_extra": 0,
+          "total_extracted": 486,
+          "unextracted_est": 0
+        },
+        "patch": {
+          "in_base_npk": 481,
+          "in_p2": 10,
+          "in_p3_extra": 471,
+          "total_extracted": 481,
+          "unextracted_est": 0
+        },
+        "sunshine2": {
+          "in_base_npk": 440,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 440
+        },
+        "scapy": {
+          "in_base_npk": 362,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 362
+        },
+        "<root>": {
+          "in_base_npk": 179,
+          "in_p2": 178,
+          "in_p3_extra": 0,
+          "total_extracted": 178,
+          "unextracted_est": 1
+        },
+        "SunshineSDK2": {
+          "in_base_npk": 153,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 153
+        },
+        "unisdk_helper": {
+          "in_base_npk": 144,
+          "in_p2": 144,
+          "in_p3_extra": 0,
+          "total_extracted": 144,
+          "unextracted_est": 0
+        },
+        "encodings": {
+          "in_base_npk": 122,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 122
+        },
+        "google": {
+          "in_base_npk": 102,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 102
+        },
+        "distutils": {
+          "in_base_npk": 91,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 91
+        },
+        "creative": {
+          "in_base_npk": 78,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 78
+        },
+        "mbs": {
+          "in_base_npk": 67,
+          "in_p2": 0,
+          "in_p3_extra": 67,
+          "total_extracted": 67,
+          "unextracted_est": 0
+        },
+        "Crypto": {
+          "in_base_npk": 65,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 65
+        },
+        "ctypes": {
+          "in_base_npk": 62,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 62
+        },
+        "ai": {
+          "in_base_npk": 61,
+          "in_p2": 61,
+          "in_p3_extra": 0,
+          "total_extracted": 61,
+          "unextracted_est": 0
+        },
+        "dcs_core": {
+          "in_base_npk": 54,
+          "in_p2": 0,
+          "in_p3_extra": 54,
+          "total_extracted": 54,
+          "unextracted_est": 0
+        },
+        "coverage_test": {
+          "in_base_npk": 50,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 50
+        },
+        "unittest": {
+          "in_base_npk": 43,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 43
+        },
+        "test_script": {
+          "in_base_npk": 43,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 43
+        },
+        "clientsdk": {
+          "in_base_npk": 42,
+          "in_p2": 42,
+          "in_p3_extra": 0,
+          "total_extracted": 42,
+          "unextracted_est": 0
+        },
+        "simplejson": {
+          "in_base_npk": 41,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 41
+        },
+        "rpyc": {
+          "in_base_npk": 41,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 41
+        },
+        "client_text": {
+          "in_base_npk": 38,
+          "in_p2": 38,
+          "in_p3_extra": 0,
+          "total_extracted": 38,
+          "unextracted_est": 0
+        },
+        "pypinyin": {
+          "in_base_npk": 35,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 35
+        },
+        "asyncio": {
+          "in_base_npk": 33,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 33
+        },
+        "email": {
+          "in_base_npk": 29,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 29
+        },
+        "importlib": {
+          "in_base_npk": 24,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 24
+        },
+        "multiprocessing": {
+          "in_base_npk": 23,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 23
+        },
+        "codernitydb3": {
+          "in_base_npk": 23,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 23
+        },
+        "EnhancedSVN": {
+          "in_base_npk": 22,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 22
+        },
+        "xml": {
+          "in_base_npk": 22,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 22
+        },
+        "client_ms": {
+          "in_base_npk": 22,
+          "in_p2": 22,
+          "in_p3_extra": 0,
+          "total_extracted": 22,
+          "unextracted_est": 0
+        },
+        "pympler": {
+          "in_base_npk": 19,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 19
+        },
+        "dateutil": {
+          "in_base_npk": 18,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 18
+        },
+        "tests": {
+          "in_base_npk": 18,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 18
+        },
+        "translate": {
+          "in_base_npk": 13,
+          "in_p2": 13,
+          "in_p3_extra": 0,
+          "total_extracted": 13,
+          "unextracted_est": 0
+        },
+        "db": {
+          "in_base_npk": 12,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 12
+        },
+        "pre_init_ui": {
+          "in_base_npk": 12,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 12
+        },
+        "monkeytype": {
+          "in_base_npk": 10,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 10
+        },
+        "neox_editor": {
+          "in_base_npk": 10,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 10
+        },
+        "safaia": {
+          "in_base_npk": 9,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 9
+        },
+        "game_world": {
+          "in_base_npk": 8,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 8
+        },
+        "neox_jarvis": {
+          "in_base_npk": 7,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 7
+        },
+        "urllib": {
+          "in_base_npk": 6,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 6
+        },
+        "ui_auto_curve": {
+          "in_base_npk": 6,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 6
+        },
+        "pytz": {
+          "in_base_npk": 6,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 6
+        },
+        "msgpack": {
+          "in_base_npk": 6,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 6
+        },
+        "res_preview": {
+          "in_base_npk": 5,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 5
+        },
+        "re": {
+          "in_base_npk": 5,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 5
+        },
+        "json": {
+          "in_base_npk": 5,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 5
+        },
+        "concurrent": {
+          "in_base_npk": 5,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 5
+        },
+        "net": {
+          "in_base_npk": 5,
+          "in_p2": 5,
+          "in_p3_extra": 0,
+          "total_extracted": 5,
+          "unextracted_est": 0
+        },
+        "http": {
+          "in_base_npk": 5,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 5
+        },
+        "__phello__": {
+          "in_base_npk": 4,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 4
+        },
+        "sortedcontainers": {
+          "in_base_npk": 4,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 4
+        },
+        "res_reload": {
+          "in_base_npk": 4,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 4
+        },
+        "xmlrpc": {
+          "in_base_npk": 3,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 3
+        },
+        "html": {
+          "in_base_npk": 3,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 3
+        },
+        "logging": {
+          "in_base_npk": 3,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 3
+        },
+        "EditorModifyMtl": {
+          "in_base_npk": 2,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 2
+        },
+        "res_check": {
+          "in_base_npk": 2,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 2
+        },
+        "neox_indicator": {
+          "in_base_npk": 2,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 2
+        },
+        "collections": {
+          "in_base_npk": 2,
+          "in_p2": 0,
+          "in_p3_extra": 0,
+          "total_extracted": 0,
+          "unextracted_est": 2
+        }
+      }
+    }
+  },
+  "next_phase_roadmap": [
+    {
+      "priority": 1,
+      "code": "P4-01",
+      "area": "Kalan Mantık Modüllerinin Tam Taraması (`dcs_extend` 4,116 + `ui` 5,281 + `game_common` kod modülleri)",
+      "why_now": "C10 muhasebesi, çıkarılmayan 89,140 .pyc içinde 4,116 dcs_extend ve 5,281 ui mantık modülü bulunduğunu gösterdi. Test 1 (bot/eşleştirme), Vektör I (Deviation çoklu trait) ve Vektör J (BP XP) için \"0 istemci referansı\" iddialarının %100 kod kapsama çıkarılması gerekir.",
+      "expected_artifacts": "Tüm veri-dışı kod modüllerinin 100% çıkarımı (harita indicator_data hariç) ve eksiksiz çağrı grafiği.",
+      "effort": "Düşük-Orta (Çevrimdışı Statik)",
+      "evidence_gain": "Çok Yüksek"
+    },
+    {
+      "priority": 2,
+      "code": "P4-02",
+      "area": "Sahip Olunan Eşya Paket Düşüm Kesintisi (Owned-Item Credit Haircut) & Tüm Mağaza SKU Denetimi",
+      "why_now": "C06 düzeltmesinde keşfedilen YENİ bulgu: store_single_item_price_data[\"price\"] değerleri gerçek store_data.pyc tekil perakende fiyatlarının %10–%15 altındadır (ör. 780 Crystgin eşya için 693 kredi = -%11.15). Tüm 478 satırın store_data.pyc ile birebir karşılaştırılması tüketiciye doğrudan mali etkiyi netleştirecektir.",
+      "expected_artifacts": "478 eşyalık perakende fiyat vs paket düşüm kredisi fark matrisi ve gerçek kayıp hesabı.",
+      "effort": "Düşük (Çevrimdışı Statik)",
+      "evidence_gain": "Çok Yüksek"
+    },
+    {
+      "priority": 3,
+      "code": "P4-03",
+      "area": "Market Center & WTB Birim Başı min=1 EL Taban Komisyonunun Ekonomik Etki Analizi",
+      "why_now": "C08 düzeltmesinde kanıtlanan per-unit min=1 EL (for _ in range(num)) döngüsü, 1–8 EL fiyatlı yığın eşyalarda (cephane, hammadde, iksir) %12.5–%100 arası gizli etkin kesinti doğurur. 2,241 vending/market eşyası ile çapraz analiz yapılmalıdır.",
+      "expected_artifacts": "Eşya kategorilerine göre etkin komisyon eğrisi ve 100% kesinti (0 net gelir) eşiği haritası.",
+      "effort": "Düşük (Çevrimdışı Statik)",
+      "evidence_gain": "Yüksek"
+    },
+    {
+      "priority": 4,
+      "code": "P4-04",
+      "area": "Ortak Para Birimli (Energy Link / Astral Sand) Tam Salvage & Ekonomi Değerleme Modeli",
+      "why_now": "C07 düzeltmesi, 2,223 eşyanın %95.7 sinin (1,633 ayrık + 494 karma) birim-adet yüzdesiyle kıyaslanamayacağını gösterdi. Tüm malzemeleri NPC satış fiyatı / Astral Sand (worth_for_neverland & break_never_land_num) ortak değerleme birimine çevirerek gerçek ekonomik kayıp hesaplanmalıdır.",
+      "expected_artifacts": "Astral Sand & NPC-fiyat bazlı 2,223 eşyalık ekonomik değer korunum modeli.",
+      "effort": "Orta (Çevrimdışı Statik)",
+      "evidence_gain": "Yüksek"
+    },
+    {
+      "priority": 5,
+      "code": "P4-05",
+      "area": "Resmi Yama Notları ve Bölgesel Şans Açıklamalarının Dış Arşivle Karşılaştırılması (Pool 29 & 330003)",
+      "why_now": "C03 düzeltmesinde Base script.npk (weight_rule=0) halinin canlıda aktif olup olmadığının yerel dosyalardan kanıtlanamadığı belirlendi. Resmi Once Human web duyuruları / SteamDB build geçmişi ile versionPackage 2464723 eşleştirilmelidir.",
+      "expected_artifacts": "Yama zaman çizelgesi, resmi beyan vs kod tablosu tarihsel karşılaştırması.",
+      "effort": "Orta (Açık Kaynak / Web Arşiv)",
+      "evidence_gain": "Çok Yüksek"
+    },
+    {
+      "priority": 6,
+      "code": "P4-06",
+      "area": "Yetkili İzole Laboratuvar Ortamında Dinamik Ağ & Rıza Akışı Doğrulaması (AppsFlyer, DRPF, CMP, Hotfix)",
+      "why_now": "C05 (PC AppsFlyer & EULA sırası), Test 4 (NtUniSdkBase.dll native HTTP gövdesi) ve Vektör M (canlı HotfixHelper yükleri) statik analiz sınırındadır. Yalnızca kullanıcının kendi makinesinde anti-cheat e dokunmadan, pasif dış ağ/TLS/kurulum-günlüğü gözlemi (veya Wireshark/router düzeyinde DNS+SNI analizi) ile hangi uç noktaların EULA öncesi/sonrası tetiklendiği doğrulanabilir.",
+      "expected_artifacts": "EULA öncesi vs sonrası DNS/SNI bağlantı zaman çizelgesi ve <doc_dir>/app_channel gözlemi.",
+      "effort": "Yüksek (Pasif Ağ Gözlemi — Sürece/Belleğe Dokunmadan)",
+      "evidence_gain": "Çok Yüksek"
+    },
+    {
+      "priority": 7,
+      "code": "P4-07",
+      "area": "Native DLL & Eski Kütüphane (Chromium 109 / OpenSSL 1.0.0d / NtUniSdkFaceDetect) Statik PE İçe/Dışa Aktarım (Import/Export) Analizi",
+      "why_now": "Diskte bulunan DLL lerin (özellikle NtUniSdkFaceDetect.dll, NtUniSdkAdsEventReporter.dll, cc_bin/libeay32.dll) ONCE_HUMAN.exe tarafından statik olarak mı yoksa koşullu LoadLibrary ile mi yüklendiği PE import tablosu ve string taramasıyla (çalışan sürece dokunmadan) doğrulanabilir.",
+      "expected_artifacts": "PE Import/Export bağımlılık grafiği ve kullanılmayan/koşullu DLL ayrımı.",
+      "effort": "Orta (Çevrimdışı Statik PE Analizi)",
+      "evidence_gain": "Orta-Yüksek"
+    }
+  ]
+}
