@@ -13,7 +13,7 @@
 | Goal | Open |
 | :--- | :--- |
 | Full 4-phase synthesis (20 findings + `C01–C10`) | [English](docs/en/MASTER_SUMMARY.md) · [Türkçe](docs/tr/MASTER_SUMMARY.md) · [简体中文](docs/zh-CN/MASTER_SUMMARY.md) |
-| Reproduce all 17 vectors on your own Steam copy | [verify/README.md](verify/README.md) · [verify/verify_all.py](verify/verify_all.py) |
+| Reproduce **17 core vectors + 1 extended check** (18 total) | [verify/README.md](verify/README.md) · [verify/verify_all.py](verify/verify_all.py) |
 | Independent cross-verification on the 2026-12-18 live build | [VERIFICATION_ADDENDUM_2026-12-18.md](VERIFICATION_ADDENDUM_2026-12-18.md) |
 | Rules, evidence tiers and what is *not* claimed | [METHODOLOGY.md](METHODOLOGY.md) · [Unverified Claims](docs/en/phase3/unverified_claims.md) |
 | All reports, data and tools | [Archive Directory Map](#archive-directory-map) |
@@ -43,7 +43,7 @@ python verify/verify_all.py --game-dir "C:\Program Files (x86)\Steam\steamapps\c
 
 - **100% read-only & offline:** Never attaches to a running process, never reads memory, never touches anti-cheat, never modifies game files, and deletes its temporary extraction folder on exit.
 - Each vector checks structural presence and **exact numerical values** (weights, counts, probabilities, constants) — see [verify/README.md](verify/README.md) for the per-vector scope table. The verifier does not re-compute every derived statistic published in the reports (e.g., the 635/720 discount ratio, 45 bundle trap list, 69:1 exact ratio for all 4 pools).
-- Latest cold run output: [data/json/cold_verification_results.json](data/json/cold_verification_results.json) (**17/17 PASS**).
+- Latest cold run output: [data/json/cold_verification_results.json](data/json/cold_verification_results.json) (**18 checks PASS**).
 - **Independent cross-verification addendum (2026-12-18):** [VERIFICATION_ADDENDUM_2026-12-18.md](VERIFICATION_ADDENDUM_2026-12-18.md) — all 17 vectors re-verified on the live build by a second, separate offline pipeline (`npk_tool.js` + `oh_lib.py`); machine-readable record in [data/json/cross_verification_2026-12-18.json](data/json/cross_verification_2026-12-18.json).
 
 ---

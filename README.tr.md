@@ -1,10 +1,10 @@
-# Once Human — Bağımsız Statik Denetim Arşivi (Türkçe)
+﻿# Once Human — Bağımsız Statik Denetim Arşivi (Türkçe)
 
 **Diller / Languages:** [English](README.md) | [简体中文](README.zh-CN.md) | **Türkçe**
 
 [![Kapsam](https://img.shields.io/badge/Kapsam-Faz%201%E2%80%934%20%2B%2010%20D%C3%BCzeltme-blue)](docs/tr/MASTER_SUMMARY.md)
 [![Yöntem](https://img.shields.io/badge/Y%C3%B6ntem-%25100%20%C3%87evrimd%C4%B1%C5%9F%C4%B1%20Statik%20Analiz-brightgreen)](METHODOLOGY.md)
-[![So%C4%9Fuk Do%C4%9Frulama](https://img.shields.io/badge/So%C4%9Fuk%20Do%C4%9Frulay%C4%B1c%C4%B1-17%2F17%20PASS-success)](verify/README.md)
+[![So%C4%9Fuk Do%C4%9Frulama](https://img.shields.io/badge/So%C4%9Fuk%20Do%C4%9Frulay%C4%B1c%C4%B1-18%20Kontrol%20PASS-success)](verify/README.md)
 [![Oyun Dosyas%C4%B1 Yok](https://img.shields.io/badge/DMCA%20Hijyeni-S%C4%B1f%C4%B1r%20Tescilli%20%C4%B0kili-informational)](LICENSE)
 
 
@@ -13,7 +13,7 @@
 | Ne yapmak istiyorsunuz? | Açın |
 | :--- | :--- |
 | Dört fazın özeti (20 bulgu + `C01–C10`) | [Türkçe Ana Özet](docs/tr/MASTER_SUMMARY.md) · [English](docs/en/MASTER_SUMMARY.md) · [简体中文](docs/zh-CN/MASTER_SUMMARY.md) |
-| 17 vektörü kendi Steam kopyanızda doğrulama | [verify/README.md](verify/README.md) · [verify/verify_all.py](verify/verify_all.py) |
+| 17 temel vektör + 1 genişletilmiş kontrol kendi Steam kopyanızda doğrulama | [verify/README.md](verify/README.md) · [verify/verify_all.py](verify/verify_all.py) |
 | 2026-12-18 canlı sürüm bağımsız çapraz doğrulama | [VERIFICATION_ADDENDUM_2026-12-18.md](VERIFICATION_ADDENDUM_2026-12-18.md) |
 | Yöntem, kanıt seviyeleri ve iddia edilmeyenler | [METHODOLOGY.md](METHODOLOGY.md) · [Doğrulanamayan İddialar](docs/tr/phase3/unverified_claims.md) |
 | Tüm raporlar, veriler ve araçlar | [Depo Haritası](#depo-haritası) |
@@ -123,3 +123,4 @@ Tam kanıtlar ve türetmeler: [docs/tr/phase3_corrections/corrections_report.md]
 - **Yanıt hakkı:** Starry Studio / NetEase, bulgulara ilişkin düzeltme veya yanıt gönderebilir; geçerli düzeltmeler `C01–C10` günlüğüne aynı şekilde eklenecektir.
 - **Oyuncu hesabı veya cihaz verisi yoktur:** Bu arşivde araştırmacının oyun içi hesap adı, karakter adı, Steam ID'si, donanım kimliği, ekran görüntüsü veya oynanış kaydı bulunmaz. Arşiv bağımsız bir takma adla yayınlanır; yalnızca herkese dağıtılan istemci tabloları ve bunlardan türetilen istatistikler yer alır.
 - Ayrıntılı lisans ve kullanım koşulları: [LICENSE](LICENSE).
+

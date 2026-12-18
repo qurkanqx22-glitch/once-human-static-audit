@@ -1,10 +1,10 @@
-# 《七日世界》（Once Human）底层机制独立静态审计完整档案
+﻿# 《七日世界》（Once Human）底层机制独立静态审计完整档案
 
 **语言 / Languages:** [English](README.md) | **简体中文** | [Türkçe](README.tr.md) | [原始源记录 (TR)](docs/tr/phase4/04_phase4_stage1_report.md)
 
 [![审计范围](https://img.shields.io/badge/Scope-Phases%201%E2%80%934%20%2B%2010%20Errata-blue)](docs/zh-CN/MASTER_SUMMARY.md)
 [![分析方式](https://img.shields.io/badge/Method-100%25%20%E7%A6%BB%E7%BA%BF%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90-brightgreen)](METHODOLOGY.zh-CN.md)
-[![冷验证结果](https://img.shields.io/badge/Cold%20Verifier-17%2F17%20PASS-success)](verify/README.md)
+[![冷验证结果](https://img.shields.io/badge/Cold%20Verifier-18%E9%A1%B9%E6%A3%80%E6%9F%A5%20PASS-success)](verify/README.md)
 [![版权合规](https://img.shields.io/badge/DMCA%20Hygiene-%E9%9B%B6%E6%B8%B8%E6%88%8F%E5%8E%9F%E5%A7%8B%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6-informational)](LICENSE)
 
 
@@ -99,3 +99,4 @@ python verify/verify_all.py --game-dir "C:\Program Files (x86)\Steam\steamapps\c
 2. **零个人隐私信息与密钥脱敏：** 所有本地路径、用户名、SteamID、IP 地址及内嵌第三方 API/签名令牌（`[REDACTED_*]`）均已彻底脱敏，并由 [verify/check_archive_hygiene.py](verify/check_archive_hygiene.py) 自动校验通过。
 3. **善意消费者透明与缺陷研究：** 本项目旨在围绕本地分发的客户端数据表进行消费者透明度审查、公平性评估及软件缺陷核查，不包含也不支持任何外挂、漏洞利用、内存篡改或反作弊绕过手段。
 4. **不含玩家账号或设备数据：** 本档案不包含研究者的游戏内账号名、角色名、SteamID、硬件标识、截图或游玩日志；仅以独立匿名身份发布公开分发的客户端数据表及其统计结果。
+
