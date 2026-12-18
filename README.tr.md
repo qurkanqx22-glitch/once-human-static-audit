@@ -4,7 +4,7 @@
 
 [![Kapsam](https://img.shields.io/badge/Kapsam-Faz%201%E2%80%934%20%2B%2010%20D%C3%BCzeltme-blue)](docs/tr/MASTER_SUMMARY.md)
 [![Yöntem](https://img.shields.io/badge/Y%C3%B6ntem-%25100%20%C3%87evrimd%C4%B1%C5%9F%C4%B1%20Statik%20Analiz-brightgreen)](METHODOLOGY.md)
-[![So%C4%9Fuk Do%C4%9Frulama](https://img.shields.io/badge/So%C4%9Fuk%20Do%C4%9Frulay%C4%B1c%C4%B1-18%20Kontrol%20PASS-success)](verify/README.md)
+[![So%C4%9Fuk Do%C4%9Frulama](https://img.shields.io/badge/So%C4%9Fuk%20Do%C4%9Frulay%C4%B1c%C4%B1-22%20Kontrol%20PASS-success)](verify/README.md)
 [![Oyun Dosyas%C4%B1 Yok](https://img.shields.io/badge/DMCA%20Hijyeni-S%C4%B1f%C4%B1r%20Tescilli%20%C4%B0kili-informational)](LICENSE)
 
 
@@ -123,5 +123,6 @@ Tam kanıtlar ve türetmeler: [docs/tr/phase3_corrections/corrections_report.md]
 - **Yanıt hakkı:** Starry Studio / NetEase, bulgulara ilişkin düzeltme veya yanıt gönderebilir; geçerli düzeltmeler `C01–C10` günlüğüne aynı şekilde eklenecektir.
 - **Oyuncu hesabı veya cihaz verisi yoktur:** Bu arşivde araştırmacının oyun içi hesap adı, karakter adı, Steam ID'si, donanım kimliği, ekran görüntüsü veya oynanış kaydı bulunmaz. Arşiv bağımsız bir takma adla yayınlanır; yalnızca herkese dağıtılan istemci tabloları ve bunlardan türetilen istatistikler yer alır.
 - Ayrıntılı lisans ve kullanım koşulları: [LICENSE](LICENSE).
+
 
 
