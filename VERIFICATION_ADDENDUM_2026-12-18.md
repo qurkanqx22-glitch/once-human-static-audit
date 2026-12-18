@@ -2,6 +2,9 @@
 
 **Status:** Addendum to the published audit archive. It does **not** modify any earlier report, finding, JSON dataset, or stored verification result. The archive-stored `data/json/cold_verification_results.json` remains unchanged as the record for the Phase 4 snapshot `114083c7…`.
 
+> [!NOTE]
+> **Scope of this cross-verification:** Both Pipeline A (shipped `verify/verify_all.py`) and Pipeline B (independent checks) verify the **17 core structural/numerical vectors** defined in the verification scripts. They do **not** re-compute every derived statistic published in the reports (e.g., the 635/720 discount ratio, full 45-bundle trap enumeration, 69:1 ratio across all 4 pools, exact 35.85× suppression factor). Those extended reproductions require the full report logic and are documented in the phase reports and CSV/JSON datasets.
+
 ---
 
 ## 1. Purpose and Scope

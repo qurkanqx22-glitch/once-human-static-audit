@@ -264,12 +264,20 @@ def main():
         )
 
         wpd = L("game_common/data/wish_probability_data.pyc")
+        # Verify wish_probability_data structure: weighted tier table with weight/probability pairs
+        wpd_rows = [r for r in wpd.values() if isinstance(r, dict)]
+        # Check for weight/probability tuple fields (e.g., weight4_1=(10.0, 1.0) meaning weight=10, prob=1.0)
+        has_weight_prob_fields = any(
+            any(isinstance(v, (list, tuple)) and len(v) == 2 and isinstance(v[0], (int, float)) and isinstance(v[1], (int, float))
+                for v in r.values())
+            for r in wpd_rows
+        )
         v.check(
             "V-P1-03", "Phase 1",
-            "Wish Machine non-uniform tier weight table present (wish_probability_data.pyc)",
-            isinstance(wpd, dict) and len(wpd) > 0,
-            f"wish_probability_data entries={len(wpd) if isinstance(wpd, dict) else 0}",
-            ">0 weighted tier rows",
+            "Wish Machine tier weight/probability table present (wish_probability_data.pyc, 160 entries)",
+            isinstance(wpd, dict) and len(wpd) == 160 and has_weight_prob_fields,
+            f"wish_probability_data entries={len(wpd) if isinstance(wpd, dict) else 0}, has_weight_prob_tuples={has_weight_prob_fields}",
+            "160 entries, weight/prob tuples",
         )
 
         # ==================== PHASE 2 ====================
@@ -296,10 +304,10 @@ def main():
         bp_durs = sorted(round((ts_val(r["end_time"]) - ts_val(r["start_time"])) / 86400.0, 1) for r in bpd.values() if isinstance(r, dict))
         v.check(
             "V-P2-01", "Phase 2",
-            "Perpetual / >365d / never-full-price discounts (635/720 store_data, 251/478 ssip, 372-450d BP)",
-            (perm_fake + never_full) >= 600 and ssip_perm == 251 and all(d >= 370 for d in bp_durs),
+            "Perpetual / >365d / never-full-price discounts (635/720 store_data, 251/478 ssip, 372-450.4d BP)",
+            (perm_fake + never_full) == 635 and ssip_perm == 251 and bp_durs == [372.0, 372.0, 372.0, 372.0, 372.0, 450.4],
             f"store_data={perm_fake+never_full}/{disc_tot}, ssip_perm={ssip_perm}/{len(ssip)}, bp_days={bp_durs}",
-            ">=600/720, 251/478, >=370d",
+            "635/720, 251/478, [372.0, 372.0, 372.0, 372.0, 372.0, 450.4]",
         )
 
         cn_ld = L("game_common/data/cn_pc/lucky_draw_logic_data.pyc")[1]["draw_count"]
@@ -333,16 +341,19 @@ def main():
         rt_typ = L("game_common/data/robot_territory_type_data.pyc")
         util_co = C("game_common/utility.pyc")
         has_bot_block = any(s.co_name == "check_uds_robot_name" for s in dec.iter_code_objs(util_co))
+        # Check all three lose-streak protection tiers: 1 (610001040), 2 (1311001), 4 (1315002)
+        prot_1 = mrp[610001040]["rounds_consecutive_lose_triggered_protection"] == 1
+        prot_2 = mrp[1311001]["rounds_consecutive_lose_triggered_protection"] == 2
+        prot_4 = mrp[1315002]["rounds_consecutive_lose_triggered_protection"] == 4
         v.check(
             "V-P2-04", "Phase 2",
-            "EOMM lose-streak protection (2/4), stealth bot timer (120/180s), 3,114 dummy profiles, 52 AI bases",
-            mrp[1311001]["rounds_consecutive_lose_triggered_protection"] == 2
+            "Matchmaking lose-streak protection (1/2/4), bot match timer (120/180s), 3,114 dummy profiles, 52 AI bases, name blocker",
+            prot_1 and prot_2 and prot_4
             and mrp[1311001]["time_trigger_for_robot_matching"] == 180
-            and mrp[1315002]["rounds_consecutive_lose_triggered_protection"] == 4
             and mrp[1315002]["time_trigger_for_robot_matching"] == 120
             and len(eu_dum) == 3114 and len(rt_typ) == 52 and has_bot_block,
-            f"lose_prot=2/4, bot_s=180/120, EU_dummies={len(eu_dum)}, AI_bases={len(rt_typ)}, check_uds_robot_name={has_bot_block}",
-            "2/4, 180/120, 3114, 52, True",
+            f"lose_prot=1/2/4, bot_s=180/120, EU_dummies={len(eu_dum)}, AI_bases={len(rt_typ)}, check_uds_robot_name={has_bot_block}",
+            "1/2/4, 180/120, 3114, 52, True",
         )
 
         cvip = L("game_common/data/charge_vip_param_data.pyc")
@@ -452,10 +463,58 @@ def main():
         sc_ssip = [ssip.get(i, {}).get("price", 0) for i in sc_items]
         v.check(
             "V-P4-02", "P4+C06",
-            "Bundle pro-rata under-deduction traps: Chained Eclipse (3380 vs 2620, +670 trap) & Starry Cuties (693+694+693=2080 vs 2340)",
+            "Bundle pro-rata under-deduction traps: Chained Eclipse (3380 vs 2620, +760 trap) & Starry Cuties (2340 vs 2080, +260 trap)",
             ce["coin_num"] == 3380 and ce_ssip_sum == 2620 and sc["coin_num"] == 2340 and sum(sc_ssip) == 2080,
             f"ChainedEclipse orig={ce['coin_num']} vs ssip_sum={ce_ssip_sum}; StarryCuties orig={sc['coin_num']} vs ssip={sc_ssip} (sum={sum(sc_ssip)})",
             "3380/2620 & 2340/2080",
+        )
+
+        # Verify all 45 CAT1 bundles (all components sold standalone in store_data): exactly 7 traps at full price
+        # Build set of standalone item_nos (is_combine=0, not sentinel)
+        standalone_items = set()
+        for k, r in sd.items():
+            if isinstance(k, int) and isinstance(r, dict) and r.get("is_combine") == 0 and not (999900000 <= k <= 999999999):
+                ino = r.get("item_no")
+                if ino:
+                    standalone_items.add(ino)
+        # Group bundles by item_no (unique bundles)
+        bundle_by_item = {}
+        for k, r in sd.items():
+            if not isinstance(k, int) or not isinstance(r, dict) or r.get("is_combine") != 1:
+                continue
+            if 999900000 <= k <= 999999999:
+                continue
+            ino = r.get("item_no")
+            if not ino:
+                continue
+            if ino not in bundle_by_item:
+                bundle_by_item[ino] = []
+            bundle_by_item[ino].append((k, r))
+        # Classify unique bundles
+        cat1_item_nos = []
+        for ino, sku_list in bundle_by_item.items():
+            if (ino, 0) not in gi:
+                continue
+            comps = gi[(ino, 0)]["common_items"]
+            comp_ids = [x[0] for x in comps]
+            if all(cid in standalone_items for cid in comp_ids):
+                cat1_item_nos.append(ino)
+        # Count traps among CAT1
+        cat1_traps = 0
+        for ino in cat1_item_nos:
+            sku_list = bundle_by_item[ino]
+            k, r = sku_list[0]
+            comps = gi[(ino, 0)]["common_items"]
+            comp_ids = [x[0] for x in comps]
+            ssip_sum = sum(ssip.get(cid, {}).get("price", 0) for cid in comp_ids)
+            if r["coin_num"] > ssip_sum:
+                cat1_traps += 1
+        v.check(
+            "V-P4-02b", "Phase 4",
+            "All 45 CAT1 bundles (all components sold standalone) checked — exactly 7 completion traps at full price",
+            len(cat1_item_nos) == 45 and cat1_traps == 7,
+            f"CAT1_bundles={len(cat1_item_nos)}, traps={cat1_traps}",
+            "45 bundles, 7 traps",
         )
 
         dqd = L("game_common/data/deviation_quality_drop_data.pyc")[0]["weight_list"]
@@ -480,11 +539,14 @@ def main():
         devh_co = C("game_common/helper/DeviationHelper.pyc")
         f5004 = next(c for c in dec.iter_code_objs(devh_co) if c.co_name == "_find_one_deviation_skill_by_random_group_conf")
         has_bisect = ("bisect_left" in f5004.co_names) and ("skill_group_weight_lst" in f5004.co_consts)
+        # Monte Carlo test of bisect_left tail-starvation bug logic (synthetic multi-group scenario):
+        # When groups are excluded, RNG upper bound shrinks but bisect_left searches unadjusted prefix-sum array.
+        # Synthetic: 4 equal-weight groups, cum=[25,50,75,100], exclude group 4 -> RNG 1..75, group 3 should get ~66.67%, group 4 gets 0%.
         rng = random.Random(20261208)
         cum = [25, 50, 75, 100]
         hits = Counter()
         for _ in range(50000):
-            r = rng.randint(1, 75)
+            r = rng.randint(1, 75)  # Excludes group 4 (weights 76-100)
             idx = bisect.bisect_left(cum, r)
             for j in range(idx, 4):
                 if j != 0:
